@@ -101,6 +101,10 @@
   .evsec h4.m{color:var(--accent)} .evsec h4.c{color:var(--bad)} .evsec h4.u{color:var(--warn)}
   .onecand{border:1px solid var(--warn);border-radius:10px;background:#221d10;padding:10px 12px;margin:8px 0 12px;font-size:13px}
   .onecand b.k{color:var(--warn)}
+  .onecand .lead{margin-bottom:6px}
+  .onecand.insufficient{border-width:2px}
+  .onecand .evline{margin-top:4px}
+  .onecand .evline .evc{display:inline-flex;margin-top:0}
   .ruledout{font-size:12px;color:var(--muted);margin-top:8px}
   .ruledout div{margin:2px 0}
   .evmini{font-size:11px;color:var(--muted);white-space:nowrap}
@@ -509,6 +513,57 @@ function makeEngine(D){
       a.t.name.localeCompare(b.t.name));
   }
 
+  // ---- result-level summary, kept apart from the per-taxon evidence label ----
+  // "How many candidates remain" and "how much evidence supports them" are two
+  // different facts. A lone survivor can be the only taxon left only because its
+  // description is silent on every answer (a stub), so the count alone must never
+  // read as an identification. "Documented support" = at least one documented
+  // match and no documented conflict.
+  //   unanswered            no answers yet
+  //   none                  every taxon conflicts with something answered
+  //   single                one candidate, with documented support
+  //   single_zero_support   one candidate, kept only because data are missing
+  //   several               2+ candidates, at least one with documented support
+  //   several_zero_support  2+ candidates, none with documented support
+  const supported = r => r.matched && r.matched.length>0 && r.conflicting.length===0;
+  function resultSummary(act, inc){
+    const nSupported = inc.filter(supported).length;
+    let kind;
+    if(!act.length) kind='unanswered';
+    else if(!inc.length) kind='none';
+    else if(inc.length===1) kind = nSupported? 'single' : 'single_zero_support';
+    else kind = nSupported? 'several' : 'several_zero_support';
+    return {kind, n: inc.length, nSupported, nZeroSupport: inc.length-nSupported,
+            insufficient: kind==='single_zero_support'||kind==='several_zero_support',
+            row: inc.length===1 ? inc[0] : null};
+  }
+
+  // ---- why a section has (or lacks) candidates ----
+  // Three different situations used to share one "no candidate" message:
+  //   unrepresented      no taxon of this section is in the dataset at all
+  //   all_conflict       represented, but every represented taxon conflicts
+  //   undocumented_only  candidates remain, none with documented support
+  //   documented         at least one candidate with documented support
+  //   unanswered         nothing answered yet (represented section)
+  //   filtered           every represented taxon is hidden by the well-described filter
+  // Taxa hidden by the well-described filter count as represented, not as conflicts.
+  function sectionCoverage(act, rows){
+    const out={};
+    for(const s of SECS){
+      const members=rows.filter(r=>r.t.section===s.id && (!r.t.genus || r.t.genus==='Amanita'));
+      const live=members.filter(r=>r.status==='match'||r.status==='kept'||r.status==='tol');
+      const excluded=members.filter(r=>r.status==='excluded').length;
+      const nSupported=live.filter(supported).length;
+      let state;
+      if(!members.length) state='unrepresented';
+      else if(!act.length) state='unanswered';
+      else if(!live.length) state = excluded ? 'all_conflict' : 'filtered';
+      else state = nSupported ? 'documented' : 'undocumented_only';
+      out[s.id]={state, represented:members.length, live:live.length, excluded, supported:nSupported};
+    }
+    return out;
+  }
+
   // One call = everything both routes render. Simple and Advanced read the same
   // object; they cannot disagree.
   function run(sel, opts){
@@ -517,7 +572,8 @@ function makeEngine(D){
     const excl = rows.filter(r=>r.status==='excluded');
     const {bySec, limacella, unplaced} = bucketBySection(inc);
     const scored = rankSections(act, bySec);
-    return {act, rows, inc, excl, bySec, limacella, unplaced, scored};
+    return {act, rows, inc, excl, bySec, limacella, unplaced, scored,
+            summary: resultSummary(act, inc), coverage: sectionCoverage(act, rows)};
   }
 
   // Compact, comparable fingerprint of a row's evidence (used by tests and as a
@@ -530,6 +586,7 @@ function makeEngine(D){
 
   return {cellMatch, activeSelections, describeAnswer: picked, evidenceLabel, evaluate, scoreSections,
           bucketBySection, rankSections, sortCandidates, run, evidenceKey,
+          resultSummary, sectionCoverage,
           LABEL_RANK, SECS};
 }
 </script>
@@ -676,17 +733,63 @@ function nameLink(r){
     : '';
   return `<a href="#" class="dt" data-id="${esc(r.t.id)}" data-ev="${esc(ENGINE.evidenceKey(r))}"><i>${esc(r.t.name)}</i></a>${ev}`;
 }
-function oneCandidateBox(r){
-  const d=document.createElement('div'); d.className='onecand'; d.id='onecand';
-  const gaps=r.undocumented.map(c=>c.label);
-  d.innerHTML=`<b class="k">One candidate in this dataset:</b> <a href="#" class="dt" data-id="${esc(r.t.id)}"><i>${esc(r.t.name)}</i></a>.
-    This is the only one of the ${TAXA.length} taxa in this pilot that nothing you answered rules out — not a confirmed identification.
-    ${evidenceCounts(r)}
-    <div style="margin-top:6px">${gaps.length
-      ? `Its description says nothing about ${gaps.length===r.answered?'any of your answers':esc(gaps.join(', '))}, so ${gaps.length===1?'that answer':'those answers'} neither support${gaps.length===1?'s':''} nor contradict${gaps.length===1?'s':''} it.`
-      : 'Its description covers every answer you gave.'}
-      Description coverage overall: ${Math.round(r.t.completeness*100)}% (${r.t.coded_characters} characters coded).</div>`;
+// Result-level note (both routes). The candidate COUNT and the EVIDENCE behind it
+// are stated separately: "one candidate remains in this dataset" is a fact about
+// the pilot's coverage, never an identification. When nothing remaining has a
+// documented match, the note leads with that instead.
+const INSUFFICIENT_LEAD = 'Insufficient evidence for a species identification.';
+function resultNote(summary){
+  const k=summary.kind;
+  if(!['single','single_zero_support','several_zero_support'].includes(k)) return null;
+  const d=document.createElement('div');
+  d.className='onecand'+(summary.insufficient?' insufficient':''); d.id='resultnote'; d.dataset.kind=k;
+  const nTaxa=TAXA.length;
+  let h='';
+  if(summary.insufficient){
+    h+=`<div class="lead"><b class="k">${INSUFFICIENT_LEAD}</b> `+(k==='single_zero_support'
+      ? 'None of your answers is documented for the one taxon left. It remains only because its description says nothing about what you answered'
+      : `None of your answers is documented for any of the ${summary.n} taxa left. They remain only because their descriptions say nothing about what you answered`)+
+      `, and missing data never rules a taxon out.</div>`;
+  }
+  if(summary.row){
+    const r=summary.row, gaps=r.undocumented.map(c=>c.label);
+    h+=`<div class="count-line" id="onecand"><b class="${summary.insufficient?'':'k'}">One candidate remains in this dataset:</b>
+      <a href="#" class="dt" data-id="${esc(r.t.id)}"><i>${esc(r.t.name)}</i></a>.
+      Nothing you answered rules it out among the ${nTaxa} taxa in this pilot. A species missing from the pilot would give the same result, so this is not an identification.</div>
+      <div class="evline">Evidence for it: ${labelBadge(r)} ${evidenceCounts(r)}</div>
+      <div style="margin-top:6px">${gaps.length
+        ? `Its description says nothing about ${gaps.length===r.answered?'any of your answers':esc(gaps.join(', '))}, so ${gaps.length===1?'that answer':'those answers'} neither support${gaps.length===1?'s':''} nor contradict${gaps.length===1?'s':''} it.`
+        : 'Its description covers every answer you gave.'}
+        Description coverage overall: ${Math.round(r.t.completeness*100)}% (${r.t.coded_characters} characters coded).</div>`;
+  } else {
+    h+=`<div class="count-line">${summary.n} candidates remain in this dataset, all labelled <i>Insufficient data</i>.</div>`;
+  }
+  d.innerHTML=h;
   return d;
+}
+// Why a section shows no (or only undocumented) candidates. One sentence per state
+// from ENGINE.sectionCoverage, shared by both routes so they cannot disagree.
+function coverageShort(cov){
+  if(!cov) return '';
+  return {unrepresented:'no taxon in the pilot dataset',
+          all_conflict: cov.represented===1 ? 'its only pilot taxon conflicts with your answers' : `all ${cov.represented} pilot taxa conflict with your answers`,
+          filtered:'hidden by the well-described filter'}[cov.state] || '';
+}
+// Suffix for a compact list of a section's candidates when none has a documented match.
+function coverageTag(cov){
+  return cov && cov.state==='undocumented_only'
+    ? ` <span class="evmini" data-coverage="undocumented_only" title="${esc(coverageText(cov,false))}">· none with a documented match</span>` : '';
+}
+function coverageText(cov, plain){
+  if(!cov) return '';
+  const grp = plain ? 'group' : 'section';
+  switch(cov.state){
+    case 'unrepresented': return `No taxon from this ${grp} is in the pilot dataset (${TAXA.length} of ~1,000+ taxa), so it cannot be checked at species level.`;
+    case 'all_conflict':  return `${cov.represented===1?'The only taxon':'All '+cov.represented+' taxa'} from this ${grp} in the pilot dataset conflict${cov.represented===1?'s':''} with something you answered. The ${grp} itself is still ranked; your specimen may be a species the pilot does not include.`;
+    case 'filtered':      return `Its taxa in the pilot dataset are hidden by the “well-described only” filter.`;
+    case 'undocumented_only': return `${cov.live===1?'The 1 remaining taxon has':'None of the '+cov.live+' remaining taxa has'} a documented match for your answers${cov.live===1?' — it stays':'; they stay'} only because ${cov.live===1?'its description is':'their descriptions are'} silent.`;
+    default: return '';
+  }
 }
 function wireDrawerLinks(root){
   root.querySelectorAll('a.dt').forEach(a=>a.onclick=(e)=>{
@@ -781,7 +884,7 @@ function reviseAnswer(charId){
   if(row && row.scrollIntoView) row.scrollIntoView({block:'center'});
 }
 
-function renderKey({act, rows, inc, excl, bySec, limacella, unplaced, scored}){
+function renderKey({act, rows, inc, excl, bySec, limacella, unplaced, scored, summary, coverage}){
   document.getElementById('ncount').textContent = inc.length;
   const keptN = inc.filter(r=>r.undocumented && r.undocumented.length).length;
   const kn=document.getElementById('keptnote');
@@ -820,7 +923,7 @@ function renderKey({act, rows, inc, excl, bySec, limacella, unplaced, scored}){
       <b>veil remnants on the cap</b> — those four separate the sections best.</div>`;
     secnote.classList.add('hidden');
   }
-  if(act.length && inc.length===1) leadBox.appendChild(oneCandidateBox(inc[0]));
+  const rn=resultNote(summary); if(rn) leadBox.appendChild(rn);
   wireDrawerLinks(leadBox);
 
   // section cards — promoted get a full card, demoted (atypical) get one compact
@@ -831,7 +934,7 @@ function renderKey({act, rows, inc, excl, bySec, limacella, unplaced, scored}){
     const cands = bySec.get(sc.s.id)||[];
     if(sc.status==='atypical'){ demoted.push([sc,cands]); continue; }
     if(!cands.length && sc.status==='unrated'){ quiet.push(sc); continue; }
-    box.appendChild(sectionCard(sc, cands, exclBySec.get(sc.s.id)||[], act));
+    box.appendChild(sectionCard(sc, cands, exclBySec.get(sc.s.id)||[], act, coverage[sc.s.id]));
   }
   // containers: Limacella + section-not-recorded (never hidden — rule 2)
   for(const g of CONTAINERS){
@@ -854,8 +957,8 @@ function renderKey({act, rows, inc, excl, bySec, limacella, unplaced, scored}){
       h+=`<div style="font-size:12.5px;margin:4px 0">
         <b>${esc(sc.s.label)}</b>
         <span style="color:var(--bad)">−${sc.conflict}</span>${sc.support?` <span style="color:var(--accent)">+${sc.support}</span>`:''}
-        ${cands.length? '· '+cands.map(r=>nameLink(r)).join(', ')
-                      : '<span style="color:var(--muted)">· no candidate in this dataset</span>'}
+        ${cands.length? '· '+cands.map(r=>nameLink(r)).join(', ')+coverageTag(coverage[sc.s.id])
+                      : `<span style="color:var(--muted)" data-coverage="${esc(coverage[sc.s.id].state)}">· ${esc(coverageShort(coverage[sc.s.id]))}</span>`}
       </div>`;
     }
     h+='</div>';
@@ -868,9 +971,11 @@ function renderKey({act, rows, inc, excl, bySec, limacella, unplaced, scored}){
   }
   if(quiet.length){
     const d=document.createElement('div'); d.className='prior-note';
-    d.innerHTML = `Other sections with no candidate in this pilot dataset and no evidence yet: `+
-      quiet.map(x=>`<span class="chip">${esc(x.s.label)}</span>`).join(' ')+
-      `<br>They are not ruled out — the pilot only covers ${TAXA.length} of ~1,000+ taxa.`;
+    const qa=quiet.filter(x=>coverage[x.s.id].state==='all_conflict'), qu=quiet.filter(x=>coverage[x.s.id].state!=='all_conflict');
+    const chips=xs=>xs.map(x=>`<span class="chip">${esc(x.s.label)}</span>`).join(' ');
+    d.innerHTML = (qu.length?`Other sections with no taxon in this pilot dataset and no evidence yet: ${chips(qu)}<br>`:'')+
+      (qa.length?`Sections with no section evidence yet whose pilot taxa all conflict with your answers: ${chips(qa)}<br>`:'')+
+      `They are not ruled out — the pilot only covers ${TAXA.length} of ~1,000+ taxa.`;
     box.appendChild(d);
   }
 
@@ -907,7 +1012,7 @@ function secTitle(s){
   return m ? `${esc(m[1])} <i>${esc(m[2])}</i>` : `<i>${esc(s.label||'')}</i>`;
 }
 
-function renderSimple({act, inc, excl, bySec, limacella, unplaced, scored}){
+function renderSimple({act, inc, excl, bySec, limacella, unplaced, scored, summary, coverage}){
   const qbox=document.getElementById('squestions');
   document.getElementById('s-intro').textContent =
     (SECDATA.simple && SECDATA.simple.intro) || '';
@@ -972,7 +1077,7 @@ function renderSimple({act, inc, excl, bySec, limacella, unplaced, scored}){
 
   const evaluated = scored.filter(x=>x.status==='fits'||x.status==='partial');
   const demoted   = scored.filter(x=>x.status==='atypical');
-  if(inc.length===1) out.appendChild(oneCandidateBox(inc[0]));
+  const rn=resultNote(summary); if(rn) out.appendChild(rn);
 
   if(!evaluated.length){
     out.insertAdjacentHTML('beforeend', `<div class="prior-note">Nothing you have answered yet points at a particular
@@ -1012,7 +1117,12 @@ function renderSimple({act, inc, excl, bySec, limacella, unplaced, scored}){
                                                      :'All '+cands.length+' species in this group still possible'}</b>`
         + (kept?` · ${cands.length===1?'its description is':(kept===1?'one has a description that is':kept+' have descriptions that are')} incomplete for something you answered, so ${kept===1?'it stays':'they stay'} on the list`:'')
         + ` — tap ${cands.length===1?'it':'any one'} to see the evidence for each answer.`
-      : `No species from this group is in the pilot dataset yet — the pilot covers ${TAXA.length} of ~1,000+ taxa.`;
+      : esc(coverageText(coverage[top.s.id], true));
+    if(!cands.length) h.dataset.coverage=coverage[top.s.id].state;
+    if(cands.length && coverage[top.s.id].state==='undocumented_only'){
+      h.dataset.coverage='undocumented_only';
+      h.innerHTML += `<div style="margin-top:4px">${esc(coverageText(coverage[top.s.id], true))}</div>`;
+    }
     out.appendChild(h);
     if(cands.length){
       const g=document.createElement('div'); g.className='cardgrid';
@@ -1030,8 +1140,8 @@ function renderSimple({act, inc, excl, bySec, limacella, unplaced, scored}){
       const list=document.createElement('div');
       list.style.cssText='font-size:12.5px;margin-top:6px';
       list.innerHTML = cs.length
-        ? cs.map(x=>nameLink(x)).join(', ')
-        : '<span style="color:var(--muted)">no species from this group in the pilot dataset</span>';
+        ? cs.map(x=>nameLink(x)).join(', ')+coverageTag(coverage[sc.s.id])
+        : `<span style="color:var(--muted)" data-coverage="${esc(coverage[sc.s.id].state)}">${esc(coverageShort(coverage[sc.s.id]))}</span>`;
       r.appendChild(list);
       out.appendChild(r);
     }
@@ -1061,8 +1171,8 @@ function renderSimple({act, inc, excl, bySec, limacella, unplaced, scored}){
       const cs=bySec.get(sc.s.id)||[];
       hh+=`<div style="font-size:12.5px;margin:3px 0"><b>${secTitle(sc.s)}</b>
         ${sc.s.common?`<span style="color:var(--muted)">${esc(sc.s.common)}</span>`:''}
-        ${cs.length? '· '+cs.map(x=>nameLink(x)).join(', ')
-                   : '<span style="color:var(--muted)">· no species in this dataset</span>'}</div>`;
+        ${cs.length? '· '+cs.map(x=>nameLink(x)).join(', ')+coverageTag(coverage[sc.s.id])
+                   : `<span style="color:var(--muted)" data-coverage="${esc(coverage[sc.s.id].state)}">· ${esc(coverageShort(coverage[sc.s.id]))}</span>`}</div>`;
     }
     d.innerHTML=hh;
     out.appendChild(d);
@@ -1122,7 +1232,7 @@ function whyPlain(sc, extra){
   return box;
 }
 
-function sectionCard(sc, cands, exclRows, act){
+function sectionCard(sc, cands, exclRows, act, cov){
   const s=sc.s;
   const nExcl=exclRows.length;
   const d=document.createElement('div');
@@ -1187,12 +1297,17 @@ function sectionCard(sc, cands, exclRows, act){
 
   if(!cands.length){
     const e=document.createElement('div'); e.className='empty';
-    e.textContent = nExcl
-      ? `No candidates left here — ${nExcl===1?'1 taxon':nExcl+' taxa'} in this section ${nExcl===1?'was':'were'} ruled out by a recorded value that contradicts your selection.`
-      : 'No taxon from this section is in the pilot dataset yet.';
+    e.dataset.coverage = cov ? cov.state : '';
+    e.textContent = (cov && cov.state!=='unanswered') ? coverageText(cov, false)
+      : (nExcl ? `No candidates left here — ${nExcl===1?'1 taxon':nExcl+' taxa'} in this section ${nExcl===1?'was':'were'} ruled out by a recorded value that contradicts your selection.`
+               : coverageText({state:'unrepresented'}, false));
     body.appendChild(e);
   } else {
     const cxn=complexNote(cands); if(cxn) body.appendChild(cxn);
+    if(cov && cov.state==='undocumented_only'){
+      const u=document.createElement('div'); u.className='empty'; u.dataset.coverage=cov.state;
+      u.textContent=coverageText(cov, false); body.appendChild(u);
+    }
     const hdr=document.createElement('div'); hdr.className='meta';
     hdr.style.cssText='font-size:11.5px;color:var(--muted);margin-top:8px';
     hdr.textContent = act.length

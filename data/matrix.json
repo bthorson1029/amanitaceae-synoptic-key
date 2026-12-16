@@ -1,4 +1,532 @@
 {
+  "amanita_phalloides": {
+    "subgenus": {
+      "value": "Amanitina",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanitina",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Phalloideae",
+      "conf": "high",
+      "src": "breadcrumb: section Phalloideae",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "amyloid",
+      "conf": "high",
+      "src": "…yaline, colorless, thin-walled, smooth, amyloid, subglobose to broadly ellipsoid to ellipsoid, adaxially flattened, occasionally expanded at one end, ",
+      "by": "regex-fulltext"
+    },
+    "clamps": {
+      "value": "absent",
+      "conf": "high",
+      "src": "…te, with sterigmata up to 4.6 × 1.8 µm; clamps not observed.",
+      "by": "regex-fulltext"
+    },
+    "spore_length": {
+      "value": {
+        "min": 7.5,
+        "max": 10.1,
+        "ext_min": 6.8,
+        "ext_max": 13.5
+      },
+      "conf": "high",
+      "src": "…ll material revised by RET: [316/16/15] (6.8-) 7.5 - 10.1 (-13.5) × (5.5-) 6.0 - 8.0 (-10.5) µm, (L = (7.7-) 8.3 - 9.5 µm; L’ = 8.8 µm; W = 6.4 - 7.3 ",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 6.0,
+        "max": 8.0,
+        "ext_min": 5.5,
+        "ext_max": 10.5
+      },
+      "conf": "high",
+      "src": "…ll material revised by RET: [316/16/15] (6.8-) 7.5 - 10.1 (-13.5) × (5.5-) 6.0 - 8.0 (-10.5) µm, (L = (7.7-) 8.3 - 9.5 µm; L’ = 8.8 µm; W = 6.4 - 7.3 ",
+      "by": "regex"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.12,
+        "max": 1.45,
+        "ext_min": 1.03,
+        "ext_max": 1.7
+      },
+      "conf": "high",
+      "src": "…; W = 6.4 - 7.3 (-7.4) µm; W’ = 7.0 µm; Q = (1.03-) 1.12 - 1.45 (-1.70); Q = 1.19 - 1.33 (-1.40); Q’ = 1.26), hyaline, colorless, thin-walled, smooth,",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "subglobose",
+        "broadly ellipsoid",
+        "ellipsoid"
+      ],
+      "conf": "high",
+      "src": "…olorless, thin-walled, smooth, amyloid, subglobose to broadly ellipsoid to ellipsoid, adaxially flattened, occasionally expanded at one end, occasiona",
+      "by": "keyword"
+    },
+    "volva_form": {
+      "value": [
+        "limbate collar"
+      ],
+      "conf": "high",
+      "src": "as limbate volva, white on exterior, white to yellow to concolorous with pileus (and then soemtimes similarly unevenly pigmented) on inner surface, me",
+      "by": "keyword"
+    },
+    "uv_remnants_pileus": {
+      "value": [
+        "patches",
+        "absent"
+      ],
+      "conf": "high",
+      "src": "usually absent, occasionally as membranous patch, white to sordid white to pale beige.",
+      "by": "keyword"
+    },
+    "uv_tissue": {
+      "value": "filamentous-dominated",
+      "conf": "low",
+      "src": "…urface: t.b.d. On stipe base, interior: filamentous, undifferentiated hyphae 2.1 - 13.9 µm wide, dominating, commonly branching, with walls thin (occa",
+      "by": "regex"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 65.0,
+        "max": 152.0,
+        "ext_min": 40.0,
+        "ext_max": 300.0
+      },
+      "conf": "high",
+      "src": "(40) 65 - 152 (-300) mm wide, with ground color pale olive-green to yellowish green to yellow, usually appearing rather densely virgate with apparent ",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "yellow",
+        "brown",
+        "tan",
+        "olive/green",
+        "gray"
+      ],
+      "conf": "high",
+      "src": "(40±) 65 - 152 (-300+) mm wide, with ground color pale olive-green to yellowish green to yellow, usually appearing rather densely virgate with apparen",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "nonstriate",
+      "conf": "high",
+      "src": "nonstriate, nonappendiculate;",
+      "by": "keyword"
+    },
+    "margin_appendiculate": {
+      "value": false,
+      "conf": "high",
+      "src": "nonstriate, nonappendiculate;",
+      "by": "keyword"
+    },
+    "pileus_surface": {
+      "value": [
+        "viscid",
+        "shiny",
+        "pruinose"
+      ],
+      "conf": "high",
+      "src": "(40±) 65 - 152 (-300+) mm wide, with ground color pale olive-green to yellowish green to yellow, usually appearing rather densely virgate with apparen",
+      "by": "keyword"
+    },
+    "context_color_change": {
+      "value": "unchanging",
+      "conf": "high",
+      "src": "…ing in age (remaining longest in disc), unchanging when cut or bruised, 4.5- - 7.5+ mm thick,, thinning evenly to margin;",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "free",
+      "conf": "high",
+      "src": "free to narrowly adnate, with or without decurrent line on stipe apex, crowded; white to cream in mass, white to cream to faintly pinkish cream to sor",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white",
+        "cream/ivory",
+        "yellow",
+        "pink"
+      ],
+      "conf": "high",
+      "src": "free to narrowly adnate, with or without decurrent line on stipe apex, crowded; white to cream in mass, white to cream to faintly pinkish cream to sor",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "crowded",
+      "conf": "high",
+      "src": "…r without decurrent line on stipe apex, crowded; white to cream in mass, white to cream to faintly pinkish cream to sordid cream to cream with slight ",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 54.0,
+        "max": 135.0,
+        "ext_min": 35.0,
+        "ext_max": 300.0
+      },
+      "conf": "high",
+      "src": "(35-) 54 - 135 (-300) × 8 - 17.5 (-20) mm, largely white to pale yellow below partial veil and sometimes more strongly yellow near stipe base, sometim",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 8.0,
+        "max": 17.5,
+        "ext_max": 20.0
+      },
+      "conf": "high",
+      "src": "(35-) 54 - 135 (-300) × 8 - 17.5 (-20) mm, largely white to pale yellow below partial veil and sometimes more strongly yellow near stipe base, sometim",
+      "by": "regex"
+    },
+    "stipe_surface": {
+      "value": [
+        "fibrillose"
+      ],
+      "conf": "high",
+      "src": "(35±-) 54+ - 135 (-300±) × 8 - 17.5 (-20+) mm, largely white to pale yellow below partial veil and sometimes more strongly yellow near stipe base, som",
+      "by": "keyword"
+    },
+    "bulb_form": {
+      "value": "globose/subglobose",
+      "conf": "high",
+      "src": "20 - 35+ × 16 - 50 mm, globose to subglobose, sometimes slightly compressed vertically, white, very soft;",
+      "by": "keyword"
+    },
+    "annulus_type": {
+      "value": "membranous skirt",
+      "conf": "high",
+      "src": "superior, membranous, up to 30± mm wide, above white to pale yellow with fine radial striations (10× lens), below somewhat felted (10× lens), ranging ",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "annulus_position": {
+      "value": "superior",
+      "conf": "high",
+      "src": "superior, membranous, up to 30± mm wide, above white to pale yellow with fine radial striations (10× lens), below somewhat felted (10× lens), ranging ",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "odor": {
+      "value": [
+        "none",
+        "sweet/nauseous",
+        "of decay/carrion"
+      ],
+      "conf": "high",
+      "src": "none or sickeningly sweet or with the nauseating sweetness of carrion or “sweet ester, cloying” (G. E. Davis s.n.) or like decaying honey (according t",
+      "by": "keyword"
+    },
+    "koh_pileus": {
+      "value": "none",
+      "conf": "high",
+      "src": "…H2SO4 - purple to lilac on lamellae; 3% KOH - negative; 15% KOH - negative to pale yellow; Melzer’s reagent - negative; phenol - negative; phenolanili",
+      "by": "regex"
+    },
+    "spot_tests_other": {
+      "value": [
+        "tyrosinase -",
+        "laccase -",
+        "other"
+      ],
+      "conf": "high",
+      "src": "Spot test for tyrosinase (L-tyrosine) - negative throughout basidiocarp except for very few small spots in pileipellis and on surface of lower stipe. ",
+      "by": "regex"
+    },
+    "basidia_spore_number": {
+      "value": "4-spored",
+      "conf": "high",
+      "src": "34 - 41 × 7.0 - 12.2 µm, dominantly 4-, infrequently 2-, rarely 1-sterigmate, with sterigmata up to 4.6 × 1.8 µm; clamps not observed.",
+      "by": "regex"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Fagaceae",
+        "Betulaceae",
+        "Myrtaceae",
+        "Salicaceae",
+        "Fabaceae",
+        "other"
+      ],
+      "conf": "high",
+      "src": "Solitary to scattered to subgregarious to gregarious to very abundant. Argentina: Under Quercus suber L. or under Pinus sp. British Columbia, Canada: ",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "North America",
+        "Central/South America",
+        "Europe",
+        "Africa",
+        "Australasia"
+      ],
+      "conf": "high",
+      "src": "Solitary to scattered to subgregarious to gregarious to very abundant. Argentina: Under Quercus suber L. or under Pinus sp. British Columbia, Canada: ",
+      "by": "keyword"
+    },
+    "toxicity": {
+      "value": "deadly (amatoxins)",
+      "conf": "high",
+      "src": "This taxon is widely known to contain amatoxins and a heat labile toxin known as phalloidin as well as related compounds; for example, see (Hatanaka, ",
+      "by": "keyword"
+    }
+  },
+  "amanita_muscaria": {
+    "subgenus": {
+      "value": "Amanita",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanita",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Amanita",
+      "conf": "high",
+      "src": "breadcrumb: section Amanita",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "inamyloid",
+      "conf": "high",
+      "src": "…yaline, colorless, thin-walled, smooth, inamyloid, cyanophilic, broadly ellipsoid to ellipsoid, rarely elongate, rarely langeniform, often adaxially f",
+      "by": "regex-fulltext"
+    },
+    "clamps": {
+      "value": "present",
+      "conf": "high",
+      "src": "…o 5.5 × 2.8 µm; clamps and proliferated clamps occasional to locally plentiful.",
+      "by": "regex-fulltext"
+    },
+    "spore_length": {
+      "value": {
+        "min": 8.5,
+        "max": 11.5,
+        "ext_min": 7.4,
+        "ext_max": 13.1
+      },
+      "conf": "high",
+      "src": "[615/31/26] (7.4-) 8.5 - 11.5 (-13.1) × (5.6-) 6.5 - 8.5 (-9.8) µm, (L = (8.7-) 9.1 - 11.2 (-11.4) µm; L’ = 10.0 µm; W = (6.5-) 6.8 - 8.1 (-8.2) µm; W",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 6.5,
+        "max": 8.5,
+        "ext_min": 5.6,
+        "ext_max": 9.8
+      },
+      "conf": "high",
+      "src": "[615/31/26] (7.4-) 8.5 - 11.5 (-13.1) × (5.6-) 6.5 - 8.5 (-9.8) µm, (L = (8.7-) 9.1 - 11.2 (-11.4) µm; L’ = 10.0 µm; W = (6.5-) 6.8 - 8.1 (-8.2) µm; W",
+      "by": "regex"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.22,
+        "max": 1.46,
+        "ext_min": 1.1,
+        "ext_max": 1.75
+      },
+      "conf": "high",
+      "src": "…6.5-) 6.8 - 8.1 (-8.2) µm; W’ = 7.5 µm; Q = (1.10-) 1.22 - 1.46 (-1.75); Q = 1.26 - 1.41 (-1.42); Q’ = 1.34), hyaline, colorless, thin-walled, smooth,",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "broadly ellipsoid",
+        "ellipsoid",
+        "elongate"
+      ],
+      "conf": "high",
+      "src": "…walled, smooth, inamyloid, cyanophilic, broadly ellipsoid to ellipsoid, rarely elongate, rarely langeniform, often adaxially flattened;",
+      "by": "keyword"
+    },
+    "volva_form": {
+      "value": [
+        "limbate collar",
+        "circumscissile ring-zones"
+      ],
+      "conf": "high",
+      "src": "in broken collars or irregular rings of warts around lower stipe and top of bulb, sometimes as shallow limb on bulb encircling stipe base, rather firm",
+      "by": "keyword"
+    },
+    "uv_remnants_pileus": {
+      "value": [
+        "conical/pyramidal warts",
+        "patches",
+        "floccose",
+        "powdery"
+      ],
+      "conf": "high",
+      "src": "as pyramidal or irregular warts, white or pale yellow or ochraceous yellow at first then fading to white or off-white or ochraceous white or creamy wh",
+      "by": "keyword"
+    },
+    "uv_tissue": {
+      "value": "mixed",
+      "conf": "high",
+      "src": "…ace elements strongly yellow in 3% KOH; filamentous, undifferentiated hyphae 3.5 - 10.0 µm wide, branching, unevenly distributed, common to plentiful,",
+      "by": "regex"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 78.0,
+        "max": 143.0
+      },
+      "conf": "high",
+      "src": "78 - 143 mm wide, red-orange (redder than 8A8) to brilliant red to somewhat pale tomato red to Scarlet-Red (5R 4.4/16.0) to Grenadine Red (8.5R 5.4/13",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "yellow",
+        "orange",
+        "red"
+      ],
+      "conf": "high",
+      "src": "78 - 143 mm wide, red-orange (redder than 8A8) to brilliant red to somewhat pale tomato red to Scarlet-Red (5R 4.4/16.0) to Grenadine Red (8.5R 5.4/13",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "short-striate",
+      "conf": "high",
+      "src": "not or barely striate at first, later short striate (0.05R - 0.1R), incurved at first, then downcurved, nonappendiculate;",
+      "by": "keyword",
+      "flag": "review"
+    },
+    "margin_appendiculate": {
+      "value": false,
+      "conf": "high",
+      "src": "not or barely striate at first, later short striate (0.05R - 0.1R), incurved at first, then downcurved, nonappendiculate;",
+      "by": "keyword"
+    },
+    "pileus_surface": {
+      "value": [
+        "viscid",
+        "shiny"
+      ],
+      "conf": "high",
+      "src": "78 - 143 mm wide, red-orange (redder than 8A8) to brilliant red to somewhat pale tomato red to Scarlet-Red (5R 4.4/16.0) to Grenadine Red (8.5R 5.4/13",
+      "by": "keyword"
+    },
+    "pileipellis_gelatinized": {
+      "value": false,
+      "conf": "high",
+      "src": "… with elements partially gelatinized to nongelatinized; filamentous, undifferentiated hyphae 1.8 - 8.0 µm wide, branching, interwoven (criss-crossed),",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "free",
+      "conf": "high",
+      "src": "free and remote to narrowly adnate without or with very faint decurrent line on stipe apex, subcrowded to crowded, white to whitish to yellowish white",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white",
+        "yellow"
+      ],
+      "conf": "high",
+      "src": "free and remote to narrowly adnate without or with very faint decurrent line on stipe apex, subcrowded to crowded, white to whitish to yellowish white",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "crowded",
+      "conf": "high",
+      "src": "…ery faint decurrent line on stipe apex, subcrowded to crowded, white to whitish to yellowish white in mass and white to whitish in side view, 5.5 - 11",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 60.0,
+        "max": 210.0
+      },
+      "conf": "high",
+      "src": "60 - 210 × 8 - 22 mm, sometimes entirely white, often white or pale ochraceous white to cream-white below partial veil (sometimes ochraceous yellow fo",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 8.0,
+        "max": 22.0
+      },
+      "conf": "high",
+      "src": "60 - 210 × 8 - 22 mm, sometimes entirely white, often white or pale ochraceous white to cream-white below partial veil (sometimes ochraceous yellow fo",
+      "by": "regex"
+    },
+    "stipe_surface": {
+      "value": [
+        "fibrillose",
+        "floccose",
+        "squamose",
+        "striate"
+      ],
+      "conf": "high",
+      "src": "60 - 210 × 8 - 22 mm, sometimes entirely white, often white or pale ochraceous white to cream-white below partial veil (sometimes ochraceous yellow fo",
+      "by": "keyword"
+    },
+    "bulb_form": {
+      "value": "napiform",
+      "conf": "high",
+      "src": "globose to subglobose to ovoid to subnapiform with broad rounded bottom, dingy white to whitish to pallid, up to 49+ × 45 mm;",
+      "by": "keyword"
+    },
+    "annulus_type": {
+      "value": "fragile/floccose",
+      "conf": "high",
+      "src": "… in age, membranous to submembranous to floccose-felted, proportionately broad, skirt-like, pendulous, with thickened margin decorated with white to p",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "annulus_position": {
+      "value": "superior",
+      "conf": "high",
+      "src": "apical to subapical to superior, upper surface white to cream to pale yellow to pale ochraceous white to Baryta Yellow to Maize Yellow, lower surface ",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "spot_tests_other": {
+      "value": [
+        "tyrosinase +",
+        "laccase -"
+      ],
+      "conf": "high",
+      "src": "Spot test for laccase (syringaldazine) - negative throughout fruiting bodies, both in \"button\" and mature material. Spot test for tyrosinase (paracres",
+      "by": "regex"
+    },
+    "basidia_spore_number": {
+      "value": "4-spored",
+      "conf": "high",
+      "src": "39 - 65 × 9.5 - 13.0 µm, 4-sterigmate, with sterigmata up to 5.5 × 2.8 µm; clamps and proliferated clamps occasional to locally plentiful.",
+      "by": "regex"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Fagaceae",
+        "Betulaceae",
+        "Myrtaceae",
+        "Salicaceae",
+        "other"
+      ],
+      "conf": "high",
+      "src": "Jenkins & Petersen (1976) description of neotype: \"Beneath mixed Sorbus, Alnus, Picea, and Betula; all fruit bodies found within 0.5 m2 and presumably",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "North America",
+        "Central/South America",
+        "Europe",
+        "Africa",
+        "Asia",
+        "Australasia"
+      ],
+      "conf": "high",
+      "src": "Jenkins & Petersen (1976) description of neotype: \"Beneath mixed Sorbus, Alnus, Picea, and Betula; all fruit bodies found within 0.5 m2 and presumably",
+      "by": "keyword"
+    }
+  },
   "amanita_caesarea": {
     "subgenus": {
       "value": "Amanita",
@@ -14,8 +542,14 @@
     },
     "spore_amyloid": {
       "value": "inamyloid",
-      "conf": "med",
-      "src": "amyloidity stated in full basidiospores text",
+      "conf": "high",
+      "src": "…yaline, colorless, thin-walled, smooth, inamyloid, ellipsoid, occasionally elongate, occasionally adaxially flattened, often subventricose, sometimes ",
+      "by": "regex-fulltext"
+    },
+    "clamps": {
+      "value": "present",
+      "conf": "high",
+      "src": "…e, with sterigmata up to 12.7 × 2.7 µm; clamps common, sometimes unevenly distributed.",
       "by": "regex-fulltext"
     },
     "spore_length": {
@@ -25,8 +559,8 @@
         "ext_min": 8.0,
         "ext_max": 17.8
       },
-      "conf": "med",
-      "src": "[180/7/6] (8.0-) 8.9 - 12.9 (-17.8) × (5.3-) 6.0 - 8.5 (-14.3) µm, (L = 9.7 - 11.0 (-11.4) µm; L’ = 10.6 µm; W = (6.3-) 6.7 - 7.6 µm; W’ = 7",
+      "conf": "high",
+      "src": "[180/7/6] (8.0-) 8.9 - 12.9 (-17.8) × (5.3-) 6.0 - 8.5 (-14.3) µm, (L = 9.7 - 11.0 (-11.4) µm; L’ = 10.6 µm; W = (6.3-) 6.7 - 7.6 µm; W’ = 7.1 µm; Q =",
       "by": "regex"
     },
     "spore_width": {
@@ -36,23 +570,61 @@
         "ext_min": 5.3,
         "ext_max": 14.3
       },
-      "conf": "med",
-      "src": "[180/7/6] (8.0-) 8.9 - 12.9 (-17.8) × (5.3-) 6.0 - 8.5 (-14.3) µm, (L = 9.7 - 11.0 (-11.4) µm; L’ = 10.6 µm; W = (6.3-) 6.7 - 7.6 µm; W’ = 7",
+      "conf": "high",
+      "src": "[180/7/6] (8.0-) 8.9 - 12.9 (-17.8) × (5.3-) 6.0 - 8.5 (-14.3) µm, (L = 9.7 - 11.0 (-11.4) µm; L’ = 10.6 µm; W = (6.3-) 6.7 - 7.6 µm; W’ = 7.1 µm; Q =",
       "by": "regex"
     },
-    "clamps": {
-      "value": "present",
-      "conf": "med",
-      "src": "clamp state stated in full basidia text",
-      "by": "regex-fulltext"
+    "spore_q": {
+      "value": {
+        "min": 1.3,
+        "max": 1.7,
+        "ext_min": 1.21,
+        "ext_max": 2.0
+      },
+      "conf": "high",
+      "src": "…; W = (6.3-) 6.7 - 7.6 µm; W’ = 7.1 µm; Q = (1.21-) 1.30 - 1.70 (-2.0); Q = (1.40-) 1.47 - 1.59; Q’ = 1.50), hyaline, colorless, thin-walled, smooth, ",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "ellipsoid",
+        "elongate"
+      ],
+      "conf": "high",
+      "src": "…orless, thin-walled, smooth, inamyloid, ellipsoid, occasionally elongate, occasionally adaxially flattened, often subventricose, sometimes expanded at",
+      "by": "keyword"
+    },
+    "volva_form": {
+      "value": [
+        "limbate collar",
+        "circumscissile ring-zones"
+      ],
+      "conf": "high",
+      "src": "as saccate volva, obpyriform to ovoid at first, then flaring, narrowing downward but not obconic, lobate, 44 - 89 × 44 - 61 mm, white on outside surfa",
+      "by": "keyword"
+    },
+    "uv_remnants_pileus": {
+      "value": [
+        "patches",
+        "absent"
+      ],
+      "conf": "high",
+      "src": "absent or as robust, white patch.",
+      "by": "keyword"
+    },
+    "uv_tissue": {
+      "value": "mixed",
+      "conf": "high",
+      "src": "… not observed. On stipe base, interior: filamentous, undifferentiated hyphae 1.4 - 7.4 µm wide, branching, plentiful, singly and in fascicles interwov",
+      "by": "regex"
     },
     "pileus_diameter": {
       "value": {
         "min": 109.0,
         "max": 170.0
       },
-      "conf": "med",
-      "src": "109 - 170 mm wide, reddish orange over disc, paler toward margin, occasionally completely white to cream (albino form), convex, sometimes wi",
+      "conf": "high",
+      "src": "109 - 170 mm wide, reddish orange over disc, paler toward margin, occasionally completely white to cream (albino form), convex, sometimes with very lo",
       "by": "regex"
     },
     "pileus_color": {
@@ -62,14 +634,32 @@
         "orange",
         "red"
       ],
-      "conf": "med",
-      "src": "109 - 170 mm wide, reddish orange over disc, paler toward margin, occasionally completely white to cream (albino form), convex, sometimes wi",
+      "conf": "high",
+      "src": "109 - 170 mm wide, reddish orange over disc, paler toward margin, occasionally completely white to cream (albino form), convex, sometimes with very lo",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "short-striate",
+      "conf": "low",
+      "src": "short-striate (??R), nonappendiculate;",
+      "by": "keyword"
+    },
+    "margin_appendiculate": {
+      "value": false,
+      "conf": "low",
+      "src": "short-striate (??R), nonappendiculate;",
+      "by": "keyword"
+    },
+    "pileipellis_gelatinized": {
+      "value": true,
+      "conf": "high",
+      "src": "…ed into supra- and subpellis, partially gelatinized only at very surface, with gelatinization sometimes very limited or absent under volval patches ev",
       "by": "keyword"
     },
     "lamellae_attachment": {
       "value": "free",
-      "conf": "med",
-      "src": "free, crowded, yellow in mass, pale yellowish white in side view or (albino form",
+      "conf": "high",
+      "src": "free, crowded, yellow in mass, pale yellowish white in side view or (albino form) pale yellowish only between lamellae on underside of pileus, 8 - 12.",
       "by": "keyword"
     },
     "lamellae_color": {
@@ -77,51 +667,51 @@
         "white",
         "yellow"
       ],
-      "conf": "med",
-      "src": "free, crowded, yellow in mass, pale yellowish white in side view or (albino form",
+      "conf": "high",
+      "src": "free, crowded, yellow in mass, pale yellowish white in side view or (albino form) pale yellowish only between lamellae on underside of pileus, 8 - 12.",
       "by": "keyword"
     },
     "lamellae_spacing": {
       "value": "crowded",
-      "conf": "med",
-      "src": "free, crowded, yellow in mass, pale yellowish white in side view or (albino form",
+      "conf": "high",
+      "src": "free, crowded, yellow in mass, pale yellowish white in side view or (albino form) pale yellowish only between lamellae on underside of pileus, 8 - 12.",
       "by": "keyword"
     },
-    "stipe_length": {
-      "value": {
-        "min": 71.0,
-        "max": 227.0
-      },
-      "conf": "med",
-      "src": "71 - 227 × 24?? - 28 mm, with yellow ground, becoming whitish in lower portion or (in albi",
-      "by": "regex",
-      "flag": "uncertain-number"
+    "annulus_type": {
+      "value": "fragile/floccose",
+      "conf": "low",
+      "src": "…dge, membranous, skirt-like, eventually collapsing on stipe, copious, striate above, ?? below, sometimes with bits of limbus internus of universal vei",
+      "by": "keyword (stipe › partial veil)"
     },
-    "stipe_width": {
-      "value": {
-        "min": 24.0,
-        "max": 28.0
-      },
-      "conf": "med",
-      "src": "71 - 227 × 24?? - 28 mm, with yellow ground, becoming whitish in lower portion or (in albi",
-      "by": "regex",
-      "flag": "uncertain-number"
+    "annulus_position": {
+      "value": "superior",
+      "conf": "high",
+      "src": "subapical, yellowish white above and below or (in albino form) entirely white except for occasional yellowish tint to edge, membranous, skirt-like, ev",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "basidia_spore_number": {
+      "value": "4-spored",
+      "conf": "high",
+      "src": "46 - 72 × 8.9 - 13.0 µm, dominantly 4-, occasionally 2- or 1-sterigmate, with sterigmata up to 12.7 × 2.7 µm; clamps common, sometimes unevenly distri",
+      "by": "regex"
     },
     "host_family": {
       "value": [
         "Pinaceae",
-        "Fagaceae"
+        "Fagaceae",
+        "other"
       ],
-      "conf": "med",
-      "src": "Italy: Solitary to gregarious. At 200 - 800 m elev. Under Castanea and Quercus or with Pinus and Arbutus or with P. pina",
+      "conf": "high",
+      "src": "Italy: Solitary to gregarious. At 200 - 800 m elev. Under Castanea and Quercus or with Pinus and Arbutus or with P. pinaster and Cistus or with Q. sub",
       "by": "keyword"
     },
     "region": {
       "value": [
-        "Europe"
+        "Europe",
+        "Asia"
       ],
-      "conf": "med",
-      "src": "Italy: Solitary to gregarious. At 200 - 800 m elev. Under Castanea and Quercus or with Pinus and Arbutus or with P. pina",
+      "conf": "high",
+      "src": "Italy: Solitary to gregarious. At 200 - 800 m elev. Under Castanea and Quercus or with Pinus and Arbutus or with P. pinaster and Cistus or with Q. sub",
       "by": "keyword"
     }
   },
@@ -140,35 +730,23 @@
     },
     "spore_amyloid": {
       "value": "amyloid",
-      "conf": "med",
-      "src": "Bas (1969): [57/5/5] 11.0 - 13.5 × 7.0 - 9.0 μm, (Q = 1.40 - 1.80; Q = 1.60 - 1.70), thin-walled, amyloid, ellipsoid to elongate; apiculus s",
-      "by": "regex"
+      "conf": "high",
+      "src": "… - 1.80; Q = 1.60 - 1.70), thin-walled, amyloid, ellipsoid to elongate;",
+      "by": "regex-fulltext"
     },
-    "spore_length": {
-      "value": {
-        "min": 11.0,
-        "max": 13.5
-      },
-      "conf": "med",
-      "src": "Bas (1969): [57/5/5] 11.0 - 13.5 × 7.0 - 9.0 μm, (Q = 1.40 - 1.80; Q = 1.60 - 1.70), thin-walled, amyloid, ellipsoid to elongate; apiculus s",
-      "by": "regex"
-    },
-    "spore_width": {
-      "value": {
-        "min": 7.0,
-        "max": 9.0
-      },
-      "conf": "med",
-      "src": "Bas (1969): [57/5/5] 11.0 - 13.5 × 7.0 - 9.0 μm, (Q = 1.40 - 1.80; Q = 1.60 - 1.70), thin-walled, amyloid, ellipsoid to elongate; apiculus s",
-      "by": "regex"
+    "clamps": {
+      "value": "present",
+      "conf": "high",
+      "src": "…9): 55 - 75 × 10 - 13 μm, 4-sterigmate; clamps present.",
+      "by": "regex-fulltext"
     },
     "spore_q": {
       "value": {
         "min": 1.4,
         "max": 1.8
       },
-      "conf": "med",
-      "src": "Bas (1969): [57/5/5] 11.0 - 13.5 × 7.0 - 9.0 μm, (Q = 1.40 - 1.80; Q = 1.60 - 1.70), thin-walled, amyloid, ellipsoid to elongate; apiculus s",
+      "conf": "high",
+      "src": "…: [57/5/5] 11.0 - 13.5 × 7.0 - 9.0 μm, (Q = 1.40 - 1.80; Q = 1.60 - 1.70), thin-walled, amyloid, ellipsoid to elongate;",
       "by": "regex"
     },
     "spore_shape": {
@@ -176,37 +754,40 @@
         "ellipsoid",
         "elongate"
       ],
-      "conf": "med",
-      "src": "Bas (1969): [57/5/5] 11.0 - 13.5 × 7.0 - 9.0 μm, (Q = 1.40 - 1.80; Q = 1.60 - 1.70), thin-walled, amyloid, ellipsoid to elongate; apiculus s",
+      "conf": "high",
+      "src": "…Q = 1.60 - 1.70), thin-walled, amyloid, ellipsoid to elongate;",
       "by": "keyword"
-    },
-    "clamps": {
-      "value": "present",
-      "conf": "med",
-      "src": "clamp state stated in full basidia text",
-      "by": "regex-fulltext"
     },
     "volva_form": {
       "value": [
-        "friable-floccose patches/warts"
+        "conical/pyramidal warts"
       ],
-      "conf": "med",
-      "src": "Bas (1969): On pileus: filamentous hyphae 3 - 10 μm wide, rather abundant in upper part of warts, very abundant in lower part; inflated cell",
+      "conf": "high",
+      "src": "as rows of pyramidal warts or as irregular small warts on tips of recurved scales on lower stipe and upper part of bulb.",
+      "by": "keyword"
+    },
+    "uv_remnants_pileus": {
+      "value": [
+        "conical/pyramidal warts",
+        "floccose"
+      ],
+      "conf": "high",
+      "src": "as pyramidal warts, large (up to 4 mm high), white to brown, adnate to detersile, \"decreasing in size and passing gradually into a fine flocculence to",
       "by": "keyword"
     },
     "uv_tissue": {
       "value": "mixed",
-      "conf": "med",
-      "src": "Bas (1969): On pileus: filamentous hyphae 3 - 10 μm wide, rather abundant in upper part of warts, very abundant in lower part; inflated cell",
-      "by": "keyword"
+      "conf": "high",
+      "src": "Bas (1969): On pileus: filamentous hyphae 3 - 10 μm wide, rather abundant in upper part of warts, very abundant in lower part; inflated cells abundant",
+      "by": "regex"
     },
     "pileus_diameter": {
       "value": {
         "min": 80.0,
         "max": 150.0
       },
-      "conf": "med",
-      "src": "Bas (1969): 80 - 150 mm wide, white to ivory, at first hemipheric, later convex to plano-convex, shiny, viscid when moist; context white, un",
+      "conf": "high",
+      "src": "Bas (1969): 80 - 150 mm wide, white to ivory, at first hemipheric, later convex to plano-convex, shiny, viscid when moist;",
       "by": "regex"
     },
     "pileus_color": {
@@ -214,8 +795,20 @@
         "white",
         "cream/ivory"
       ],
-      "conf": "med",
-      "src": "Bas (1969): 80 - 150 mm wide, white to ivory, at first hemipheric, later convex to plano-convex, shiny, viscid when moist; context white, un",
+      "conf": "high",
+      "src": "Bas (1969): 80 - 150 mm wide, white to ivory, at first hemipheric, later convex to plano-convex, shiny, viscid when moist;",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "long-striate/sulcate",
+      "conf": "high",
+      "src": "nonsulcate, appendiculate;",
+      "by": "keyword"
+    },
+    "margin_appendiculate": {
+      "value": true,
+      "conf": "high",
+      "src": "nonsulcate, appendiculate;",
       "by": "keyword"
     },
     "pileus_surface": {
@@ -223,35 +816,42 @@
         "viscid",
         "shiny"
       ],
-      "conf": "med",
-      "src": "Bas (1969): 80 - 150 mm wide, white to ivory, at first hemipheric, later convex to plano-convex, shiny, viscid when moist; context white, un",
+      "conf": "high",
+      "src": "Bas (1969): 80 - 150 mm wide, white to ivory, at first hemipheric, later convex to plano-convex, shiny, viscid when moist;",
       "by": "keyword"
     },
     "context_color_change": {
       "value": "unchanging",
-      "conf": "med",
-      "src": "Bas (1969): 80 - 150 mm wide, white to ivory, at first hemipheric, later convex to plano-convex, shiny, viscid when moist; context white, un",
+      "conf": "high",
+      "src": "white, unchanging, firm;",
+      "by": "keyword"
+    },
+    "pileipellis_gelatinized": {
+      "value": true,
+      "conf": "high",
+      "src": "Bas (1969): distinctly gelatinized, golden yellow in alkaline solution; filamentous hyphae 2 - 7 μm, interwoven; vascular hyphae present.",
       "by": "keyword"
     },
     "lamellae_attachment": {
-      "value": "narrowly adnate",
-      "conf": "med",
-      "src": "Bas (1969): free to narrowly adnate, crowded, white with slight yellowish or pin",
+      "value": "free",
+      "conf": "high",
+      "src": "Bas (1969): free to narrowly adnate, crowded, white with slight yellowish or pinkish tinge, broad to very broad, with white subflocculose edge;",
       "by": "keyword"
     },
     "lamellae_color": {
       "value": [
         "white",
-        "yellow"
+        "yellow",
+        "pink"
       ],
-      "conf": "med",
-      "src": "Bas (1969): free to narrowly adnate, crowded, white with slight yellowish or pin",
+      "conf": "high",
+      "src": "Bas (1969): free to narrowly adnate, crowded, white with slight yellowish or pinkish tinge, broad to very broad, with white subflocculose edge;",
       "by": "keyword"
     },
     "lamellae_spacing": {
       "value": "crowded",
-      "conf": "med",
-      "src": "Bas (1969): free to narrowly adnate, crowded, white with slight yellowish or pin",
+      "conf": "high",
+      "src": "Bas (1969): free to narrowly adnate, crowded, white with slight yellowish or pinkish tinge, broad to very broad, with white subflocculose edge;",
       "by": "keyword"
     },
     "stipe_length": {
@@ -259,8 +859,8 @@
         "min": 120.0,
         "max": 200.0
       },
-      "conf": "med",
-      "src": "Bas (1969): 120 - 200 × 12 - 20 mm, white, cylindric or narrowing upward, silky; bulb larg",
+      "conf": "high",
+      "src": "Bas (1969): 120 - 200 × 12 - 20 mm, white, cylindric or narrowing upward, silky;",
       "by": "regex"
     },
     "stipe_width": {
@@ -268,32 +868,48 @@
         "min": 12.0,
         "max": 20.0
       },
-      "conf": "med",
-      "src": "Bas (1969): 120 - 200 × 12 - 20 mm, white, cylindric or narrowing upward, silky; bulb larg",
+      "conf": "high",
+      "src": "Bas (1969): 120 - 200 × 12 - 20 mm, white, cylindric or narrowing upward, silky;",
       "by": "regex"
     },
-    "stipe_surface": {
-      "value": [
-        "smooth"
-      ],
-      "conf": "med",
-      "src": "Bas (1969): 120 - 200 × 12 - 20 mm, white, cylindric or narrowing upward, silky; bulb larg",
+    "bulb_form": {
+      "value": "fusiform-rooting",
+      "conf": "high",
+      "src": "large, fusiform, rooting, up to 50 mm wide;",
       "by": "keyword"
+    },
+    "annulus_type": {
+      "value": "double",
+      "conf": "high",
+      "src": "…cal, pendent, membranous, white, ample, double, striate above, fibrillose-lacerate and (often) with many recurved scale below;",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "annulus_position": {
+      "value": "superior",
+      "conf": "high",
+      "src": "apical, pendent, membranous, white, ample, double, striate above, fibrillose-lacerate and (often) with many recurved scale below;",
+      "by": "keyword (stipe › partial veil)"
     },
     "odor": {
       "value": [
         "none"
       ],
-      "conf": "med",
-      "src": "Odor none until basidiome over mature. Taste not recorded.",
+      "conf": "high",
+      "src": "none until basidiome over mature.",
       "by": "keyword"
+    },
+    "basidia_spore_number": {
+      "value": "4-spored",
+      "conf": "high",
+      "src": "Bas (1969): 55 - 75 × 10 - 13 μm, 4-sterigmate; clamps present.",
+      "by": "regex"
     },
     "host_family": {
       "value": [
         "Pinaceae",
         "Fagaceae"
       ],
-      "conf": "med",
+      "conf": "high",
       "src": "Solitary. New Jersey: In sandy soil of Pinus rigida-Quercus barrens.",
       "by": "keyword"
     },
@@ -301,244 +917,8 @@
       "value": [
         "North America"
       ],
-      "conf": "med",
-      "src": "Solitary. New Jersey: In sandy soil of Pinus rigida-Quercus barrens.",
-      "by": "keyword"
-    }
-  },
-  "limacella_glioderma": {},
-  "amanita_muscaria": {
-    "subgenus": {
-      "value": "Amanita",
       "conf": "high",
-      "src": "breadcrumb: subgenus Amanita",
-      "by": "breadcrumb"
-    },
-    "section": {
-      "value": "Amanita",
-      "conf": "high",
-      "src": "breadcrumb: section Amanita",
-      "by": "breadcrumb"
-    },
-    "spore_amyloid": {
-      "value": "inamyloid",
-      "conf": "med",
-      "src": "amyloidity stated in full basidiospores text",
-      "by": "regex-fulltext"
-    },
-    "spore_length": {
-      "value": {
-        "min": 8.5,
-        "max": 11.5,
-        "ext_min": 7.4,
-        "ext_max": 13.1
-      },
-      "conf": "med",
-      "src": "[615/31/26] (7.4-) 8.5 - 11.5 (-13.1) × (5.6-) 6.5 - 8.5 (-9.8) µm, (L = (8.7-) 9.1 - 11.2 (-11.4) µm; L’ = 10.0 µm; W = (6.5-) 6.8 - 8.1 (-",
-      "by": "regex"
-    },
-    "spore_width": {
-      "value": {
-        "min": 6.5,
-        "max": 8.5,
-        "ext_min": 5.6,
-        "ext_max": 9.8
-      },
-      "conf": "med",
-      "src": "[615/31/26] (7.4-) 8.5 - 11.5 (-13.1) × (5.6-) 6.5 - 8.5 (-9.8) µm, (L = (8.7-) 9.1 - 11.2 (-11.4) µm; L’ = 10.0 µm; W = (6.5-) 6.8 - 8.1 (-",
-      "by": "regex"
-    },
-    "uv_tissue": {
-      "value": "filamentous-dominated",
-      "conf": "med",
-      "src": "On pileus: with elements generally erect, with gelatinized surface elements strongly yellow in 3% KOH; filamentous, undifferentiated hyphae",
-      "by": "keyword"
-    },
-    "pileus_diameter": {
-      "value": {
-        "min": 78.0,
-        "max": 143.0
-      },
-      "conf": "med",
-      "src": "78 - 143 mm wide, red-orange (redder than 8A8) to brilliant red to somewhat pale tomato red to Scarlet-Red (5R 4.4/16.0) to Grenadine Red (8",
-      "by": "regex"
-    },
-    "pileus_color": {
-      "value": [
-        "orange",
-        "red"
-      ],
-      "conf": "med",
-      "src": "78 - 143 mm wide, red-orange (redder than 8A8) to brilliant red to somewhat pale tomato red to Scarlet-Red (5R 4.4/16.0) to Grenadine Red (8",
-      "by": "keyword",
-      "source_color_codes": [
-        "8A8",
-        "5R 4.4/16.0",
-        "8.5R 5.4/13.0"
-      ]
-    },
-    "lamellae_attachment": {
-      "value": "adnate ± decurrent line",
-      "conf": "med",
-      "src": "free and remote to narrowly adnate without or with very faint decurrent line on",
-      "by": "keyword"
-    },
-    "stipe_length": {
-      "value": {
-        "min": 60.0,
-        "max": 210.0
-      },
-      "conf": "med",
-      "src": "60 - 210 × 8 - 22 mm, sometimes entirely white, often white or pale ochraceous white to cr",
-      "by": "regex"
-    },
-    "stipe_width": {
-      "value": {
-        "min": 8.0,
-        "max": 22.0
-      },
-      "conf": "med",
-      "src": "60 - 210 × 8 - 22 mm, sometimes entirely white, often white or pale ochraceous white to cr",
-      "by": "regex"
-    },
-    "odor": {
-      "value": [
-        "none"
-      ],
-      "conf": "med",
-      "src": "Odor lacking to faintly fungoid. Taste not recorded.",
-      "by": "keyword"
-    },
-    "spot_tests_other": {
-      "value": [
-        "laccase -"
-      ],
-      "conf": "med",
-      "src": "Spot test for laccase (syringaldazine) - negative throughout fruiting",
-      "by": "keyword"
-    },
-    "host_family": {
-      "value": [
-        "Pinaceae",
-        "Betulaceae"
-      ],
-      "conf": "med",
-      "src": "Jenkins & Petersen (1976) description of neotype: \"Beneath mixed Sorbus, Alnus, Picea, and Betula; all fruit bodies foun",
-      "by": "keyword"
-    }
-  },
-  "amanita_phalloides": {
-    "subgenus": {
-      "value": "Amanitina",
-      "conf": "high",
-      "src": "breadcrumb: subgenus Amanitina",
-      "by": "breadcrumb"
-    },
-    "section": {
-      "value": "Phalloideae",
-      "conf": "high",
-      "src": "breadcrumb: section Phalloideae",
-      "by": "breadcrumb"
-    },
-    "spore_amyloid": {
-      "value": "amyloid",
-      "conf": "med",
-      "src": "amyloidity stated in full basidiospores text",
-      "by": "regex-fulltext"
-    },
-    "spore_length": {
-      "value": {
-        "min": 7.5,
-        "max": 10.1,
-        "ext_min": 6.8,
-        "ext_max": 13.5
-      },
-      "conf": "med",
-      "src": "composite of data from all material revised by RET: [316/16/15] (6.8-) 7.5 - 10.1 (-13.5) × (5.5-) 6.0 - 8.0 (-10.5) µm, (L = (7.7-) 8.3 - 9",
-      "by": "regex"
-    },
-    "spore_width": {
-      "value": {
-        "min": 6.0,
-        "max": 8.0,
-        "ext_min": 5.5,
-        "ext_max": 10.5
-      },
-      "conf": "med",
-      "src": "composite of data from all material revised by RET: [316/16/15] (6.8-) 7.5 - 10.1 (-13.5) × (5.5-) 6.0 - 8.0 (-10.5) µm, (L = (7.7-) 8.3 - 9",
-      "by": "regex"
-    },
-    "pileus_diameter": {
-      "value": {
-        "min": 65.0,
-        "max": 152.0
-      },
-      "conf": "med",
-      "src": "(40±) 65 - 152 (-300+) mm wide, with ground color pale olive-green to yellowish green to yellow, usually appearing rather densely virgate wi",
-      "by": "regex"
-    },
-    "pileus_color": {
-      "value": [
-        "yellow",
-        "olive/green"
-      ],
-      "conf": "med",
-      "src": "(40±) 65 - 152 (-300+) mm wide, with ground color pale olive-green to yellowish green to yellow, usually appearing rather densely virgate wi",
-      "by": "keyword"
-    },
-    "lamellae_attachment": {
-      "value": "adnate ± decurrent line",
-      "conf": "med",
-      "src": "free to narrowly adnate, with or without decurrent line on stipe apex, crowded;",
-      "by": "keyword"
-    },
-    "lamellae_spacing": {
-      "value": "crowded",
-      "conf": "med",
-      "src": "free to narrowly adnate, with or without decurrent line on stipe apex, crowded;",
-      "by": "keyword"
-    },
-    "stipe_length": {
-      "value": {
-        "min": 8.0,
-        "max": 17.5
-      },
-      "conf": "med",
-      "src": "(35±-) 54+ - 135 (-300±) × 8 - 17.5 (-20+) mm, largely white to pale yellow below partial",
-      "by": "regex"
-    },
-    "odor": {
-      "value": [
-        "sweet/nauseous",
-        "none"
-      ],
-      "conf": "med",
-      "src": "Odor none or sickeningly sweet or with the nauseating sweetn",
-      "by": "keyword"
-    },
-    "spot_tests_other": {
-      "value": [
-        "tyrosinase -"
-      ],
-      "conf": "med",
-      "src": "Spot test for tyrosinase (L-tyrosine) - negative throughout basidiocar",
-      "by": "keyword"
-    },
-    "host_family": {
-      "value": [
-        "Pinaceae",
-        "Fagaceae"
-      ],
-      "conf": "med",
-      "src": "Solitary to scattered to subgregarious to gregarious to very abundant. Argentina: Under Quercus suber L. or under Pinus",
-      "by": "keyword"
-    },
-    "region": {
-      "value": [
-        "Central/South America"
-      ],
-      "conf": "med",
-      "src": "Solitary to scattered to subgregarious to gregarious to very abundant. Argentina: Under Quercus suber L. or under Pinus",
+      "src": "Solitary. New Jersey: In sandy soil of Pinus rigida-Quercus barrens. Bas (1969): U.S.A.: INDIANA—Unkn. Co. - Jakoma Park, 7.viii.1919 C. H. Kauffman s",
       "by": "keyword"
     }
   },
@@ -554,6 +934,4098 @@
       "conf": "high",
       "src": "breadcrumb: section Vaginatae",
       "by": "breadcrumb"
+    }
+  },
+  "limacella_glioderma": {
+    "region": {
+      "value": [
+        "Europe"
+      ],
+      "conf": "high",
+      "src": "Weiss et al. (1998) voucher for sequencing: GERMANY: BADEN-WÜRTTEMBERG—Unkn. loc.,s.d. unkn. coll. s.n. (HKAS 31561). Zhang et al. (2004) voucher for ",
+      "by": "keyword"
+    }
+  },
+  "amanita_pantherina": {
+    "subgenus": {
+      "value": "Amanita",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanita",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Amanita",
+      "conf": "high",
+      "src": "breadcrumb: section Amanita",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "inamyloid",
+      "conf": "high",
+      "src": "…yaline, colorless, smooth, thin-walled, inamyloid, broadly ellipsoid to ellipsoid, occasionally elongate, adaxially flattened; apiculus sublateral, cy",
+      "by": "regex-fulltext"
+    },
+    "clamps": {
+      "value": "absent",
+      "conf": "high",
+      "src": "…te, with sterigmata up to 6.5 × 2.5 µm; clamps not observed.",
+      "by": "regex-fulltext"
+    },
+    "spore_length": {
+      "value": {
+        "min": 8.5,
+        "max": 11.7,
+        "ext_min": 7.5,
+        "ext_max": 14.0
+      },
+      "conf": "high",
+      "src": "…ll material revised by RET: [340/17/10] (7.5-) 8.5-11.7 (-14.0) × (4.9-) 6.2-8.1 (-9.8) µm, (L = (9.4-) 9.5-11.2 (-11.3) µm; L’ = 10.2 µm; W = (6.6-) ",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 6.2,
+        "max": 8.1,
+        "ext_min": 4.9,
+        "ext_max": 9.8
+      },
+      "conf": "high",
+      "src": "…ll material revised by RET: [340/17/10] (7.5-) 8.5-11.7 (-14.0) × (4.9-) 6.2-8.1 (-9.8) µm, (L = (9.4-) 9.5-11.2 (-11.3) µm; L’ = 10.2 µm; W = (6.6-) ",
+      "by": "regex"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.28,
+        "max": 1.47,
+        "ext_min": 1.17,
+        "ext_max": 1.53
+      },
+      "conf": "high",
+      "src": "… (-12.0) × (6.0-) 6.5 - 8.5 (-9.0) μm, (Q = (1.17-) 1.28 - 1.47 (-1.53); Q = 1.36 ± 0.06). composite data from all material revised by RET: [340/17/10",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "broadly ellipsoid",
+        "ellipsoid",
+        "elongate",
+        "cylindric"
+      ],
+      "conf": "high",
+      "src": "…orless, smooth, thin-walled, inamyloid, broadly ellipsoid to ellipsoid, occasionally elongate, adaxially flattened; apiculus sublateral, cylindric to ",
+      "by": "keyword"
+    },
+    "volva_form": {
+      "value": [
+        "circumscissile ring-zones"
+      ],
+      "conf": "high",
+      "src": "as cothurnate ring near top of bulb, white or whitish, rather thick.",
+      "by": "keyword"
+    },
+    "uv_remnants_pileus": {
+      "value": [
+        "floccose"
+      ],
+      "conf": "high",
+      "src": "as densely distributed warts, cream to sordid cream, not changing dramatically on exposure, minutely verruculose, floccose, detersile.",
+      "by": "keyword",
+      "flag": "vocab-review"
+    },
+    "uv_tissue": {
+      "value": "mixed",
+      "conf": "high",
+      "src": "…ing and becoming partially gelatinized; filamentous, undifferentiated hyphae 2.2–8.0 µm wide, frequently branching, without apparent dominant orientat",
+      "by": "regex"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 50.0,
+        "max": 120.0,
+        "ext_min": 37.0
+      },
+      "conf": "high",
+      "src": "(37-) 50-120 mm wide, pale creamy tan to deep brown, hemispheric at first, then convex, finally plano-convex, viscid, dull;",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "cream/ivory",
+        "brown",
+        "tan"
+      ],
+      "conf": "high",
+      "src": "(37–) 50–120 mm wide, pale creamy tan to deep brown, hemispheric at first, then convex, finally plano-convex, viscid, dull;",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "short-striate",
+      "conf": "high",
+      "src": "short striate (0.1–0.15R), nonappendiculate, inflexed at first, then decurved;",
+      "by": "keyword",
+      "flag": "review"
+    },
+    "margin_appendiculate": {
+      "value": false,
+      "conf": "high",
+      "src": "short striate (0.1–0.15R), nonappendiculate, inflexed at first, then decurved;",
+      "by": "keyword"
+    },
+    "pileus_surface": {
+      "value": [
+        "viscid"
+      ],
+      "conf": "high",
+      "src": "(37–) 50–120 mm wide, pale creamy tan to deep brown, hemispheric at first, then convex, finally plano-convex, viscid, dull;",
+      "by": "keyword"
+    },
+    "context_color_change": {
+      "value": "unchanging",
+      "conf": "high",
+      "src": "white, unchanging when cut or bruised, 6–7 mm thick at stipe, thinning evenly toward margin, membranous for last few mm;",
+      "by": "keyword"
+    },
+    "pileipellis_gelatinized": {
+      "value": true,
+      "conf": "high",
+      "src": "75–115 µm thick, orange-brown, gelatinizing and paler at the surface; filamentous, undifferentiated hyphae 1.0–5.8 µm wide, branching, densely interwo",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "free",
+      "conf": "high",
+      "src": "free to remote without decurrent line on stipe apex, close, whitish in mass, white in side view, 7–10 mm broad;",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white"
+      ],
+      "conf": "high",
+      "src": "free to remote without decurrent line on stipe apex, close, whitish in mass, white in side view, 7–10 mm broad;",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "close",
+      "conf": "high",
+      "src": "…e without decurrent line on stipe apex, close, whitish in mass, white in side view, 7–10 mm broad;",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 50.0,
+        "max": 150.0
+      },
+      "conf": "high",
+      "src": "50-150 × 10-30 mm, white, becoming slightly tannish in age, with surface shaggy (even above partial veil except for appressed pulverulence at apex), s",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 10.0,
+        "max": 30.0
+      },
+      "conf": "high",
+      "src": "50-150 × 10-30 mm, white, becoming slightly tannish in age, with surface shaggy (even above partial veil except for appressed pulverulence at apex), s",
+      "by": "regex"
+    },
+    "stipe_surface": {
+      "value": [
+        "squamose"
+      ],
+      "conf": "high",
+      "src": "50–150 × 10–30 mm, white, becoming slightly tannish in age, with surface shaggy (even above partial veil except for appressed pulverulence at apex), s",
+      "by": "keyword"
+    },
+    "bulb_form": {
+      "value": "fusiform-rooting",
+      "conf": "high",
+      "src": "up to 21± mm long, ovoid to subfusiform;",
+      "by": "keyword"
+    },
+    "annulus_type": {
+      "value": "double",
+      "conf": "high",
+      "src": "supra- to submedian, membranous, white, double-edged, flaring upward or pendent;",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "odor": {
+      "value": [
+        "none"
+      ],
+      "conf": "high",
+      "src": "indistinct.",
+      "by": "keyword"
+    },
+    "spot_tests_other": {
+      "value": [
+        "tyrosinase +",
+        "laccase -"
+      ],
+      "conf": "high",
+      "src": "Spot test for laccase (syringaldazine) - negative throughout in young, mature, and old basidiomes. Spot test for tyrosinase (paracresol) - in immature",
+      "by": "regex"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Fagaceae",
+        "Betulaceae"
+      ],
+      "conf": "high",
+      "src": "Subgregarious. Czech Republic: With Fagus sylvatica L. or under Carpinus, Corylus, and Pinus or with Picea abies (L.) Karst. or with Quercus. France: ",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "Europe",
+        "Africa"
+      ],
+      "conf": "high",
+      "src": "Subgregarious. Czech Republic: With Fagus sylvatica L. or under Carpinus, Corylus, and Pinus or with Picea abies (L.) Karst. or with Quercus. France: ",
+      "by": "keyword"
+    }
+  },
+  "amanita_gemmata": {
+    "subgenus": {
+      "value": "Amanita",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanita",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Amanita",
+      "conf": "high",
+      "src": "breadcrumb: section Amanita",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "inamyloid",
+      "conf": "high",
+      "src": "…yaline, colorless, smooth, thin-walled, inamyloid, broadly ellipsoid to ellipsoid, infrequently subglobose, adaxially flattened;",
+      "by": "regex-fulltext"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.2,
+        "max": 1.5,
+        "ext_min": 1.12,
+        "ext_max": 1.67
+      },
+      "conf": "high",
+      "src": "…10.0 μm; W = 6.9 - 7.8 μm; W' = 7.5 μm; Q = (1.12-) 1.20 - 1.50 (-1.67); Q = 1.29 - 1.39; Q' = 1.35), hyaline, colorless, smooth, thin-walled, inamylo",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "subglobose",
+        "broadly ellipsoid",
+        "ellipsoid"
+      ],
+      "conf": "high",
+      "src": "…orless, smooth, thin-walled, inamyloid, broadly ellipsoid to ellipsoid, infrequently subglobose, adaxially flattened;",
+      "by": "keyword"
+    }
+  },
+  "amanita_grauiana": {
+    "subgenus": {
+      "value": "Amanita",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanita",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Amarrendiae",
+      "conf": "high",
+      "src": "breadcrumb: section Amarrendiae",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "inamyloid",
+      "conf": "type",
+      "src": "…yaline, colorless, thin-walled, smooth, inamyloid, ellipsoid, occasionally broadly ellipsoid, occasionally elongate;",
+      "by": "regex-fulltext"
+    },
+    "spore_length": {
+      "value": {
+        "min": 10.8,
+        "max": 16.5,
+        "ext_min": 9.0,
+        "ext_max": 17.0
+      },
+      "conf": "type",
+      "src": "[40/2/2] (9.0-) 10.8-16.5 (-17.0) × (7.9-) 8.0-10.3 (-14.0) µm, (L = 12.8-13.2 µm; L' = 13.0 µm; W = 8.8-8.9 µm; W' = 8.9 µm; Q = (1.23-) 1.30-1.62 (-",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 8.0,
+        "max": 10.3,
+        "ext_min": 7.9,
+        "ext_max": 14.0
+      },
+      "conf": "type",
+      "src": "[40/2/2] (9.0-) 10.8-16.5 (-17.0) × (7.9-) 8.0-10.3 (-14.0) µm, (L = 12.8-13.2 µm; L' = 13.0 µm; W = 8.8-8.9 µm; W' = 8.9 µm; Q = (1.23-) 1.30-1.62 (-",
+      "by": "regex"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.3,
+        "max": 1.62,
+        "ext_min": 1.23,
+        "ext_max": 1.65
+      },
+      "conf": "type",
+      "src": "…= 13.0 µm; W = 8.8-8.9 µm; W' = 8.9 µm; Q = (1.23-) 1.30-1.62 (-1.65); Q = 1.43-1.50; Q' = 1.46), hyaline, colorless, thin-walled, smooth, inamyloid, ",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "broadly ellipsoid",
+        "ellipsoid",
+        "elongate"
+      ],
+      "conf": "type",
+      "src": "…orless, thin-walled, smooth, inamyloid, ellipsoid, occasionally broadly ellipsoid, occasionally elongate;",
+      "by": "keyword"
+    },
+    "volva_form": {
+      "value": [
+        "limbate collar"
+      ],
+      "conf": "type",
+      "src": "as scattered warts near stipe base, “poorly developed,” as warts (Garrido 1988: fig. 77) or as brief weak limb (Garrido 1988: fig. 78).",
+      "by": "keyword"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 60.0,
+        "max": 90.0,
+        "ext_max": 200.0
+      },
+      "conf": "low",
+      "src": "60-90 (-200) mm wide, approximately gray-brown, semiglobose, later planar with depressed disc, ?; ??",
+      "by": "regex",
+      "flag": "uncertain-number"
+    },
+    "pileus_color": {
+      "value": [
+        "brown",
+        "gray"
+      ],
+      "conf": "low",
+      "src": "60–90 (–200) mm wide, approximately gray-brown, semiglobose, later planar with depressed disc, ?; ??",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "short-striate",
+      "conf": "type",
+      "src": "short striate, extending slightly beyond ends of lamellae (Garrido 1988: fig. 77), not truly appendiculate, but sometimes bearing parts of partial and",
+      "by": "keyword",
+      "flag": "review"
+    },
+    "margin_appendiculate": {
+      "value": true,
+      "conf": "type",
+      "src": "short striate, extending slightly beyond ends of lamellae (Garrido 1988: fig. 77), not truly appendiculate, but sometimes bearing parts of partial and",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "free",
+      "conf": "low",
+      "src": "??free, white to pale leather colored, with edges at first concolorous with lamella face (later grayish red-brown);",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white",
+        "gray",
+        "brown"
+      ],
+      "conf": "low",
+      "src": "??free, white to pale leather colored, with edges at first concolorous with lamella face (later grayish red-brown);",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 75.0,
+        "max": 135.0,
+        "ext_max": 235.0
+      },
+      "conf": "type",
+      "src": "75-135 (-235) × 18-24 (-28) mm, bearing mixed colors tinted with lilac, later lilac-red-brown, linearly striate near apex;",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 18.0,
+        "max": 24.0,
+        "ext_max": 28.0
+      },
+      "conf": "type",
+      "src": "75-135 (-235) × 18-24 (-28) mm, bearing mixed colors tinted with lilac, later lilac-red-brown, linearly striate near apex;",
+      "by": "regex"
+    },
+    "stipe_surface": {
+      "value": [
+        "striate"
+      ],
+      "conf": "type",
+      "src": "75–135 (–235) × 18–24 (–28) mm, bearing mixed colors tinted with lilac, later lilac-red-brown, linearly striate near apex;",
+      "by": "keyword"
+    },
+    "annulus_type": {
+      "value": "fragile/floccose",
+      "conf": "type",
+      "src": "present in young material, ephemeral;",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "koh_pileus": {
+      "value": "none",
+      "conf": "type",
+      "src": "KOH - negative. The following have all been found to be absent from A. grauiana (Garrido 1988): amanitin, phalloidin, muscimol, and muscarin. Lamellae",
+      "by": "regex"
+    },
+    "host_family": {
+      "value": [
+        "other"
+      ],
+      "conf": "type",
+      "src": "Nothofagus glauca or N. obliqua mixed with Chusquea (e.g., C. quila).",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "Central/South America"
+      ],
+      "conf": "type",
+      "src": "Nothofagus glauca or N. obliqua mixed with Chusquea (e.g., C. quila). from protolog: CHILE: LA ARAUCANIA—Angol, Parq. Nahuelbuta, 19.v.1982 N. Garrido",
+      "by": "keyword"
+    }
+  },
+  "amanita_umbrinella": {
+    "subgenus": {
+      "value": "Amanita",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanita",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Amarrendiae",
+      "conf": "high",
+      "src": "breadcrumb: section Amarrendiae",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "inamyloid",
+      "conf": "type",
+      "src": "… × 8.0 μm, (Q = 1.28), hyaline, smooth, inamyloid, broadly ellipsoid;",
+      "by": "regex-fulltext"
+    },
+    "clamps": {
+      "value": "absent",
+      "conf": "type",
+      "src": "…ate, with sterigmata up to 5.6 μm long; clamps absent. [Note: Because of the similarity of the present species with A. murinoflammeum, it is probable ",
+      "by": "regex-fulltext"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.28,
+        "max": 1.28
+      },
+      "conf": "high",
+      "src": "…pores of type): [2/1/1] 10.2 × 8.0 μm, (Q = 1.28), hyaline, smooth, inamyloid, broadly ellipsoid;",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "broadly ellipsoid"
+      ],
+      "conf": "type",
+      "src": "…(Q = 1.28), hyaline, smooth, inamyloid, broadly ellipsoid;",
+      "by": "keyword"
+    },
+    "volva_form": {
+      "value": [
+        "limbate collar",
+        "friable-floccose patches/warts"
+      ],
+      "conf": "type",
+      "src": "as free margin or limbate volva, friable, fugacious. from protolog (A. bambra): up to 89 × 32 mm, whitish, sometimes grayish above(?), \"swollen above,",
+      "by": "keyword"
+    },
+    "uv_remnants_pileus": {
+      "value": [
+        "patches"
+      ],
+      "conf": "type",
+      "src": "as sparse grayish white warts or patches. from protolog (A. bambra): up to 102 mm wide, near Drab but a little lighter or darker or Hair Brown or Bist",
+      "by": "keyword",
+      "flag": "vocab-review"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 75.0,
+        "max": 75.0
+      },
+      "conf": "high",
+      "src": "from protolog: ca. 75 mm wide, grayish deep brown to olive-chestnut, initially hemispheric, then convex and finally planar and even slightly depressed",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "brown",
+        "olive/green",
+        "gray"
+      ],
+      "conf": "high",
+      "src": "from protolog: ca. 75 mm wide, grayish deep brown to olive-chestnut, initially hemispheric, then convex and finally planar and even slightly depressed",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "short-striate",
+      "conf": "low",
+      "src": "briefly striate; not described;",
+      "by": "keyword"
+    },
+    "pileus_surface": {
+      "value": [
+        "viscid",
+        "dry",
+        "shiny"
+      ],
+      "conf": "high",
+      "src": "from protolog: ca. 75 mm wide, grayish deep brown to olive-chestnut, initially hemispheric, then convex and finally planar and even slightly depressed",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "adnate ± decurrent line",
+      "conf": "high",
+      "src": "from protolog: barely adnate, moderately crowded, white to pale cream, often taking on pinkish tint in age, becoming more or less distinctly purple in",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white",
+        "cream/ivory",
+        "pink"
+      ],
+      "conf": "high",
+      "src": "from protolog: barely adnate, moderately crowded, white to pale cream, often taking on pinkish tint in age, becoming more or less distinctly purple in",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "crowded",
+      "conf": "high",
+      "src": "…rom protolog: barely adnate, moderately crowded, white to pale cream, often taking on pinkish tint in age, becoming more or less distinctly purple in ",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 75.0,
+        "max": 75.0
+      },
+      "conf": "high",
+      "src": "from protolog: ca. 75 × 15 mm, white, tinged with color of pileus below, robust, cylindric or slightly narrowing upward, fibrillose;",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 15.0,
+        "max": 15.0
+      },
+      "conf": "high",
+      "src": "from protolog: ca. 75 × 15 mm, white, tinged with color of pileus below, robust, cylindric or slightly narrowing upward, fibrillose;",
+      "by": "regex"
+    },
+    "stipe_surface": {
+      "value": [
+        "fibrillose"
+      ],
+      "conf": "high",
+      "src": "from protolog: ca. 75 × 15 mm, white, tinged with color of pileus below, robust, cylindric or slightly narrowing upward, fibrillose;",
+      "by": "keyword"
+    },
+    "annulus_type": {
+      "value": "fragile/floccose",
+      "conf": "type",
+      "src": "…tant, slight to ample\", striate above, \"soon disappearing\";",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "annulus_position": {
+      "value": "median",
+      "conf": "type",
+      "src": "…r sordid, lightly striate, persistent; \"median to distant, slight to ample\", striate above, \"soon disappearing\";",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "basidia_spore_number": {
+      "value": "4-spored",
+      "conf": "type",
+      "src": "…. length = 51 μm, avg. width = 12.3 μm, 4-sterigmate, with sterigmata up to 5.6 μm long; clamps absent. [Note: Because of the similarity of the presen",
+      "by": "regex"
+    },
+    "region": {
+      "value": [
+        "Europe",
+        "Australasia"
+      ],
+      "conf": "high",
+      "src": "from protolog: Terrestrial in sandy soil. from protolog: AUSTRALIA: NEW SOUTH WALES—Unkn. LGA—Milson Isl., Hawkesbury R., 14.iv.1913 unkn. coll. [J. B",
+      "by": "keyword"
+    }
+  },
+  "amanita_jacksonii": {
+    "subgenus": {
+      "value": "Amanita",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanita",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Caesareae",
+      "conf": "high",
+      "src": "breadcrumb: section Caesareae",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "inamyloid",
+      "conf": "high",
+      "src": "…yaline, colorless, smooth, thin-walled, inamyloid, broadly ellipsoid to ellipsoid, infrequently subglobose, infrequently “giant” or misshapen;",
+      "by": "regex-fulltext"
+    },
+    "spore_length": {
+      "value": {
+        "min": 7.8,
+        "max": 10.1,
+        "ext_min": 7.0,
+        "ext_max": 13.0
+      },
+      "conf": "high",
+      "src": "[337/16/12] (7.0-) 7.8 - 10.1 (-13.0) × (5.2-) 6.0 - 7.5 (-8.7) µm, (L = (8.1-) 8.4 - 9.5 (-10.0) µm; L’ = 8.9 µm; W = (6.0-) 6.3 - 7.1 (-7.3) µm; W’ ",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 6.0,
+        "max": 7.5,
+        "ext_min": 5.2,
+        "ext_max": 8.7
+      },
+      "conf": "high",
+      "src": "[337/16/12] (7.0-) 7.8 - 10.1 (-13.0) × (5.2-) 6.0 - 7.5 (-8.7) µm, (L = (8.1-) 8.4 - 9.5 (-10.0) µm; L’ = 8.9 µm; W = (6.0-) 6.3 - 7.1 (-7.3) µm; W’ ",
+      "by": "regex"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.2,
+        "max": 1.53,
+        "ext_min": 1.11,
+        "ext_max": 1.63
+      },
+      "conf": "high",
+      "src": "…6.0-) 6.3 - 7.1 (-7.3) µm; W’ = 6.7 µm; Q = (1.11-) 1.20 - 1.53 (-1.63); Q = 1.25 - 1.42 (-1.47); Q’ = 1.33), hyaline, colorless, smooth, thin-walled,",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "subglobose",
+        "broadly ellipsoid",
+        "ellipsoid"
+      ],
+      "conf": "high",
+      "src": "…orless, smooth, thin-walled, inamyloid, broadly ellipsoid to ellipsoid, infrequently subglobose, infrequently “giant” or misshapen;",
+      "by": "keyword"
+    },
+    "volva_form": {
+      "value": [
+        "limbate collar",
+        "friable-floccose patches/warts"
+      ],
+      "conf": "high",
+      "src": "as saccate volva, often with two lobes, white, soft, cottony on exterior, rather tough, top of limb reaching 43 - 70 mm from stipe base, 26- - 30+ mm ",
+      "by": "keyword"
+    },
+    "uv_remnants_pileus": {
+      "value": [
+        "floccose",
+        "absent"
+      ],
+      "conf": "high",
+      "src": "usually absent, occasionally as thick cottony white calyptra; pileipellis rather thick.",
+      "by": "keyword"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 80.0,
+        "max": 112.0
+      },
+      "conf": "high",
+      "src": "80 - 112 mm wide, brilliant red to red-orange over disk [with no color sufficiently brilliant to match this in Kornerup & Wanscher (1978)], orange-red",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "yellow",
+        "orange",
+        "red"
+      ],
+      "conf": "high",
+      "src": "80 - 112 mm wide, brilliant red to red-orange over disk [with no color sufficiently brilliant to match this in Kornerup & Wanscher (1978)], orange-red",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "short-striate",
+      "conf": "high",
+      "src": "striate (0.4R - 0.45R), nonappendiculate;",
+      "by": "keyword",
+      "flag": "review"
+    },
+    "margin_appendiculate": {
+      "value": false,
+      "conf": "high",
+      "src": "striate (0.4R - 0.45R), nonappendiculate;",
+      "by": "keyword"
+    },
+    "pileus_surface": {
+      "value": [
+        "viscid",
+        "shiny"
+      ],
+      "conf": "high",
+      "src": "80 - 112 mm wide, brilliant red to red-orange over disk [with no color sufficiently brilliant to match this in Kornerup & Wanscher (1978)], orange-red",
+      "by": "keyword"
+    },
+    "context_color_change": {
+      "value": "unchanging",
+      "conf": "high",
+      "src": "…ow pileipellis and just above lamellae, unchanging when cut or bruised, 5.5 - 9 mm thick, thinning evenly for about one half to three-quarters radius,",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "free",
+      "conf": "high",
+      "src": "free to narrowly adnate, some with short decurrent tooth, sometimes with short decurrent line on stipe apex, subcrowded to crowded, orange-yellow to y",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "yellow",
+        "orange"
+      ],
+      "conf": "high",
+      "src": "free to narrowly adnate, some with short decurrent tooth, sometimes with short decurrent line on stipe apex, subcrowded to crowded, orange-yellow to y",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "crowded",
+      "conf": "high",
+      "src": "…ith short decurrent line on stipe apex, subcrowded to crowded, orange-yellow to yellow-orange to yellow (e.g., 2A3-4) in mass, pale yellow to yellow (",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 90.0,
+        "max": 144.0
+      },
+      "conf": "high",
+      "src": "90 - 144 × 9.5 - 15.5 mm, yellow (e.g., 4A4) to orange-yellow, sometimes pale orange-yellow (e.g., 5A4) above partial veil and then concolorous with u",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 9.5,
+        "max": 15.5
+      },
+      "conf": "high",
+      "src": "90 - 144 × 9.5 - 15.5 mm, yellow (e.g., 4A4) to orange-yellow, sometimes pale orange-yellow (e.g., 5A4) above partial veil and then concolorous with u",
+      "by": "regex"
+    },
+    "stipe_surface": {
+      "value": [
+        "fibrillose"
+      ],
+      "conf": "high",
+      "src": "90 - 144 × 9.5 - 15.5 mm, yellow (e.g., 4A4) to orange-yellow, sometimes pale orange-yellow (e.g., 5A4) above partial veil and then concolorous with u",
+      "by": "keyword"
+    },
+    "annulus_type": {
+      "value": "membranous skirt",
+      "conf": "high",
+      "src": "superior, membranous, with thickened margin, 6A4-5 or slightly grayer than 5A4 or paler above, concolorous or more reddish orange (e.g., 7A6-8) below,",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "annulus_position": {
+      "value": "superior",
+      "conf": "high",
+      "src": "superior, membranous, with thickened margin, 6A4-5 or slightly grayer than 5A4 or paler above, concolorous or more reddish orange (e.g., 7A6-8) below,",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "spot_tests_other": {
+      "value": [
+        "tyrosinase +",
+        "laccase -"
+      ],
+      "conf": "high",
+      "src": "Spot test for laccase (syringaldazine): negative throughout basidiome. Spot test for tyrosinase (L-tyrosine): positive in scattered areas of one or mo",
+      "by": "regex"
+    },
+    "basidia_spore_number": {
+      "value": "4-spored",
+      "conf": "high",
+      "src": "…walled, clavate to broadly subfusiform, 4-sterigmate, with sterigmata up to ? × ? µm; clamps relatively common, prominent.",
+      "by": "regex"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Fagaceae",
+        "Betulaceae"
+      ],
+      "conf": "high",
+      "src": "Solitary to subgregarious. Prov. Québec: In young Quercus forest. Hidalgo edo.: Under Pinus patula in cloud (mesophytic) forest of Pinus and Quercus. ",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "North America"
+      ],
+      "conf": "high",
+      "src": "Solitary to subgregarious. Prov. Québec: In young Quercus forest. Hidalgo edo.: Under Pinus patula in cloud (mesophytic) forest of Pinus and Quercus. ",
+      "by": "keyword"
+    }
+  },
+  "amanita_hemibapha": {
+    "subgenus": {
+      "value": "Amanita",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanita",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Caesareae",
+      "conf": "high",
+      "src": "breadcrumb: section Caesareae",
+      "by": "breadcrumb"
+    },
+    "spore_length": {
+      "value": {
+        "min": 8.0,
+        "max": 9.5,
+        "ext_max": 10.0
+      },
+      "conf": "type",
+      "src": "…. Bas’ notes on holotype in K: [20/2/1] 8.0 - 9.5 (-10.0) × 5.5 - 6.5 (-7.0) µm, (Q = 1.30 - 1.60; Q = 1.40 - 1.50). Spores from Vrinda 625 (Kerala) p",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 5.5,
+        "max": 6.5,
+        "ext_max": 7.0
+      },
+      "conf": "type",
+      "src": "…. Bas’ notes on holotype in K: [20/2/1] 8.0 - 9.5 (-10.0) × 5.5 - 6.5 (-7.0) µm, (Q = 1.30 - 1.60; Q = 1.40 - 1.50). Spores from Vrinda 625 (Kerala) p",
+      "by": "regex"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.3,
+        "max": 1.6
+      },
+      "conf": "type",
+      "src": "…0 - 9.5 (-10.0) × 5.5 - 6.5 (-7.0) µm, (Q = 1.30 - 1.60; Q = 1.40 - 1.50). Spores from Vrinda 625 (Kerala) per RET: [20/1/1] (7.5-) 7.9 - 10.1 (-10.2)",
+      "by": "regex"
+    },
+    "region": {
+      "value": [
+        "Asia"
+      ],
+      "conf": "type",
+      "src": "On the ground. SRI LANKA: CENTRAL PROV.—Kandy Distr. - ca. Peradeniya, vii.1868 Thwaites 700 (holotype, K). INDIA: KERALA— Thiruvananthapuram (Trivand",
+      "by": "keyword"
+    }
+  },
+  "amanita_crocea": {
+    "subgenus": {
+      "value": "Amanita",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanita",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Vaginatae",
+      "conf": "high",
+      "src": "breadcrumb: section Vaginatae",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "inamyloid",
+      "conf": "high",
+      "src": "…yaline, colorless, thin-walled, smooth, inamyloid, cyanophilic, globose to subglobose, infrequently broadly ellipsoid, adaxially flattened;",
+      "by": "regex-fulltext"
+    },
+    "clamps": {
+      "value": "absent",
+      "conf": "high",
+      "src": "…te, with sterigmata up to 8.9 × 4.0 µm; clamps not observed.",
+      "by": "regex-fulltext"
+    },
+    "spore_length": {
+      "value": {
+        "min": 9.4,
+        "max": 11.8,
+        "ext_min": 8.0,
+        "ext_max": 18.8
+      },
+      "conf": "high",
+      "src": "[521/27/18] (8.0-) 9.4 - 11.8 (-18.8) × (7.5-) 8.5 - 11.0 (-16.0) µm, (L = (9.8-) 10.0 - 11.1 (-11.3) µm; L’ = 10.6 µm; W = (8.9-) 9.1 - 10.5 µm; W’ =",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 8.5,
+        "max": 11.0,
+        "ext_min": 7.5,
+        "ext_max": 16.0
+      },
+      "conf": "high",
+      "src": "[521/27/18] (8.0-) 9.4 - 11.8 (-18.8) × (7.5-) 8.5 - 11.0 (-16.0) µm, (L = (9.8-) 10.0 - 11.1 (-11.3) µm; L’ = 10.6 µm; W = (8.9-) 9.1 - 10.5 µm; W’ =",
+      "by": "regex"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.04,
+        "max": 1.16,
+        "ext_min": 1.01,
+        "ext_max": 1.28
+      },
+      "conf": "high",
+      "src": "… W = (8.9-) 9.1 - 10.5 µm; W’ = 9.7 µm; Q = (1.01-) 1.04 - 1.16 (-1.28); Q = 1.07 - 1.10 (-1.11); Q’ = 1.10), hyaline, colorless, thin-walled, smooth,",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "globose",
+        "subglobose",
+        "broadly ellipsoid"
+      ],
+      "conf": "high",
+      "src": "…walled, smooth, inamyloid, cyanophilic, globose to subglobose, infrequently broadly ellipsoid, adaxially flattened;",
+      "by": "keyword"
+    },
+    "volva_form": {
+      "value": [
+        "limbate collar"
+      ],
+      "conf": "high",
+      "src": "as saccate volva with two limbs, membranous, ample, smooth, leathery, exterior entirely white or white below and white to pale peach above or pale cre",
+      "by": "keyword"
+    },
+    "uv_remnants_pileus": {
+      "value": [
+        "absent"
+      ],
+      "conf": "high",
+      "src": "absent.",
+      "by": "keyword"
+    },
+    "uv_tissue": {
+      "value": "mixed",
+      "conf": "high",
+      "src": "… not observed. On stipe base, interior: filamentous, undifferentiated hyphae 1.5 - 11.6 µm wide, branching, dominating, in broad fascicles and singly,",
+      "by": "regex"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 43.0,
+        "max": 100.0
+      },
+      "conf": "high",
+      "src": "PILEUS: 43 - 100 mm wide, “aurore vif ou safrané” to brownish salmon-ochraceous (between 7.5YR 7/6 and 7.5YR 7/8) to brownish ochraceous orange (5-7.5",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "yellow",
+        "orange",
+        "pink",
+        "brown"
+      ],
+      "conf": "high",
+      "src": "PILEUS: 43 - 100 mm wide, “aurore vif ou safrané” to brownish salmon-ochraceous (between 7.5YR 7/6 and 7.5YR 7/8) to brownish ochraceous orange (5-7.5",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "long-striate/sulcate",
+      "conf": "high",
+      "src": "striate (0.15 - 0.3R), nonappendiculate;",
+      "by": "keyword"
+    },
+    "margin_appendiculate": {
+      "value": false,
+      "conf": "high",
+      "src": "striate (0.15 - 0.3R), nonappendiculate;",
+      "by": "keyword"
+    },
+    "pileus_surface": {
+      "value": [
+        "viscid"
+      ],
+      "conf": "high",
+      "src": "PILEUS: 43 - 100 mm wide, “aurore vif ou safrané” to brownish salmon-ochraceous (between 7.5YR 7/6 and 7.5YR 7/8) to brownish ochraceous orange (5-7.5",
+      "by": "keyword"
+    },
+    "context_color_change": {
+      "value": "unchanging",
+      "conf": "high",
+      "src": "…sh white, a little watersoaked in disk, unchanging when bruised, 2± mm thick at stipe, thinning regularly for 85±% of radius, then membranous to margi",
+      "by": "keyword"
+    },
+    "pileipellis_gelatinized": {
+      "value": true,
+      "conf": "high",
+      "src": "…ally without distinct suprapellis, only gelatinized at surface or (occasionally) to depth of < 10 µm; filamentous, undifferentiated hyphae 2.0 - 7.5 µ",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "free",
+      "conf": "high",
+      "src": "free or with a very thin connecting line, with a very faint decurrent line on stipe apex (lens), subcrowded to crowded, cream in mass sometimes with s",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white",
+        "cream/ivory",
+        "pink"
+      ],
+      "conf": "high",
+      "src": "free or with a very thin connecting line, with a very faint decurrent line on stipe apex (lens), subcrowded to crowded, cream in mass sometimes with s",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "crowded",
+      "conf": "high",
+      "src": "…nt decurrent line on stipe apex (lens), subcrowded to crowded, cream in mass sometimes with slight salmon or salmon-pinkish reflection (\"offrent à la ",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 85.0,
+        "max": 230.0
+      },
+      "conf": "high",
+      "src": "85 - 230 × 7 - 14 mm, creamy to yellow-cream to pale orange (5A4, 7.5YR 8/4) or pale brownish salmon-buff or concolorous with (but often lighter than)",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 7.0,
+        "max": 14.0
+      },
+      "conf": "high",
+      "src": "85 - 230 × 7 - 14 mm, creamy to yellow-cream to pale orange (5A4, 7.5YR 8/4) or pale brownish salmon-buff or concolorous with (but often lighter than)",
+      "by": "regex"
+    },
+    "stipe_surface": {
+      "value": [
+        "squamose",
+        "striate"
+      ],
+      "conf": "high",
+      "src": "85 - 230 × 7 - 14 mm, creamy to yellow-cream to pale orange (5A4, 7.5YR 8/4) or pale brownish salmon-buff or concolorous with (but often lighter than)",
+      "by": "keyword"
+    },
+    "annulus_type": {
+      "value": "absent",
+      "conf": "high",
+      "src": "absent in section Vaginatae.",
+      "by": "keyword (partial veil field)"
+    },
+    "odor": {
+      "value": [
+        "none"
+      ],
+      "conf": "high",
+      "src": "faintly fungoid or absent.",
+      "by": "keyword"
+    },
+    "spot_tests_other": {
+      "value": [
+        "tyrosinase +",
+        "laccase +",
+        "other"
+      ],
+      "conf": "high",
+      "src": "Phenol - on context, \"rouge fuchsine\" in 1 or 2 min. rather than the usual (in other taxa) brown or chocolate brown [Melzer as cited by Kühner and Rom",
+      "by": "regex"
+    },
+    "basidia_spore_number": {
+      "value": "4-spored",
+      "conf": "high",
+      "src": "42 - 72 × 10.8 - 15.2 µm, dominantly 4-, infrequently 3- or 2-sterigmate, with sterigmata up to 8.9 × 4.0 µm; clamps not observed.",
+      "by": "regex"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Fagaceae",
+        "Betulaceae",
+        "Salicaceae"
+      ],
+      "conf": "high",
+      "src": "Solitary to subgregarious. Belgium: In plantation of Picea abies (L.) Karst. on acid soil (talus of broken schist) on slope above stream or in \"Pulmin",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "Europe"
+      ],
+      "conf": "high",
+      "src": "Solitary to subgregarious. Belgium: In plantation of Picea abies (L.) Karst. on acid soil (talus of broken schist) on slope above stream or in \"Pulmin",
+      "by": "keyword"
+    }
+  },
+  "amanita_ceciliae": {
+    "subgenus": {
+      "value": "Amanita",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanita",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Vaginatae",
+      "conf": "high",
+      "src": "breadcrumb: section Vaginatae",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "inamyloid",
+      "conf": "high",
+      "src": "…- 1.08; Q’ = 1.07), hyaline, colorless, inamyloid, thin-walled, smooth, globose to subglobose, infrequently broadly ellipsoid, adaxially flattened;",
+      "by": "regex-fulltext"
+    },
+    "clamps": {
+      "value": "absent",
+      "conf": "high",
+      "src": "…rigmate; sterigmata up to 8.4 × 3.1 µm; clamps not observed",
+      "by": "regex-fulltext"
+    },
+    "spore_length": {
+      "value": {
+        "min": 10.3,
+        "max": 14.9,
+        "ext_min": 9.5,
+        "ext_max": 25.0
+      },
+      "conf": "high",
+      "src": "[100/5/4] (9.5-) 10.3 - 14.9 (-25) × (8.6-) 9.5 - 14.3 (-25) µm, (L = 11.6 - 12.6 µm; L’ = 12.1 µm; W = 10.9 - 11.9 µm; W’ = 11.3 µm; Q = (1.0-) 1.03 ",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 9.5,
+        "max": 14.3,
+        "ext_min": 8.6,
+        "ext_max": 25.0
+      },
+      "conf": "high",
+      "src": "[100/5/4] (9.5-) 10.3 - 14.9 (-25) × (8.6-) 9.5 - 14.3 (-25) µm, (L = 11.6 - 12.6 µm; L’ = 12.1 µm; W = 10.9 - 11.9 µm; W’ = 11.3 µm; Q = (1.0-) 1.03 ",
+      "by": "regex"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.03,
+        "max": 1.13,
+        "ext_min": 1.0,
+        "ext_max": 1.36
+      },
+      "conf": "high",
+      "src": "…1 µm; W = 10.9 - 11.9 µm; W’ = 11.3 µm; Q = (1.0-) 1.03 - 1.13 (-1.36); Q = 1.05 - 1.08; Q’ = 1.07), hyaline, colorless, inamyloid, thin-walled, smoot",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "globose",
+        "subglobose",
+        "broadly ellipsoid"
+      ],
+      "conf": "high",
+      "src": "…orless, inamyloid, thin-walled, smooth, globose to subglobose, infrequently broadly ellipsoid, adaxially flattened;",
+      "by": "keyword"
+    },
+    "volva_form": {
+      "value": [
+        "saccate membranous"
+      ],
+      "conf": "type",
+      "src": "thick, mouse-colored, at length splitting irregularly \"from slight prominence\" at base of stem [i.e., leaving cupulate volva—ed.], \"by no means vagina",
+      "by": "keyword"
+    },
+    "uv_remnants_pileus": {
+      "value": [
+        "patches",
+        "absent"
+      ],
+      "conf": "type",
+      "src": "absent or present as thick mouse-colored flat patches or warts or as warts with an acute peak, when present more or less forming a dense covering of p",
+      "by": "keyword",
+      "flag": "vocab-review"
+    },
+    "uv_tissue": {
+      "value": "mixed",
+      "conf": "high",
+      "src": "…inize, then becoming red-brown in mass; filamentous, undifferentiated hyphae 1.1 - 11.7 µm wide, with walls thin or up to 0.5 µm thick, branching, com",
+      "by": "regex"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 76.0,
+        "max": 102.0
+      },
+      "conf": "high",
+      "src": "from protolog: 76 - 102 mm wide, dingy yellow [at first -ed.], at first semiellipsoid, then campanulate and obtuse;",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "yellow"
+      ],
+      "conf": "high",
+      "src": "from protolog: 76 - 102 mm wide, dingy yellow [at first —ed.], at first semiellipsoid, then campanulate and obtuse;",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "long-striate/sulcate",
+      "conf": "high",
+      "src": "sulcate; striate (0.3R - 0.35R), nonappendiculate;",
+      "by": "keyword"
+    },
+    "margin_appendiculate": {
+      "value": false,
+      "conf": "high",
+      "src": "sulcate; striate (0.3R - 0.35R), nonappendiculate;",
+      "by": "keyword"
+    },
+    "pileipellis_gelatinized": {
+      "value": true,
+      "conf": "high",
+      "src": "…lection: 155 - 220 µm thick, completely gelatinized only at surface, with suprapellis colorless and partially gelatinized (60 - 110 µm thick), with su",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "free",
+      "conf": "high",
+      "src": "from protolog: quite free, at length remote, thick, sometimes forked or anastomosing, with interstices venous;",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 102.0,
+        "max": 102.0
+      },
+      "conf": "high",
+      "src": "from protolog: 102 × 19 mm, attenuated upwards, above silky, below squamulose from fragments of volva, transversely or obliquely rimose;",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 19.0,
+        "max": 19.0
+      },
+      "conf": "high",
+      "src": "from protolog: 102 × 19 mm, attenuated upwards, above silky, below squamulose from fragments of volva, transversely or obliquely rimose;",
+      "by": "regex"
+    },
+    "stipe_surface": {
+      "value": [
+        "squamose"
+      ],
+      "conf": "high",
+      "src": "from protolog: 102 × 19 mm, attenuated upwards, above silky, below squamulose from fragments of volva, transversely or obliquely rimose;",
+      "by": "keyword"
+    },
+    "annulus_type": {
+      "value": "absent",
+      "conf": "high",
+      "src": "absent.",
+      "by": "keyword (partial veil field)"
+    },
+    "odor": {
+      "value": [
+        "none",
+        "sweet/nauseous"
+      ],
+      "conf": "high",
+      "src": "from protolog: Smell none. Taste sweet.",
+      "by": "keyword"
+    },
+    "basidia_spore_number": {
+      "value": "2-spored",
+      "conf": "high",
+      "src": "… - 89 × 13.8 - 19.1 µm, 4- and (rarely) 2-sterigmate; sterigmata up to 8.4 × 3.1 µm; clamps not observed",
+      "by": "regex"
+    },
+    "region": {
+      "value": [
+        "Europe"
+      ],
+      "conf": "low",
+      "src": "from protolog: \"On the ground in woods.\" RET: U.K.: \"in woods.\" France: \"forêt.\" from protolog: U.K.: ENGLAND—??, King's Cliffe, \"Aug.-Sept.\" C. Broom",
+      "by": "keyword"
+    }
+  },
+  "amanita_pseudovolvata": {
+    "subgenus": {
+      "value": "Amanitina",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanitina",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Amidella",
+      "conf": "high",
+      "src": "breadcrumb: section Amidella",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "amyloid",
+      "conf": "high",
+      "src": "…yaline, colorless, thin-walled, smooth, amyloid, elongate, occasionally ellipsoid, occasionally cylindric;",
+      "by": "regex-fulltext"
+    },
+    "clamps": {
+      "value": "present",
+      "conf": "high",
+      "src": "… in NH4OH; sterigmata to 10 µm long; no clamps observed.",
+      "by": "regex-fulltext"
+    },
+    "spore_length": {
+      "value": {
+        "min": 8.0,
+        "max": 11.0,
+        "ext_min": 5.0,
+        "ext_max": 13.5
+      },
+      "conf": "high",
+      "src": "[1337/66/55] (5.0-) 8.0 - 11.0 (-13.5) × (3.8-) 4.5 - 6.0 (-7.8) µm, (L = (7.6-) 8.5 - 10.6 (-11.0) µm; L’ = 9.6 µm; W = (4.5-) 4.8 - 5.9 (-6.5) µm; W",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 4.5,
+        "max": 6.0,
+        "ext_min": 3.8,
+        "ext_max": 7.8
+      },
+      "conf": "high",
+      "src": "[1337/66/55] (5.0-) 8.0 - 11.0 (-13.5) × (3.8-) 4.5 - 6.0 (-7.8) µm, (L = (7.6-) 8.5 - 10.6 (-11.0) µm; L’ = 9.6 µm; W = (4.5-) 4.8 - 5.9 (-6.5) µm; W",
+      "by": "regex"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.52,
+        "max": 2.16,
+        "ext_min": 1.11,
+        "ext_max": 2.76
+      },
+      "conf": "high",
+      "src": "…4.5-) 4.8 - 5.9 (-6.5) µm; W’ = 5.2 µm; Q = (1.11-) 1.52 - 2.16 (-2.76); Q = (1.42-) 1.64 - 2.04 (-2.14); Q’ = 1.85), hyaline, colorless, thin-walled,",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "ellipsoid",
+        "elongate",
+        "cylindric"
+      ],
+      "conf": "high",
+      "src": "…olorless, thin-walled, smooth, amyloid, elongate, occasionally ellipsoid, occasionally cylindric;",
+      "by": "keyword"
+    },
+    "volva_form": {
+      "value": [
+        "limbate collar"
+      ],
+      "conf": "high",
+      "src": "as subglobose to ovoid sac, sometimes with extended limb on one side, 1- - 3 mm thick in upper portion, thicker (to 5 mm or more) in lower portion, in",
+      "by": "keyword"
+    },
+    "uv_remnants_pileus": {
+      "value": [
+        "patches",
+        "floccose"
+      ],
+      "conf": "high",
+      "src": "in thin broken submembranous to felted/radially fibrillose layer (inner layer of universal veil) or merely radially fibrillose scales becoming smaller",
+      "by": "keyword"
+    },
+    "uv_tissue": {
+      "value": "abundant inflated cells",
+      "conf": "high",
+      "src": "…nal segments inflated up to 25 µm wide; inflated cells locally plentiful, ellipsoid to elongate to cylindric to 130 × 60 µm, entwined by hyphae; vascu",
+      "by": "regex"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 15.0,
+        "max": 68.0,
+        "ext_max": 99.0
+      },
+      "conf": "high",
+      "src": "15 - 68 (-99) mm wide, white or whitish, sometimes cream over disk, sometimes (wet weather) rapidly bruising faint pink then fading, sometimes with re",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "white",
+        "cream/ivory",
+        "red",
+        "pink",
+        "brown"
+      ],
+      "conf": "high",
+      "src": "15 - 68 (-99) mm wide, white or whitish, sometimes cream over disk, sometimes (wet weather) rapidly bruising faint pink then fading, sometimes with re",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "short-striate",
+      "conf": "high",
+      "src": "usually short striate ((0+R-) 0.1R - 0.2R (-0.4R)) depending on conditions of growth and age of specimens, frequently noticeably striate just as cap e",
+      "by": "keyword",
+      "flag": "review"
+    },
+    "margin_appendiculate": {
+      "value": true,
+      "conf": "high",
+      "src": "usually short striate ((0+R-) 0.1R - 0.2R (-0.4R)) depending on conditions of growth and age of specimens, frequently noticeably striate just as cap e",
+      "by": "keyword"
+    },
+    "pileus_surface": {
+      "value": [
+        "viscid",
+        "shiny"
+      ],
+      "conf": "high",
+      "src": "15 - 68 (-99) mm wide, white or whitish, sometimes cream over disk, sometimes (wet weather) rapidly bruising faint pink then fading, sometimes with re",
+      "by": "keyword"
+    },
+    "context_color_change": {
+      "value": "reddening",
+      "conf": "high",
+      "src": "…in pileus and universal veil on pileus, becoming red-brown or brick in wounds, sometimes light sordid buff in age, drying 3A2 to 2.5YR 4/6 to 5YR 4/6,",
+      "by": "keyword"
+    },
+    "pileipellis_gelatinized": {
+      "value": true,
+      "conf": "high",
+      "src": "…ted hyphae 2.2 - 4.0 µm wide, partially gelatinizing, branching, some with raised tips, interwoven, subradially arranged; vascular hyphae 1.5 - 4.0 µm",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "free",
+      "conf": "high",
+      "src": "free to narrowly adnate, sometimes with short to long decurrent line on stipe, close to subcrowded to crowded, whitish to off-white to pale cream to c",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white",
+        "cream/ivory",
+        "brown"
+      ],
+      "conf": "high",
+      "src": "free to narrowly adnate, sometimes with short to long decurrent line on stipe, close to subcrowded to crowded, whitish to off-white to pale cream to c",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "close",
+      "conf": "high",
+      "src": "… short to long decurrent line on stipe, close to subcrowded to crowded, whitish to off-white to pale cream to cream in mass, white to off-white in sid",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 22.0,
+        "max": 90.0,
+        "ext_max": 116.0
+      },
+      "conf": "high",
+      "src": "22 - 90 (-116) × 2.5 - 8.5 mm, narrowing upward or cylindric, flaring slightly to broadly at apex, white becoming red-brown or brick in wounds, decora",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 2.5,
+        "max": 8.5
+      },
+      "conf": "high",
+      "src": "22 - 90 (-116) × 2.5 - 8.5 mm, narrowing upward or cylindric, flaring slightly to broadly at apex, white becoming red-brown or brick in wounds, decora",
+      "by": "regex"
+    },
+    "stipe_surface": {
+      "value": [
+        "floccose"
+      ],
+      "conf": "high",
+      "src": "22 - 90 (-116) × 2.5 - 8.5 mm, narrowing upward or cylindric, flaring slightly to broadly at apex, white becoming red-brown or brick in wounds, decora",
+      "by": "keyword"
+    },
+    "annulus_type": {
+      "value": "absent",
+      "conf": "high",
+      "src": "absent.",
+      "by": "keyword (partial veil field)"
+    },
+    "spot_tests_other": {
+      "value": [
+        "tyrosinase +",
+        "laccase +"
+      ],
+      "conf": "high",
+      "src": "Spot test for laccase (syringaldazine) - positive except in central cylinder and volval sac or limited to one or more of following regions: lamellae, ",
+      "by": "regex"
+    },
+    "basidia_spore_number": {
+      "value": "4-spored",
+      "conf": "high",
+      "src": "35 - 51 × 7.5 - 10.8 µm, clavate, 4-spored, rarely 1-spored, thin-walled, some orange in NH4OH; sterigmata to 10 µm long; no clamps observed.",
+      "by": "regex"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Fagaceae",
+        "Betulaceae"
+      ],
+      "conf": "high",
+      "src": "Solitary to subgregarious. Massachusetts: In mixed Pinus-Quercus woods or under Betula. Mississippi and Louisiana: In damp, river bottom land. New Jer",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "North America"
+      ],
+      "conf": "high",
+      "src": "Solitary to subgregarious. Massachusetts: In mixed Pinus-Quercus woods or under Betula. Mississippi and Louisiana: In damp, river bottom land. New Jer",
+      "by": "keyword"
+    }
+  },
+  "amanita_sagittaria": {
+    "subgenus": {
+      "value": "Amanitina",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanitina",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Amidella",
+      "conf": "high",
+      "src": "breadcrumb: section Amidella",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "amyloid",
+      "conf": "high",
+      "src": "…yaline, colorless, thin-walled, smooth, amyloid, cylindric to bacilliform, usually adaxially flattened;",
+      "by": "regex-fulltext"
+    },
+    "clamps": {
+      "value": "present",
+      "conf": "high",
+      "src": "…sometimes somewhat irregularly clavate; clamps observed, not common.",
+      "by": "regex-fulltext"
+    },
+    "spore_length": {
+      "value": {
+        "min": 11.0,
+        "max": 15.8,
+        "ext_min": 9.1,
+        "ext_max": 19.0
+      },
+      "conf": "high",
+      "src": "RET: [205/8/8] (9.1-) 11.0 - 15.8 (-19.0) × (3.1-) 3.5 - 4.9 (-5.5) µm, (L = 11.8 - 16.0 µm; L’ = 12.8 µm; W = 3.9 - 4.7 µm; W’ = 4.2 µm; Q = (1.96-) ",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 3.5,
+        "max": 4.9,
+        "ext_min": 3.1,
+        "ext_max": 5.5
+      },
+      "conf": "high",
+      "src": "RET: [205/8/8] (9.1-) 11.0 - 15.8 (-19.0) × (3.1-) 3.5 - 4.9 (-5.5) µm, (L = 11.8 - 16.0 µm; L’ = 12.8 µm; W = 3.9 - 4.7 µm; W’ = 4.2 µm; Q = (1.96-) ",
+      "by": "regex"
+    },
+    "spore_q": {
+      "value": {
+        "min": 2.56,
+        "max": 3.68,
+        "ext_min": 1.96,
+        "ext_max": 4.68
+      },
+      "conf": "high",
+      "src": "…12.8 µm; W = 3.9 - 4.7 µm; W’ = 4.2 µm; Q = (1.96-) 2.56 - 3.68 (-4.68); Q = 2.70 - 3.61; Q’ = 3.03), hyaline, colorless, thin-walled, smooth, amyloid",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "cylindric"
+      ],
+      "conf": "high",
+      "src": "…olorless, thin-walled, smooth, amyloid, cylindric to bacilliform, usually adaxially flattened;",
+      "by": "keyword"
+    },
+    "volva_form": {
+      "value": [
+        "limbate collar"
+      ],
+      "conf": "high",
+      "src": "as saccate volva attached only near base of stipe, with upstanding, 1 mm thick, leathery limb reaching to 39 - 59 mm from stipe base and 25 - 28 mm br",
+      "by": "keyword"
+    },
+    "uv_remnants_pileus": {
+      "value": [
+        "patches"
+      ],
+      "conf": "high",
+      "src": "two-layered (probably white at first, then browning), may be present as large leathery easily removed calyptra over disc (impregnated with sand) and/o",
+      "by": "keyword"
+    },
+    "uv_tissue": {
+      "value": "mixed",
+      "conf": "high",
+      "src": "…se, outer surface: gelatinizing tangled filamentous undifferentiated hyphae 2.0 - 13.3 µm wide, about 20 µm below surface small inflated cells begin t",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "white",
+        "yellow",
+        "red",
+        "brown"
+      ],
+      "conf": "high",
+      "src": "55 - 65 mm, originally white, becoming pale ochraceous to soft reddish brown, dry, shiny to subshiny, hemispherical (with incurved margin) to convex;",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "nonstriate",
+      "conf": "high",
+      "src": "nonstriate at first, becoming short striate in age, decurved, appendiculate with small, concolorous, fibrillose to submembranous flakes;",
+      "by": "keyword"
+    },
+    "margin_appendiculate": {
+      "value": true,
+      "conf": "high",
+      "src": "nonstriate at first, becoming short striate in age, decurved, appendiculate with small, concolorous, fibrillose to submembranous flakes;",
+      "by": "keyword"
+    },
+    "pileus_surface": {
+      "value": [
+        "dry",
+        "shiny"
+      ],
+      "conf": "high",
+      "src": "55 - 65 mm, originally white, becoming pale ochraceous to soft reddish brown, dry, shiny to subshiny, hemispherical (with incurved margin) to convex;",
+      "by": "keyword"
+    },
+    "pileipellis_gelatinized": {
+      "value": true,
+      "conf": "high",
+      "src": "…en, randomly arranged in and near disk, gelatinizing at the surface, those of greater diameter farther from surface and some of these with segments in",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "free",
+      "conf": "high",
+      "src": "free to narrowly adnate with or without decurrent line on stipe to narrowly adnexed, close to crowded, cream in mass, white to off-white in side view,",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white",
+        "cream/ivory"
+      ],
+      "conf": "high",
+      "src": "free to narrowly adnate with or without decurrent line on stipe to narrowly adnexed, close to crowded, cream in mass, white to off-white in side view,",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "close",
+      "conf": "high",
+      "src": "…rent line on stipe to narrowly adnexed, close to crowded, cream in mass, white to off-white in side view, bruising as in pileus, becoming dingy tannis",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 62.0,
+        "max": 94.0
+      },
+      "conf": "high",
+      "src": "62 - 94 × 11 - 17.5 mm, cylindric or slightly narrowing upward or downward, barely flaring at apex, white to off-white, decorated with floccose fibril",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 11.0,
+        "max": 17.5
+      },
+      "conf": "high",
+      "src": "62 - 94 × 11 - 17.5 mm, cylindric or slightly narrowing upward or downward, barely flaring at apex, white to off-white, decorated with floccose fibril",
+      "by": "regex"
+    },
+    "stipe_surface": {
+      "value": [
+        "fibrillose",
+        "floccose"
+      ],
+      "conf": "high",
+      "src": "62 - 94 × 11 - 17.5 mm, cylindric or slightly narrowing upward or downward, barely flaring at apex, white to off-white, decorated with floccose fibril",
+      "by": "keyword"
+    },
+    "koh_pileus": {
+      "value": "other",
+      "conf": "high",
+      "src": "…) both rapidly positive in all tissues. KOH on context and stipe surface - promotes browning reaction, negative on pileipellis. NH4OH negative except ",
+      "by": "regex"
+    },
+    "spot_tests_other": {
+      "value": [
+        "other"
+      ],
+      "conf": "high",
+      "src": "Spot tests for tyrosinase (L-tyrosine) and laccase (syringaldazine) both rapidly positive in all tissues. KOH on context and stipe surface - promotes ",
+      "by": "regex"
+    },
+    "basidia_spore_number": {
+      "value": "4-spored",
+      "conf": "high",
+      "src": "44 - 56 × 6.5 - 12.5 µm, 4-sterigmate, with sterigmata to 6.5 µm long, thin-walled, narrowly and sometimes somewhat irregularly clavate; clamps observ",
+      "by": "regex"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Fagaceae"
+      ],
+      "conf": "high",
+      "src": "Solitary to scattered. Florida: In open Pinus forest, Quercus not noted, but possibly nearby because oak hammocks are encountered on same trail. Georg",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "North America"
+      ],
+      "conf": "high",
+      "src": "Solitary to scattered. Florida: In open Pinus forest, Quercus not noted, but possibly nearby because oak hammocks are encountered on same trail. Georg",
+      "by": "keyword"
+    }
+  },
+  "amanita_arenaria": {
+    "subgenus": {
+      "value": "Amanitina",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanitina",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Arenariae",
+      "conf": "high",
+      "src": "breadcrumb: section Arenariae",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "inamyloid",
+      "conf": "type",
+      "src": "…ine, smooth, thin-walled, acyanophilic, inamyloid, broadly ellipsoid to ellipsoid to elongate;",
+      "by": "regex-fulltext"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.29,
+        "max": 1.76
+      },
+      "conf": "type",
+      "src": "… - 13.5 (-15.0) × (5.0-) 6.5 - 9.2 μm, (Q = 1.29 - 1.76; Q' = 1.51), hyaline, smooth, thin-walled, acyanophilic, inamyloid, broadly ellipsoid to ellip",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "broadly ellipsoid",
+        "ellipsoid",
+        "elongate"
+      ],
+      "conf": "type",
+      "src": "…, thin-walled, acyanophilic, inamyloid, broadly ellipsoid to ellipsoid to elongate;",
+      "by": "keyword"
+    },
+    "host_family": {
+      "value": [
+        "Myrtaceae",
+        "other"
+      ],
+      "conf": "high",
+      "src": "from protolog: Solitary to gregarious. In sandy to silty soil associated with Allocasuarina, Eucalyptus, and/or Leptospermum.",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "Australasia"
+      ],
+      "conf": "high",
+      "src": "from protolog: Solitary to gregarious. In sandy to silty soil associated with Allocasuarina, Eucalyptus, and/or Leptospermum. from protolog: AUSTRALIA",
+      "by": "keyword"
+    }
+  },
+  "amanita_bisporigera": {
+    "subgenus": {
+      "value": "Amanitina",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanitina",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Phalloideae",
+      "conf": "high",
+      "src": "breadcrumb: section Phalloideae",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "amyloid",
+      "conf": "high",
+      "src": "…mooth, thin-walled, hyaline, colorless, amyloid to strongly amyloid, infrequently with small widely and irregularly spaced amyloid warts, globose to s",
+      "by": "regex-fulltext"
+    },
+    "spore_length": {
+      "value": {
+        "min": 7.2,
+        "max": 9.9,
+        "ext_min": 4.9,
+        "ext_max": 11.2
+      },
+      "conf": "high",
+      "src": "…ll material revised by RET: [412/18/16] (4.9-) 7.2 - 9.9 (-11.2) × (4.2-) 6.4 - 8.8 (-10.0) µm, (L = (7.8-) 7.9 - 9.2 (-9.6) µm; L’ = 8.4 µm; W = (7.0",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 6.4,
+        "max": 8.8,
+        "ext_min": 4.2,
+        "ext_max": 10.0
+      },
+      "conf": "high",
+      "src": "…ll material revised by RET: [412/18/16] (4.9-) 7.2 - 9.9 (-11.2) × (4.2-) 6.4 - 8.8 (-10.0) µm, (L = (7.8-) 7.9 - 9.2 (-9.6) µm; L’ = 8.4 µm; W = (7.0",
+      "by": "regex"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.02,
+        "max": 1.25,
+        "ext_min": 1.0,
+        "ext_max": 1.7
+      },
+      "conf": "high",
+      "src": "…7.0-) 7.1 - 8.1 (-8.2) µm; W’ = 7.5 µm; Q = (1.0-) 1.02 - 1.25 (-1.70); Q = (1.05-) 1.06 - 1.19 (-1.20); Q’ = 1.12), smooth, thin-walled, hyaline, col",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "globose",
+        "subglobose",
+        "broadly ellipsoid",
+        "ellipsoid",
+        "elongate"
+      ],
+      "conf": "high",
+      "src": "…y and irregularly spaced amyloid warts, globose to subglobose to broadly ellipsoid, occasionally ellipsoid, rarely elongate, often somewhat adaxially ",
+      "by": "keyword"
+    },
+    "spot_tests_other": {
+      "value": [
+        "other"
+      ],
+      "conf": "high",
+      "src": "H2SO4 conc. - negative on pileus surface. KOH soln. (5-10%) - quickly bright yellow on pileus surface. Test vouchers: Halling 7751; Tulloss 7-30-89-H,",
+      "by": "regex"
+    },
+    "basidia_spore_number": {
+      "value": "mixed",
+      "conf": "high",
+      "src": "…1- or 3- sterigmate, never more tha 50% 4-sterigmate, with sterigmata up to 6.0 × 1.5 μm.",
+      "by": "regex"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Fagaceae",
+        "Betulaceae"
+      ],
+      "conf": "high",
+      "src": "Solitary to gregarious. Florida: In \"high hammock\" [a relatively limited elevated forested area in the midst of lower, rather wet forest of different ",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "North America",
+        "Central/South America"
+      ],
+      "conf": "high",
+      "src": "Solitary to gregarious. Florida: In \"high hammock\" [a relatively limited elevated forested area in the midst of lower, rather wet forest of different ",
+      "by": "keyword"
+    },
+    "toxicity": {
+      "value": "toxic",
+      "conf": "high",
+      "src": "…ation of molecular tools to the taxa of toxic species of section Phalloideae, this page made reference to data derived from 4-sterigmate material. Thi",
+      "by": "keyword"
+    }
+  },
+  "amanita_virosa": {
+    "subgenus": {
+      "value": "Amanitina",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanitina",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Phalloideae",
+      "conf": "high",
+      "src": "breadcrumb: section Phalloideae",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "amyloid",
+      "conf": "low",
+      "src": "….06 - 1.10; Q’ = 1.09), ??, smooth, ??, amyloid, subglobose, occasionally globose, rarely broadly ellipsoid, occasionally pip-shaped, adaxially flatte",
+      "by": "regex-fulltext"
+    },
+    "spore_length": {
+      "value": {
+        "min": 8.2,
+        "max": 10.5,
+        "ext_min": 6.6,
+        "ext_max": 13.0
+      },
+      "conf": "high",
+      "src": "[60/3/3] (6.6-) 8.2 - 10.5 (-13.0) × (6.1-) 6.9 - 9.5 (-12.6) µm, (L = 8.9 - 9.5 µm; L’ = 9.3 µm; W = 8.4 - 8.6 µm; W’ = 8.6 µm; Q = (1.02-) 1.04 - 1.",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 6.9,
+        "max": 9.5,
+        "ext_min": 6.1,
+        "ext_max": 12.6
+      },
+      "conf": "high",
+      "src": "[60/3/3] (6.6-) 8.2 - 10.5 (-13.0) × (6.1-) 6.9 - 9.5 (-12.6) µm, (L = 8.9 - 9.5 µm; L’ = 9.3 µm; W = 8.4 - 8.6 µm; W’ = 8.6 µm; Q = (1.02-) 1.04 - 1.",
+      "by": "regex"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.04,
+        "max": 1.15,
+        "ext_min": 1.02,
+        "ext_max": 1.2
+      },
+      "conf": "low",
+      "src": "… 9.3 µm; W = 8.4 - 8.6 µm; W’ = 8.6 µm; Q = (1.02-) 1.04 - 1.15 (-1.20); Q = 1.06 - 1.10; Q’ = 1.09), ??, smooth, ??, amyloid, subglobose, occasionall",
+      "by": "regex",
+      "flag": "uncertain-number"
+    },
+    "spore_shape": {
+      "value": [
+        "globose",
+        "subglobose",
+        "broadly ellipsoid"
+      ],
+      "conf": "low",
+      "src": "…0; Q’ = 1.09), ??, smooth, ??, amyloid, subglobose, occasionally globose, rarely broadly ellipsoid, occasionally pip-shaped, adaxially flattened;",
+      "by": "keyword"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Fagaceae"
+      ],
+      "conf": "high",
+      "src": "Solitary to subgregarious. Norway: In conifer forest. Switzerland: At 400 m elev. With Fagus & Abies.",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "Europe",
+        "Asia"
+      ],
+      "conf": "high",
+      "src": "Solitary to subgregarious. Norway: In conifer forest. Switzerland: At 400 m elev. With Fagus & Abies. Zhang et al. (2010) voucher for sequencing: CZEC",
+      "by": "keyword"
+    }
+  },
+  "amanita_abrupta": {
+    "subgenus": {
+      "value": "Amanitina",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanitina",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Roanokenses",
+      "conf": "high",
+      "src": "breadcrumb: section Roanokenses",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "amyloid",
+      "conf": "high",
+      "src": "…1.35), colorless, hyaline, thin-walled, amyloid, globose to subglobose to broadly ellipsoid to ellipsoid;",
+      "by": "regex-fulltext"
+    },
+    "clamps": {
+      "value": "present",
+      "conf": "high",
+      "src": "…o 5.5 × 3.2 µm; clamps and proliferated clamps occasional, often prominent when present.",
+      "by": "regex-fulltext"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.0,
+        "max": 1.4,
+        "ext_max": 1.6
+      },
+      "conf": "high",
+      "src": "…9): [40/3/3] 7.0 - 9.5 × 6.0 - 8.5 μm, (Q = 1.0 - 1.40 (-1.60); Q = 1.10 - 1.35), colorless, hyaline, thin-walled, amyloid, globose to subglobose to b",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "globose",
+        "subglobose",
+        "broadly ellipsoid",
+        "ellipsoid"
+      ],
+      "conf": "high",
+      "src": "…lorless, hyaline, thin-walled, amyloid, globose to subglobose to broadly ellipsoid to ellipsoid;",
+      "by": "keyword"
+    },
+    "volva_form": {
+      "value": [
+        "friable-floccose patches/warts",
+        "circumscissile ring-zones"
+      ],
+      "conf": "high",
+      "src": "sometimes as scattered small floccose white warts easily missed during collecting and left in substrate or as patch on lower stipe and/or as thin ridg",
+      "by": "keyword"
+    },
+    "uv_remnants_pileus": {
+      "value": [
+        "conical/pyramidal warts",
+        "powdery"
+      ],
+      "conf": "high",
+      "src": "as acutely pointed pyramidal to subconic warts (1-2 mm high and 1-2 mm wide at base) over much of pileus and fine scales near margin, white, sometimes",
+      "by": "keyword"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 30.0,
+        "max": 90.0
+      },
+      "conf": "high",
+      "src": "30 - 90 mm wide, white, sometimes with brick colored stains, subglobose to hemispherical at first, then broadly subcampanulate to convex, becoming pla",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "white"
+      ],
+      "conf": "high",
+      "src": "30 - 90 mm wide, white, sometimes with brick colored stains, subglobose to hemispherical at first, then broadly subcampanulate to convex, becoming pla",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "nonstriate",
+      "conf": "high",
+      "src": "nonstriate (except possibly in age), decurved, appendiculate at first with fibrillose white narrow nearly continuous band descending from pileus margi",
+      "by": "keyword"
+    },
+    "margin_appendiculate": {
+      "value": true,
+      "conf": "high",
+      "src": "nonstriate (except possibly in age), decurved, appendiculate at first with fibrillose white narrow nearly continuous band descending from pileus margi",
+      "by": "keyword"
+    },
+    "pileus_surface": {
+      "value": [
+        "shiny"
+      ],
+      "conf": "high",
+      "src": "30 - 90 mm wide, white, sometimes with brick colored stains, subglobose to hemispherical at first, then broadly subcampanulate to convex, becoming pla",
+      "by": "keyword"
+    },
+    "context_color_change": {
+      "value": "yellowing",
+      "conf": "high",
+      "src": "…hite, unchanging when cut or bruised or yellowing in tissue of central cylinder, solid or firmly stuffed, occasionally with lacuna in upper part, with",
+      "by": "keyword",
+      "flag": "review"
+    },
+    "pileipellis_gelatinized": {
+      "value": true,
+      "conf": "high",
+      "src": "…e, lacking distinct suprapellis, barely gelatinized at surface; filamentous, undifferentiated hyphae 1.5 - 14.5 µm wide, branching, thin-walled, often",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "narrowly adnate",
+      "conf": "high",
+      "src": "narrowly adnate to free, with decurrent tooth on stipe apex or with decurrent line on upper stipe, close to subdistant (Lewis 3301), white to cream to",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white",
+        "cream/ivory",
+        "yellow",
+        "orange"
+      ],
+      "conf": "high",
+      "src": "narrowly adnate to free, with decurrent tooth on stipe apex or with decurrent line on upper stipe, close to subdistant (Lewis 3301), white to cream to",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "close",
+      "conf": "high",
+      "src": "… or with decurrent line on upper stipe, close to subdistant (Lewis 3301), white to cream to white with pale ochraceous or orangish tint in mass, white",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 70.0,
+        "max": 81.0
+      },
+      "conf": "high",
+      "src": "70 - 81 × 6 - 10 mm, white, faintly browning from handling, narrowing upward, flaring at apex, often pubescent above annulus, fibrillose below, someti",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 6.0,
+        "max": 10.0
+      },
+      "conf": "high",
+      "src": "70 - 81 × 6 - 10 mm, white, faintly browning from handling, narrowing upward, flaring at apex, often pubescent above annulus, fibrillose below, someti",
+      "by": "regex"
+    },
+    "stipe_surface": {
+      "value": [
+        "fibrillose",
+        "floccose"
+      ],
+      "conf": "high",
+      "src": "70 - 81 × 6 - 10 mm, white, faintly browning from handling, narrowing upward, flaring at apex, often pubescent above annulus, fibrillose below, someti",
+      "by": "keyword"
+    },
+    "bulb_form": {
+      "value": "napiform",
+      "conf": "high",
+      "src": "14 - 30 × 14 - 33 mm, abrupt, subnapiform or rounded or somewhat flattened below, occasionally with some longitudinal splitting, with concentric low r",
+      "by": "keyword"
+    },
+    "annulus_type": {
+      "value": "membranous skirt",
+      "conf": "high",
+      "src": "…r, white, sometimes with yellow stains, membranous, skirt-like, pendent, rather thick, with thickened margin, striate above, felted underneath, often ",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "annulus_position": {
+      "value": "superior",
+      "conf": "high",
+      "src": "subapical to superior, white, sometimes with yellow stains, membranous, skirt-like, pendent, rather thick, with thickened margin, striate above, felte",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "odor": {
+      "value": [
+        "chlorine"
+      ],
+      "conf": "high",
+      "src": "in the “chlorine” group.",
+      "by": "keyword"
+    },
+    "spot_tests_other": {
+      "value": [
+        "tyrosinase +",
+        "laccase +"
+      ],
+      "conf": "high",
+      "src": "Spot test for laccase (syringaldazine) - In \"button\" specimen, positive in warts on pileus, on most of surface of stipe and bulb, outlining otherwise ",
+      "by": "regex"
+    },
+    "basidia_spore_number": {
+      "value": "4-spored",
+      "conf": "high",
+      "src": "… 52 × 9.7 - 13.0 µm, almost exclusively 4-, rarely 3-sterigmate, with sterigmata up to 5.5 × 3.2 µm; clamps and proliferated clamps occasional, often ",
+      "by": "regex"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Fagaceae",
+        "Betulaceae",
+        "Salicaceae"
+      ],
+      "conf": "high",
+      "src": "Solitary to subgregarious. Maine: In wooded patch with Picea, Populus, and Quercus. New Jersey: In loam of Quercus-Fagus forest or in sandy soil (unde",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "North America"
+      ],
+      "conf": "high",
+      "src": "Solitary to subgregarious. Maine: In wooded patch with Picea, Populus, and Quercus. New Jersey: In loam of Quercus-Fagus forest or in sandy soil (unde",
+      "by": "keyword"
+    }
+  },
+  "amanita_onusta": {
+    "subgenus": {
+      "value": "Amanitina",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanitina",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Roanokenses",
+      "conf": "high",
+      "src": "breadcrumb: section Roanokenses",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "amyloid",
+      "conf": "high",
+      "src": "… 1.7), colorless, hyaline, thin-walled, amyloid, broadly ellipsoid to ellipsoid to elongate, sometimes obovoid, sometimes slightly strangulate;",
+      "by": "regex-fulltext"
+    },
+    "clamps": {
+      "value": "present",
+      "conf": "low",
+      "src": "…mostly 4-, but some 2- or 3-sterigmate; clamps present. RET: 46 - 57 × 10.2 - 11.9 µm, 4-sterigmate, with sterigmata up to ?? × ?? µm; clamps and prol",
+      "by": "regex-fulltext"
+    },
+    "spore_length": {
+      "value": {
+        "min": 8.0,
+        "max": 11.0
+      },
+      "conf": "high",
+      "src": "from Bas (1969): [60/6/-] 8 - 11 × 5 - 8 µm, (Q = 1.2 - 2.0; Q = 1.3 - 1.7), colorless, hyaline, thin-walled, amyloid, broadly ellipsoid to ellipsoid ",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 5.0,
+        "max": 8.0
+      },
+      "conf": "high",
+      "src": "from Bas (1969): [60/6/-] 8 - 11 × 5 - 8 µm, (Q = 1.2 - 2.0; Q = 1.3 - 1.7), colorless, hyaline, thin-walled, amyloid, broadly ellipsoid to ellipsoid ",
+      "by": "regex"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.2,
+        "max": 2.0
+      },
+      "conf": "high",
+      "src": "…as (1969): [60/6/-] 8 - 11 × 5 - 8 µm, (Q = 1.2 - 2.0; Q = 1.3 - 1.7), colorless, hyaline, thin-walled, amyloid, broadly ellipsoid to ellipsoid to elo",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "broadly ellipsoid",
+        "ellipsoid",
+        "elongate"
+      ],
+      "conf": "high",
+      "src": "…lorless, hyaline, thin-walled, amyloid, broadly ellipsoid to ellipsoid to elongate, sometimes obovoid, sometimes slightly strangulate;",
+      "by": "keyword"
+    },
+    "uv_remnants_pileus": {
+      "value": [
+        "conical/pyramidal warts",
+        "floccose"
+      ],
+      "conf": "high",
+      "src": "as conic to irregular warts, dark gray to to brownish gray to gray-brown, small to large, up to 4 mm high and 3 mm wide, firm to friable, diminishing ",
+      "by": "keyword"
+    },
+    "uv_tissue": {
+      "value": "filamentous-dominated",
+      "conf": "high",
+      "src": "…lements having subvertical orientation; filamentous, undifferentiated hyphae 1.9 - 5.7 µm wide, branching, rather common in upper part of wart, plenti",
+      "by": "regex"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 25.0,
+        "max": 100.0,
+        "ext_max": 150.0
+      },
+      "conf": "high",
+      "src": "Bas (1969): 25 - 100 (-150) mm wide, gray to pale gray to sordid whitish, convex to planar to concave, sometimes with low, broad umbo, dry to subvisci",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "white",
+        "gray"
+      ],
+      "conf": "high",
+      "src": "Bas (1969): 25 - 100 (-150) mm wide, gray to pale gray to sordid whitish, convex to planar to concave, sometimes with low, broad umbo, dry to subvisci",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "long-striate/sulcate",
+      "conf": "low",
+      "src": "nonsulcate, appendiculate; ??;",
+      "by": "keyword"
+    },
+    "margin_appendiculate": {
+      "value": true,
+      "conf": "low",
+      "src": "nonsulcate, appendiculate; ??;",
+      "by": "keyword"
+    },
+    "pileus_surface": {
+      "value": [
+        "viscid",
+        "dry"
+      ],
+      "conf": "high",
+      "src": "Bas (1969): 25 - 100 (-150) mm wide, gray to pale gray to sordid whitish, convex to planar to concave, sometimes with low, broad umbo, dry to subvisci",
+      "by": "keyword"
+    },
+    "pileipellis_gelatinized": {
+      "value": true,
+      "conf": "low",
+      "src": "…terwoven, repent, sometimes refractive, gelatinizing with age. RET: ?? µm thick, ??; filamentous, undifferentiated hyphae ?? µm wide, forming open wea",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "free",
+      "conf": "high",
+      "src": "Bas (1969): free to narrowly adnate,, crowded to rather crowded, white to cream-yellow, up to 10 mm broad, ventricose, sometimes with dingy tinge, whi",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white",
+        "cream/ivory",
+        "yellow"
+      ],
+      "conf": "high",
+      "src": "Bas (1969): free to narrowly adnate,, crowded to rather crowded, white to cream-yellow, up to 10 mm broad, ventricose, sometimes with dingy tinge, whi",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "crowded",
+      "conf": "high",
+      "src": "Bas (1969): free to narrowly adnate,, crowded to rather crowded, white to cream-yellow, up to 10 mm broad, ventricose, sometimes with dingy tinge, whi",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 35.0,
+        "max": 150.0
+      },
+      "conf": "high",
+      "src": "Bas (1969): 35 - 150 × 6 - 15 mm, equal or narrowing upward, solid, dark gray or brownish gray at base, paler upward, later pale gray to brownish gray",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 6.0,
+        "max": 15.0
+      },
+      "conf": "high",
+      "src": "Bas (1969): 35 - 150 × 6 - 15 mm, equal or narrowing upward, solid, dark gray or brownish gray at base, paler upward, later pale gray to brownish gray",
+      "by": "regex"
+    },
+    "stipe_surface": {
+      "value": [
+        "fibrillose",
+        "floccose"
+      ],
+      "conf": "high",
+      "src": "Bas (1969): 35 - 150 × 6 - 15 mm, equal or narrowing upward, solid, dark gray or brownish gray at base, paler upward, later pale gray to brownish gray",
+      "by": "keyword"
+    },
+    "bulb_form": {
+      "value": "napiform",
+      "conf": "high",
+      "src": "…siform to ventricose-fusiform to nearly napiform, up to 40 mm wide, sometimes with tapering, root-like extension up to 60 mm long;",
+      "by": "keyword"
+    },
+    "annulus_type": {
+      "value": "fragile/floccose",
+      "conf": "high",
+      "src": "as floccose-felted remnants or (sometimes) as easily broken apical annulus, whitish to sordid cream;",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "annulus_position": {
+      "value": "superior",
+      "conf": "high",
+      "src": "…emnants or (sometimes) as easily broken apical annulus, whitish to sordid cream;",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "spot_tests_other": {
+      "value": [
+        "tyrosinase +",
+        "laccase -"
+      ],
+      "conf": "high",
+      "src": "Spot test for laccase (syringaldazine) - negative throughout basidiome. Spot test for tyrosinase (L-tyrosine) - positive throughout basidiome. Spot te",
+      "by": "regex"
+    },
+    "basidia_spore_number": {
+      "value": "4-spored",
+      "conf": "high",
+      "src": "Bas (1969): 40 - 50 (-70) × 9 - 12 μm, mostly 4-, but some 2- or 3-sterigmate; clamps present. RET: 46 - 57 × 10.2 - 11.9 µm, 4-sterigmate, with steri",
+      "by": "regex"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Fagaceae",
+        "Betulaceae"
+      ],
+      "conf": "high",
+      "src": "Solitary to subgregarious. New Jersey: At 35 - 215 m elev. In deciduous forest with Acer rubrum, Fagus grandifolia, Prunus, Quercus, etc. New York: At",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "North America",
+        "Asia"
+      ],
+      "conf": "high",
+      "src": "Solitary to subgregarious. New Jersey: At 35 - 215 m elev. In deciduous forest with Acer rubrum, Fagus grandifolia, Prunus, Quercus, etc. New York: At",
+      "by": "keyword"
+    }
+  },
+  "amanita_strobiliformis": {
+    "subgenus": {
+      "value": "Amanitina",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanitina",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Strobiliformes",
+      "conf": "high",
+      "src": "breadcrumb: section Strobiliformes",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "amyloid",
+      "conf": "high",
+      "src": "…ess or somewhat yellowish, thin-walled, amyloid, ellipsoid to elongate, sometimes obovoid;",
+      "by": "regex-fulltext"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.3,
+        "max": 1.8
+      },
+      "conf": "high",
+      "src": "… - 13.5 (-14.5) × 7.0 - 8.5 (-9.5) μm, (Q = 1.30 - 1.80; Q = 1.40 - 1.60), colorless or somewhat yellowish, thin-walled, amyloid, ellipsoid to elongat",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "ellipsoid",
+        "elongate"
+      ],
+      "conf": "high",
+      "src": "…mewhat yellowish, thin-walled, amyloid, ellipsoid to elongate, sometimes obovoid;",
+      "by": "keyword"
+    },
+    "host_family": {
+      "value": [
+        "Fagaceae",
+        "Betulaceae"
+      ],
+      "conf": "high",
+      "src": "Bas (1969): \"Terrestrial in woods in Europe (except northern parts); preference for deciduous woods on heavy, calcareous soil.\" RET: France: In ditch ",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "North America",
+        "Europe"
+      ],
+      "conf": "high",
+      "src": "Bas (1969): \"Terrestrial in woods in Europe (except northern parts); preference for deciduous woods on heavy, calcareous soil.\" RET: France: In ditch ",
+      "by": "keyword"
+    }
+  },
+  "amanita_ravenelii": {
+    "subgenus": {
+      "value": "Amanitina",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanitina",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Strobiliformes",
+      "conf": "high",
+      "src": "breadcrumb: section Strobiliformes",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "amyloid",
+      "conf": "high",
+      "src": "…1.60), colorless, hyaline, thin-walled, amyloid, ellipsoid to elongate, sometimes ovoid or obovoid;",
+      "by": "regex-fulltext"
+    },
+    "clamps": {
+      "value": "present",
+      "conf": "low",
+      "src": "…te, with sterigmata up to 4.5? × ?? µm; clamps present, ??.",
+      "by": "regex-fulltext"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.4,
+        "max": 1.8
+      },
+      "conf": "high",
+      "src": "…0 - 11.0 × (5.0-) 5.5 - 7.0 (-7.5) μm, (Q = 1.40 - 1.80; Q = 1.50 - 1.60), colorless, hyaline, thin-walled, amyloid, ellipsoid to elongate, sometimes ",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "ellipsoid",
+        "elongate"
+      ],
+      "conf": "high",
+      "src": "…lorless, hyaline, thin-walled, amyloid, ellipsoid to elongate, sometimes ovoid or obovoid;",
+      "by": "keyword"
+    },
+    "volva_form": {
+      "value": [
+        "friable-floccose patches/warts",
+        "circumscissile ring-zones"
+      ],
+      "conf": "high",
+      "src": "as obscure partial rings or completely undulating rings, widely separated on upper half of bulb, floccose but thin at first, reduced to thin and sligh",
+      "by": "keyword"
+    },
+    "uv_remnants_pileus": {
+      "value": [
+        "conical/pyramidal warts",
+        "floccose"
+      ],
+      "conf": "high",
+      "src": "as warts, subpyramidal to truncate-pyramidal over disc, near mid-radius as concentric rings of floccose scales, becoming progressively finer toward ma",
+      "by": "keyword"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 90.0,
+        "max": 199.0,
+        "ext_max": 297.0
+      },
+      "conf": "high",
+      "src": "90 - 199 (-297) mm wide, white at first, dingy cream (3-4A3) after some in situ drying, unchanging when cut or bruised, globose at first, finally plan",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "white",
+        "cream/ivory"
+      ],
+      "conf": "high",
+      "src": "90 - 199 (-297) mm wide, white at first, dingy cream (3-4A3) after some in situ drying, unchanging when cut or bruised, globose at first, finally plan",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "nonstriate",
+      "conf": "high",
+      "src": "nonstriate, slightly incurved at first, appendiculate with relatively large submembranous material in fragments up to 20 mm long or as 2 - 3 mm rim ar",
+      "by": "keyword"
+    },
+    "margin_appendiculate": {
+      "value": true,
+      "conf": "high",
+      "src": "nonstriate, slightly incurved at first, appendiculate with relatively large submembranous material in fragments up to 20 mm long or as 2 - 3 mm rim ar",
+      "by": "keyword"
+    },
+    "pileus_surface": {
+      "value": [
+        "viscid",
+        "shiny"
+      ],
+      "conf": "high",
+      "src": "90 - 199 (-297) mm wide, white at first, dingy cream (3-4A3) after some in situ drying, unchanging when cut or bruised, globose at first, finally plan",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "narrowly adnate",
+      "conf": "high",
+      "src": "narrowly adnate without decurrent line on stipe, crowded, pale yellowish white to yellowish cream in mass, pale yellowish white to cream in side view,",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white",
+        "cream/ivory",
+        "yellow"
+      ],
+      "conf": "high",
+      "src": "narrowly adnate without decurrent line on stipe, crowded, pale yellowish white to yellowish cream in mass, pale yellowish white to cream in side view,",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "crowded",
+      "conf": "high",
+      "src": "…adnate without decurrent line on stipe, crowded, pale yellowish white to yellowish cream in mass, pale yellowish white to cream in side view, 10.5 - 1",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 82.0,
+        "max": 125.0,
+        "ext_max": 194.0
+      },
+      "conf": "high",
+      "src": "82 - 125 (-194) × 15 - 27 (-41) mm, whitish, becoming yellowish with age or sometimes intensely rusty-red-brown, becoming faint pinkish in longitudina",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 15.0,
+        "max": 27.0,
+        "ext_max": 41.0
+      },
+      "conf": "high",
+      "src": "82 - 125 (-194) × 15 - 27 (-41) mm, whitish, becoming yellowish with age or sometimes intensely rusty-red-brown, becoming faint pinkish in longitudina",
+      "by": "regex"
+    },
+    "stipe_surface": {
+      "value": [
+        "fibrillose",
+        "floccose",
+        "striate"
+      ],
+      "conf": "high",
+      "src": "82 - 125 (-194) × 15 - 27 (-41) mm, whitish, becoming yellowish with age or sometimes intensely rusty-red-brown, becoming faint pinkish in longitudina",
+      "by": "keyword"
+    },
+    "bulb_form": {
+      "value": "fusiform-rooting",
+      "conf": "high",
+      "src": "…esent down to top of bulb); bulb deeply radicating, often showing longitudinal splitting, often of irregular form, sometimes onion-shaped, sometimes d",
+      "by": "keyword"
+    },
+    "annulus_type": {
+      "value": "membranous skirt",
+      "conf": "high",
+      "src": "submembranous to subfelted to compressed-flocculose at first, with large rectangular warts on underside at margin, eventually falling away in large su",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "odor": {
+      "value": [
+        "chlorine",
+        "other"
+      ],
+      "conf": "high",
+      "src": "lacking at first, then of “chlorine” type (but not too unpleasant).",
+      "by": "keyword"
+    },
+    "spot_tests_other": {
+      "value": [
+        "tyrosinase +"
+      ],
+      "conf": "high",
+      "src": "Spot test for tyrosinase (L-tyrosine) - positive on stipe context and (immediately) on stipe surface (only portions tested). Test voucher: Tulloss 8-3",
+      "by": "regex"
+    },
+    "basidia_spore_number": {
+      "value": "4-spored",
+      "conf": "low",
+      "src": "45 - 58 × 12.6 - 18.0 µm, 4-sterigmate, with sterigmata up to 4.5? × ?? µm; clamps present, ??.",
+      "by": "regex"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Fagaceae"
+      ],
+      "conf": "high",
+      "src": "Solitary to subgregarious. At 4 - 300+ m elev. In mixed hardwood forest including oaks or in sandy/loamy clay under Quercus alba, Q. prinus, Ilex opac",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "North America"
+      ],
+      "conf": "high",
+      "src": "Solitary to subgregarious. At 4 - 300+ m elev. In mixed hardwood forest including oaks or in sandy/loamy clay under Quercus alba, Q. prinus, Ilex opac",
+      "by": "keyword"
+    }
+  },
+  "amanita_rubescens": {
+    "subgenus": {
+      "value": "Amanitina",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanitina",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Validae",
+      "conf": "high",
+      "src": "breadcrumb: section Validae",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "amyloid",
+      "conf": "high",
+      "src": "…yaline, colorless, thin-walled, smooth, amyloid, broadly ellipsoid to ellipsoid to elongate, adaxially flattened, sometimes expanded at one end;",
+      "by": "regex-fulltext"
+    },
+    "clamps": {
+      "value": "absent",
+      "conf": "high",
+      "src": "…igmata up to 8.5 × 2.8 µm, thin-walled; clamps not observed.",
+      "by": "regex-fulltext"
+    },
+    "spore_length": {
+      "value": {
+        "min": 8.0,
+        "max": 10.6,
+        "ext_min": 7.0,
+        "ext_max": 12.5
+      },
+      "conf": "high",
+      "src": "…rom material revised by RET: [310/13/8] (7.0-) 8.0 - 10.6 (-12.5) × (5.2-) 5.5 - 7.0 (-8.0) µm, (L = (8.4-) 8.6 - 10.1 µm; L’ = 9.2 µm; W = 6.0 - 6.6 ",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 5.5,
+        "max": 7.0,
+        "ext_min": 5.2,
+        "ext_max": 8.0
+      },
+      "conf": "high",
+      "src": "…rom material revised by RET: [310/13/8] (7.0-) 8.0 - 10.6 (-12.5) × (5.2-) 5.5 - 7.0 (-8.0) µm, (L = (8.4-) 8.6 - 10.1 µm; L’ = 9.2 µm; W = 6.0 - 6.6 ",
+      "by": "regex"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.31,
+        "max": 1.67,
+        "ext_min": 1.2,
+        "ext_max": 1.87
+      },
+      "conf": "high",
+      "src": "…; W = 6.0 - 6.6 (-6.7) µm; W’ = 6.3 µm; Q = (1.20-) 1.31 - 1.67 (-1.87); Q = 1.37 - 1.56 (-1.58); Q’ = 1.48), hyaline, colorless, thin-walled, smooth,",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "broadly ellipsoid",
+        "ellipsoid",
+        "elongate"
+      ],
+      "conf": "high",
+      "src": "…olorless, thin-walled, smooth, amyloid, broadly ellipsoid to ellipsoid to elongate, adaxially flattened, sometimes expanded at one end;",
+      "by": "keyword"
+    },
+    "volva_form": {
+      "value": [
+        "limbate collar",
+        "friable-floccose patches/warts"
+      ],
+      "conf": "high",
+      "src": "occasionally with gray pulverulence above bulb (remains of limbus internus), often entirely left in soil as grayish patches.",
+      "by": "keyword"
+    },
+    "uv_tissue": {
+      "value": "mixed",
+      "conf": "high",
+      "src": "…own collapsed and gelatinized elements; filamentous, undifferentiated hyphae 1.8 - 13.5 µm wide, branching, plentiful, thin-walled, occasionally with ",
+      "by": "regex"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 61.0,
+        "max": 107.0
+      },
+      "conf": "high",
+      "src": "61 - 107 mm wide, brown, bruising reaction not rapid, virgate, hemispheric at first, then convex to planoconvex to planar, tacky, satiny to shiny;",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "brown"
+      ],
+      "conf": "high",
+      "src": "61 - 107 mm wide, brown, bruising reaction not rapid, virgate, hemispheric at first, then convex to planoconvex to planar, tacky, satiny to shiny;",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "nonstriate",
+      "conf": "high",
+      "src": "nonstriate, nonappendiculate;",
+      "by": "keyword"
+    },
+    "margin_appendiculate": {
+      "value": false,
+      "conf": "high",
+      "src": "nonstriate, nonappendiculate;",
+      "by": "keyword"
+    },
+    "pileus_surface": {
+      "value": [
+        "viscid",
+        "shiny"
+      ],
+      "conf": "high",
+      "src": "61 - 107 mm wide, brown, bruising reaction not rapid, virgate, hemispheric at first, then convex to planoconvex to planar, tacky, satiny to shiny;",
+      "by": "keyword"
+    },
+    "context_color_change": {
+      "value": "reddening",
+      "conf": "high",
+      "src": "white, bruising/staining red-brown, solid, red-brown in larva tunnels;",
+      "by": "keyword"
+    },
+    "pileipellis_gelatinized": {
+      "value": true,
+      "conf": "high",
+      "src": "partially to nearly totally gelatinized at surface, hyaline and colorless there and becoming progressively darker (yellow-orange to orange to brownish",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "narrowly adnate",
+      "conf": "high",
+      "src": "narrowly adnate to adnate, with decurrent line on stipe apex, ?, white in mass and in side view, bruising/staining red-brown;",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white",
+        "brown"
+      ],
+      "conf": "high",
+      "src": "narrowly adnate to adnate, with decurrent line on stipe apex, ?, white in mass and in side view, bruising/staining red-brown;",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 47.0,
+        "max": 68.0
+      },
+      "conf": "high",
+      "src": "47 - 68 × 17 - 22 mm, white at first, soon bruising/staining pinkish brown to red-brown, narrowing upward, flaring slightly at apex, with surface fibr",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 17.0,
+        "max": 22.0
+      },
+      "conf": "high",
+      "src": "47 - 68 × 17 - 22 mm, white at first, soon bruising/staining pinkish brown to red-brown, narrowing upward, flaring slightly at apex, with surface fibr",
+      "by": "regex"
+    },
+    "stipe_surface": {
+      "value": [
+        "fibrillose",
+        "squamose"
+      ],
+      "conf": "high",
+      "src": "47 - 68 × 17 - 22 mm, white at first, soon bruising/staining pinkish brown to red-brown, narrowing upward, flaring slightly at apex, with surface fibr",
+      "by": "keyword"
+    },
+    "bulb_form": {
+      "value": "napiform",
+      "conf": "high",
+      "src": "16 - 30 × ? - 26 mm, narrowly napiform;",
+      "by": "keyword"
+    },
+    "annulus_type": {
+      "value": "fragile/floccose",
+      "conf": "high",
+      "src": "… at first, becoming cream, thick-edged, collapsing on stipe and tearing;",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "annulus_position": {
+      "value": "superior",
+      "conf": "high",
+      "src": "superior, membranous, skirt-like, white at first, becoming cream, thick-edged, collapsing on stipe and tearing;",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "odor": {
+      "value": [
+        "sweet/nauseous"
+      ],
+      "conf": "high",
+      "src": "sweetly fungoid.",
+      "by": "keyword"
+    },
+    "spot_tests_other": {
+      "value": [
+        "tyrosinase +",
+        "laccase +"
+      ],
+      "conf": "high",
+      "src": "Spot test for laccase (syringaldazine) - positive only on exterior of bottom of bulb in both young and mature specimens. Spot test for tyrosinase (par",
+      "by": "regex"
+    },
+    "basidia_spore_number": {
+      "value": "4-spored",
+      "conf": "high",
+      "src": "27 - 46 × 8.0 - 12.0 µm, 4-sterigmate, with sterigmata up to 8.5 × 2.8 µm, thin-walled; clamps not observed.",
+      "by": "regex"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Fagaceae"
+      ],
+      "conf": "high",
+      "src": "Subgregarious to gregarious. Chile: In Pinus radiata plantation. Netherlands: Under Fagus silvatica in dark, sandy loam beside canal. Norway: In Picea",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "North America",
+        "Central/South America",
+        "Europe",
+        "Africa",
+        "Asia",
+        "Australasia"
+      ],
+      "conf": "high",
+      "src": "Subgregarious to gregarious. Chile: In Pinus radiata plantation. Netherlands: Under Fagus silvatica in dark, sandy loam beside canal. Norway: In Picea",
+      "by": "keyword"
+    }
+  },
+  "amanita_flavoconia": {
+    "subgenus": {
+      "value": "Amanitina",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanitina",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Validae",
+      "conf": "high",
+      "src": "breadcrumb: section Validae",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "amyloid",
+      "conf": "type",
+      "src": "… 1.57; Q' = 1,44), hyaline, thin-walled amyloid, ellipsoid;",
+      "by": "regex-fulltext"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.37,
+        "max": 1.57
+      },
+      "conf": "high",
+      "src": "…82): [-/-/1] 7.8 - 8.6 × 5.5 - 6.2 μm, (Q = 1.37 - 1.57; Q' = 1,44), hyaline, thin-walled amyloid, ellipsoid;",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "ellipsoid"
+      ],
+      "conf": "type",
+      "src": "… = 1,44), hyaline, thin-walled amyloid, ellipsoid;",
+      "by": "keyword"
+    },
+    "volva_form": {
+      "value": [
+        "friable-floccose patches/warts",
+        "circumscissile ring-zones"
+      ],
+      "conf": "high",
+      "src": "as fragmenting friable warts and patches on lower stipe and upper bulb, detersile, yellow to orangish yellow, often left in substrate during collectio",
+      "by": "keyword"
+    },
+    "uv_remnants_pileus": {
+      "value": [
+        "patches"
+      ],
+      "conf": "high",
+      "src": "usually orangish yellow or yellow, unchanging when bruised or cut, infrequently white (possibly due to bleaching), detersile, in rather thin small pat",
+      "by": "keyword",
+      "flag": "vocab-review"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 30.0,
+        "max": 63.0
+      },
+      "conf": "high",
+      "src": "30 - 63 mm wide, yellow-orange to orange-yellow to saturated orange, most intensely orange over disc (e.g. 4A8 to 5B8 to 8A-B8), sometimes more yellow",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "yellow",
+        "orange"
+      ],
+      "conf": "high",
+      "src": "30 - 63 mm wide, yellow-orange to orange-yellow to saturated orange, most intensely orange over disc (e.g. 4A8 to 5B8 to 8A-B8), sometimes more yellow",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "nonstriate",
+      "conf": "high",
+      "src": "usually nonstriate, infrequently striate (0.2R), nonappendiculate;",
+      "by": "keyword"
+    },
+    "margin_appendiculate": {
+      "value": false,
+      "conf": "high",
+      "src": "usually nonstriate, infrequently striate (0.2R), nonappendiculate;",
+      "by": "keyword"
+    },
+    "pileus_surface": {
+      "value": [
+        "viscid",
+        "shiny"
+      ],
+      "conf": "high",
+      "src": "30 - 63 mm wide, yellow-orange to orange-yellow to saturated orange, most intensely orange over disc (e.g. 4A8 to 5B8 to 8A-B8), sometimes more yellow",
+      "by": "keyword"
+    },
+    "context_color_change": {
+      "value": "unchanging",
+      "conf": "high",
+      "src": "…ace especially near stipe apex, usually unchanging when cut or bruised, infrequently pale pinkish in bulb, with central cylinder 2.5 mm wide and conta",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "free",
+      "conf": "high",
+      "src": "free or narrowly adnate, with decurrent line on upper stipe lacking or faint (10× lens), close to subcrowded, white to whitish to pale yellow to yello",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white",
+        "yellow"
+      ],
+      "conf": "high",
+      "src": "free or narrowly adnate, with decurrent line on upper stipe lacking or faint (10× lens), close to subcrowded, white to whitish to pale yellow to yello",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "close",
+      "conf": "high",
+      "src": "…pper stipe lacking or faint (10× lens), close to subcrowded, white to whitish to pale yellow to yellow in mass, white in side view, unchanging when cu",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 45.0,
+        "max": 105.0
+      },
+      "conf": "high",
+      "src": "45 - 105 × 3 - 11 mm, yellow (3A5 or 3A7) from upper third to all of stipe or in separated apical and basal (above bulb) regions, otherwise cream to w",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 3.0,
+        "max": 11.0
+      },
+      "conf": "high",
+      "src": "45 - 105 × 3 - 11 mm, yellow (3A5 or 3A7) from upper third to all of stipe or in separated apical and basal (above bulb) regions, otherwise cream to w",
+      "by": "regex"
+    },
+    "stipe_surface": {
+      "value": [
+        "fibrillose"
+      ],
+      "conf": "high",
+      "src": "45 - 105 × 3 - 11 mm, yellow (3A5 or 3A7) from upper third to all of stipe or in separated apical and basal (above bulb) regions, otherwise cream to w",
+      "by": "keyword"
+    },
+    "bulb_form": {
+      "value": "napiform",
+      "conf": "high",
+      "src": "…20 × 10 - 19 mm, white, more or less subnapiform with rounded bottom, not abrupt;",
+      "by": "keyword"
+    },
+    "annulus_type": {
+      "value": "fragile/floccose",
+      "conf": "high",
+      "src": "…or, membranous, persistent, skirt-like, collapsing with age, yellow (3A4), sometimes become sordid or brown with age, at times with yellow volval frag",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "annulus_position": {
+      "value": "superior",
+      "conf": "high",
+      "src": "superior, membranous, persistent, skirt-like, collapsing with age, yellow (3A4), sometimes become sordid or brown with age, at times with yellow volva",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "spot_tests_other": {
+      "value": [
+        "tyrosinase +"
+      ],
+      "conf": "high",
+      "src": "spot test for tyrosinase (L-tyrosine) - slowly positive in pileus context and even more slowy positive on lamellae, on stipe surface, and in stipe con",
+      "by": "regex"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Fagaceae",
+        "Betulaceae"
+      ],
+      "conf": "high",
+      "src": "Solitary to gregarious. New Jersey: In Pinus-Quercus barrens or in loam of hardwood forest including Fagus grandifolia, Liriodendron tulipifera, Acer,",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "North America"
+      ],
+      "conf": "high",
+      "src": "Solitary to gregarious. New Jersey: In Pinus-Quercus barrens or in loam of hardwood forest including Fagus grandifolia, Liriodendron tulipifera, Acer,",
+      "by": "keyword"
+    }
+  },
+  "amanita_thiersii": {
+    "subgenus": {
+      "value": "Lepidella",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Lepidella",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Lepidella",
+      "conf": "high",
+      "src": "breadcrumb: section Lepidella",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "amyloid",
+      "conf": "type",
+      "src": "…ine, with very slightly thickened wall, amyloid, globose to subglobose;",
+      "by": "regex-fulltext"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.0,
+        "max": 1.1
+      },
+      "conf": "high",
+      "src": "…9): [25/2/2] 7.5 - 9.5 × 7.0 - 9.0 μm, (Q = 1.0 - 1.10), colorless, hyaline, with very slightly thickened wall, amyloid, globose to subglobose;",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "globose",
+        "subglobose"
+      ],
+      "conf": "type",
+      "src": "… very slightly thickened wall, amyloid, globose to subglobose;",
+      "by": "keyword"
+    },
+    "volva_form": {
+      "value": [
+        "friable-floccose patches/warts",
+        "circumscissile ring-zones"
+      ],
+      "conf": "high",
+      "src": "as lanose-floccose covering of stipe below partial veil, in age breaking up into detersile, incomplete, floccose-squamose girdles, finally scant flocc",
+      "by": "keyword"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 35.0,
+        "max": 100.0
+      },
+      "conf": "high",
+      "src": "35 - 100 mm wide, white, sometimes becoming yellowish from handling, convex or conico-convex to plano-convex, may become concave after heavy rain (J. ",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "white",
+        "yellow"
+      ],
+      "conf": "high",
+      "src": "35 - 100 mm wide, white, sometimes becoming yellowish from handling, convex or conico-convex to plano-convex, may become concave after heavy rain (J. ",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "long-striate/sulcate",
+      "conf": "high",
+      "src": "nonsulcate, appendiculate with thick flocculence that is continuous with pileus surface, long remaining incurved to decurved; universal veil at first ",
+      "by": "keyword"
+    },
+    "margin_appendiculate": {
+      "value": true,
+      "conf": "high",
+      "src": "nonsulcate, appendiculate with thick flocculence that is continuous with pileus surface, long remaining incurved to decurved; universal veil at first ",
+      "by": "keyword"
+    },
+    "pileus_surface": {
+      "value": [
+        "viscid",
+        "dry"
+      ],
+      "conf": "high",
+      "src": "35 - 100 mm wide, white, sometimes becoming yellowish from handling, convex or conico-convex to plano-convex, may become concave after heavy rain (J. ",
+      "by": "keyword"
+    },
+    "context_color_change": {
+      "value": "yellowing",
+      "conf": "high",
+      "src": "…ite, unchanging when cut or bruised (or yellowing except in central cylinder when reaction seen elsewhere in basidiome), stuffed to hollow, with centr",
+      "by": "keyword",
+      "flag": "review"
+    },
+    "lamellae_attachment": {
+      "value": "free",
+      "conf": "high",
+      "src": "free, crowded to close to subdistant, white to yellowish to creamy yellow or yellowish cream in mass, in side view white to cream to yellowish cream t",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white",
+        "cream/ivory",
+        "yellow"
+      ],
+      "conf": "high",
+      "src": "free, crowded to close to subdistant, white to yellowish to creamy yellow or yellowish cream in mass, in side view white to cream to yellowish cream t",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "crowded",
+      "conf": "high",
+      "src": "free, crowded to close to subdistant, white to yellowish to creamy yellow or yellowish cream in mass, in side view white to cream to yellowish cream t",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 80.0,
+        "max": 200.0
+      },
+      "conf": "high",
+      "src": "80 - 200 × 10 - 20 mm, cylindric, white; base merely a slight enlargement of stipe, subclavate, subfusiform, up to 25 × 22 mm, sometimes with white my",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 10.0,
+        "max": 20.0
+      },
+      "conf": "high",
+      "src": "80 - 200 × 10 - 20 mm, cylindric, white; base merely a slight enlargement of stipe, subclavate, subfusiform, up to 25 × 22 mm, sometimes with white my",
+      "by": "regex"
+    },
+    "annulus_type": {
+      "value": "fragile/floccose",
+      "conf": "high",
+      "src": "…al, thin, white, easily torn, sometimes ephemeral;",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "annulus_position": {
+      "value": "superior",
+      "conf": "high",
+      "src": "apical, thin, white, easily torn, sometimes ephemeral;",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "odor": {
+      "value": [
+        "none",
+        "of decay/carrion",
+        "other"
+      ],
+      "conf": "high",
+      "src": "indistinct, may become unpleasant in age and then of decay or cheese (associated with yellowing specimens so far as known).",
+      "by": "keyword"
+    },
+    "spot_tests_other": {
+      "value": [
+        "tyrosinase -",
+        "laccase -"
+      ],
+      "conf": "high",
+      "src": "Spot test for tyrosinase (L-tyrosine) - negative. Spot test for tyrosinase (paracresol) - negative throughout basidio,e. Spot test for laccase (syring",
+      "by": "regex"
+    },
+    "region": {
+      "value": [
+        "North America"
+      ],
+      "conf": "high",
+      "src": "Gregarious or in troops. On lawns, often in fairy rings. Occasionally fruiting with Chlorophyllum molybdites (Meyer : Fr.) Massee per J. McCandless, L",
+      "by": "keyword"
+    }
+  },
+  "amanita_vittadinii": {
+    "subgenus": {
+      "value": "Lepidella",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Lepidella",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Lepidella",
+      "conf": "high",
+      "src": "breadcrumb: section Lepidella",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "amyloid",
+      "conf": "high",
+      "src": "… - 1.40), with slightly thickened wall, amyloid, subglobose to broadly ellipsoid to ellipsoid;",
+      "by": "regex-fulltext"
+    },
+    "clamps": {
+      "value": "present",
+      "conf": "high",
+      "src": "…ate, with refractive granular contents; clamps abundant.",
+      "by": "regex-fulltext"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.1,
+        "max": 1.6
+      },
+      "conf": "high",
+      "src": "…-15.0) × (6.5-) 7.5 - 10.0 (-11.0) μm, (Q = 1.10 - 1.60; Q = 1.20 - 1.40), with slightly thickened wall, amyloid, subglobose to broadly ellipsoid to e",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "subglobose",
+        "broadly ellipsoid",
+        "ellipsoid"
+      ],
+      "conf": "high",
+      "src": "… with slightly thickened wall, amyloid, subglobose to broadly ellipsoid to ellipsoid;",
+      "by": "keyword"
+    },
+    "uv_remnants_pileus": {
+      "value": [
+        "conical/pyramidal warts",
+        "patches"
+      ],
+      "conf": "high",
+      "src": "over disc as pyramidal to subpyramidal warts or patch-like, toward margin appressed and patch- or scale-like, white to pinkish-brownish to grayish-bro",
+      "by": "keyword"
+    },
+    "uv_tissue": {
+      "value": "abundant inflated cells",
+      "conf": "high",
+      "src": "…ous hyphae \"almost completely lacking\"; inflated cells dominating, in interwoven chains, subcylindric to elongate-fusiform (rarely ellipsoid, 40 - 125",
+      "by": "regex"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 75.0,
+        "max": 170.0
+      },
+      "conf": "high",
+      "src": "Bas (1969): 75 - 170 mm wide, white to pale dingy ochraceous, brownish over disc in age, \"from globose via hemispherical to plano-convex,\" dry, fibril",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "white",
+        "yellow",
+        "brown"
+      ],
+      "conf": "high",
+      "src": "Bas (1969): 75 - 170 mm wide, white to pale dingy ochraceous, brownish over disc in age, \"from globose via hemispherical to plano-convex,\" dry, fibril",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "long-striate/sulcate",
+      "conf": "high",
+      "src": "non-sulcate, appendiculate, projecting, at first inflexed, then straight;",
+      "by": "keyword"
+    },
+    "margin_appendiculate": {
+      "value": true,
+      "conf": "high",
+      "src": "non-sulcate, appendiculate, projecting, at first inflexed, then straight;",
+      "by": "keyword"
+    },
+    "pileus_surface": {
+      "value": [
+        "dry"
+      ],
+      "conf": "high",
+      "src": "Bas (1969): 75 - 170 mm wide, white to pale dingy ochraceous, brownish over disc in age, \"from globose via hemispherical to plano-convex,\" dry, fibril",
+      "by": "keyword"
+    },
+    "context_color_change": {
+      "value": "unchanging",
+      "conf": "high",
+      "src": "solid, white, unchanging or turning slightly yellowish [sometimes turning yellow-greenish accordin to Gilbert (see above)];",
+      "by": "keyword"
+    },
+    "pileipellis_gelatinized": {
+      "value": true,
+      "conf": "high",
+      "src": "…teen trama of cap and volva on cap; not gelatinizing.\"",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "free",
+      "conf": "high",
+      "src": "Bas (1969): free, rather crowded, white to cream to greenish cream to pale greenish yellow, rather thick, up to 15 mm broad, with edge entire or erode",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white",
+        "cream/ivory",
+        "yellow"
+      ],
+      "conf": "high",
+      "src": "Bas (1969): free, rather crowded, white to cream to greenish cream to pale greenish yellow, rather thick, up to 15 mm broad, with edge entire or erode",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "crowded",
+      "conf": "high",
+      "src": "Bas (1969): free, rather crowded, white to cream to greenish cream to pale greenish yellow, rather thick, up to 15 mm broad, with edge entire or erode",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 100.0,
+        "max": 160.0
+      },
+      "conf": "high",
+      "src": "Bas (1969): 100 - 160 × 15 - 25 mm, white [\"sometimes greenish according to Gilbert (1941: 374)], slightly brunnescent, subcylindric, above partial ve",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 15.0,
+        "max": 25.0
+      },
+      "conf": "high",
+      "src": "Bas (1969): 100 - 160 × 15 - 25 mm, white [\"sometimes greenish according to Gilbert (1941: 374)], slightly brunnescent, subcylindric, above partial ve",
+      "by": "regex"
+    },
+    "stipe_surface": {
+      "value": [
+        "fibrillose",
+        "squamose"
+      ],
+      "conf": "high",
+      "src": "Bas (1969): 100 - 160 × 15 - 25 mm, white [\"sometimes greenish according to Gilbert (1941: 374)], slightly brunnescent, subcylindric, above partial ve",
+      "by": "keyword"
+    },
+    "annulus_type": {
+      "value": "double",
+      "conf": "high",
+      "src": "pendent, membranous, double, broad, white to stram-yellow (sometimes greenish according to Gilbert (see above), not or vaguely striate above, below fi",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "odor": {
+      "value": [
+        "sweet/nauseous"
+      ],
+      "conf": "high",
+      "src": "At first rather weak, later becoming both sweetish and nauseating [biscuit-like according to Bertault (1964: 368)].",
+      "by": "keyword"
+    },
+    "basidia_spore_number": {
+      "value": "4-spored",
+      "conf": "high",
+      "src": "Bas (1969): 45 - 60 × 11 - 14 μm, 4-sterigmate, with refractive granular contents; clamps abundant.",
+      "by": "regex"
+    },
+    "region": {
+      "value": [
+        "North America",
+        "Europe"
+      ],
+      "conf": "high",
+      "src": "Bas (1969): Terrestrial in fields, open woods, parks, etc. Bas (1969): CZECH REPUBLIC: PRAGUE—unkn. loc., 28.viii.1937 Petibok s.n. (PR). HUNGARY: TOL",
+      "by": "keyword"
+    },
+    "toxicity": {
+      "value": "reportedly edible",
+      "conf": "high",
+      "src": "… to Bertault (1964: 368) the species is edible and in great demand in Morocco because of its fine odour. Personally, I found that in the collections f",
+      "by": "keyword"
+    }
+  },
+  "limacella_glischra": {
+    "spore_amyloid": {
+      "value": "inamyloid",
+      "conf": "high",
+      "src": "… colorless, thin-walled, smooth, mostly inamyloid, some apparently dextrinoid (in Tulloss 6-18-95-A), globose to subglobose, infrequently broadly elli",
+      "by": "regex-fulltext"
+    },
+    "spore_length": {
+      "value": {
+        "min": 3.9,
+        "max": 4.6,
+        "ext_min": 3.6,
+        "ext_max": 5.3
+      },
+      "conf": "type",
+      "src": "… to \"ovoid,\" \"apiculate.\" RET: [20/1/1] (3.6-) 3.9 - 4.6 (-5.3) × 3.5 - 4.4 (-5.0) µm, (L = 4.3 µm; L’ = 4.3 µm; W = 3.9 µm; W’ = 3.9 µm; Q = 1.03 - 1",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 3.5,
+        "max": 4.4,
+        "ext_max": 5.0
+      },
+      "conf": "type",
+      "src": "… to \"ovoid,\" \"apiculate.\" RET: [20/1/1] (3.6-) 3.9 - 4.6 (-5.3) × 3.5 - 4.4 (-5.0) µm, (L = 4.3 µm; L’ = 4.3 µm; W = 3.9 µm; W’ = 3.9 µm; Q = 1.03 - 1",
+      "by": "regex"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.03,
+        "max": 1.15,
+        "ext_max": 1.17
+      },
+      "conf": "high",
+      "src": "…; L’ = 4.3 µm; W = 3.9 µm; W’ = 3.9 µm; Q = 1.03 - 1.15 (-1.17); Q = 1.10; Q’ = 1.10), hyaline, colorless, thin-walled, smooth, mostly inamyloid, some",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "globose",
+        "subglobose",
+        "broadly ellipsoid"
+      ],
+      "conf": "high",
+      "src": "from protolog: [-/-/-] 4 - 5 × 4 μm, globose to \"ovoid,\" \"apiculate.\" RET: [20/1/1] (3.6–) 3.9 – 4.6 (–5.3) × 3.5 – 4.4 (–5.0) µm, (L = 4.3 µm; L’ = 4",
+      "by": "keyword"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 30.0,
+        "max": 40.0
+      },
+      "conf": "high",
+      "src": "from protolog: 30 - 40 mm wide, brown, darker in center, subovoid then convex and expanded;",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "brown"
+      ],
+      "conf": "high",
+      "src": "from protolog: 30 - 40 mm wide, brown, darker in center, subovoid then convex and expanded;",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "nonstriate",
+      "conf": "type",
+      "src": "?; gluten layer brown, continuous with \"marginal veil\" and gluten on stipe. 22 – 52 mm wide, reddish brown, fading to rufus or fulvous with reddish br",
+      "by": "keyword"
+    },
+    "context_color_change": {
+      "value": "unchanging",
+      "conf": "high",
+      "src": "… fleshy; white or whitish or off-white, unchanging when cut or bruised, sometimes with dark line above lamellae, very palely concolorous with gluten i",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "free",
+      "conf": "high",
+      "src": "from protolog: free, close, white, rounded behind, approximate, broad;",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white"
+      ],
+      "conf": "high",
+      "src": "from protolog: free, close, white, rounded behind, approximate, broad;",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "close",
+      "conf": "high",
+      "src": "from protolog: free, close, white, rounded behind, approximate, broad;",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 40.0,
+        "max": 60.0
+      },
+      "conf": "high",
+      "src": "from protolog: 40 - 60 × 3 - 4 mm, whitish and fibrillose under gluten, narrowing upward;",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 3.0,
+        "max": 4.0
+      },
+      "conf": "high",
+      "src": "from protolog: 40 - 60 × 3 - 4 mm, whitish and fibrillose under gluten, narrowing upward;",
+      "by": "regex"
+    },
+    "stipe_surface": {
+      "value": [
+        "fibrillose"
+      ],
+      "conf": "high",
+      "src": "from protolog: 40 - 60 × 3 - 4 mm, whitish and fibrillose under gluten, narrowing upward;",
+      "by": "keyword"
+    },
+    "annulus_type": {
+      "value": "fragile/floccose",
+      "conf": "high",
+      "src": "…corated with white mycelial threads; as fibrillose (somewhat tufted) annular zone, superior, white above, reddish or pinkish brown on part most distan",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "annulus_position": {
+      "value": "superior",
+      "conf": "high",
+      "src": "…rillose (somewhat tufted) annular zone, superior, white above, reddish or pinkish brown on part most distant from stipe; gluten layer concolorous with",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "odor": {
+      "value": [
+        "other"
+      ],
+      "conf": "high",
+      "src": "like cucumber or medicinal or mildly unpleasant, sometimes rather strong when pileal gluten pile \"peeled.\"",
+      "by": "keyword"
+    },
+    "koh_pileus": {
+      "value": "none",
+      "conf": "high",
+      "src": "…pt for possible faint positive in disc. KOH - no reaction on pileus. Test vouchers: Kuo 07020702, 08260501; Tulloss 6-18-95-A.",
+      "by": "regex"
+    },
+    "spot_tests_other": {
+      "value": [
+        "tyrosinase -",
+        "laccase +"
+      ],
+      "conf": "high",
+      "src": "Spot test for laccase (syringaldazine) - In mature material, strongly positive in disc and stipe base in about 1 min; after 2 min positive throughout ",
+      "by": "regex"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Fagaceae"
+      ],
+      "conf": "high",
+      "src": "from protolog: In rich soil in woods, Preston, Ohio, U.S.A. RET: Costa Rica: Solitary. At 1300 m elev. By road in primary forest including scattered Q",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "North America",
+        "Central/South America"
+      ],
+      "conf": "high",
+      "src": "from protolog: In rich soil in woods, Preston, Ohio, U.S.A. RET: Costa Rica: Solitary. At 1300 m elev. By road in primary forest including scattered Q",
+      "by": "keyword"
+    }
+  },
+  "zhuliangomyces_subillinitus": {
+    "spore_amyloid": {
+      "value": "inamyloid",
+      "conf": "type",
+      "src": "…line, minutely punctate or verruculose, inamyloid, subglobose to broadly ellipsoid;",
+      "by": "regex-fulltext"
+    },
+    "clamps": {
+      "value": "present",
+      "conf": "low",
+      "src": "…ta up to 3.5 × 1.4 µm, arising from ??; clamps common to plentiful.",
+      "by": "regex-fulltext"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.14,
+        "max": 1.33
+      },
+      "conf": "high",
+      "src": "….4) - (4.2-) 4.9 - 5.6 (-6.3) μm, (est. Q = 1.14 - 1.33; est. Q = 1.25), hyaline, minutely punctate or verruculose, inamyloid, subglobose to broadly e",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "subglobose",
+        "broadly ellipsoid"
+      ],
+      "conf": "type",
+      "src": "…ely punctate or verruculose, inamyloid, subglobose to broadly ellipsoid;",
+      "by": "keyword"
+    },
+    "volva_form": {
+      "value": [
+        "limbate collar",
+        "circumscissile ring-zones"
+      ],
+      "conf": "low",
+      "src": "with gluten probably colorless. 45–65 × 3–5 mm, color??, cylindric, sinuate, enlarged at base, very viscid; as gluten layer covering stipe below last ",
+      "by": "keyword"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 15.0,
+        "max": 55.0
+      },
+      "conf": "high",
+      "src": "protolog: 15 - 55 mm wide, white to yellowish, with disc yellowish brown when dry, convex, slightly subumbonate, almost flat, glabrous, smooth, viscid",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "white",
+        "yellow",
+        "brown"
+      ],
+      "conf": "high",
+      "src": "protolog: 15 - 55 mm wide, white to yellowish, with disc yellowish brown when dry, convex, slightly subumbonate, almost flat, glabrous, smooth, viscid",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "short-striate",
+      "conf": "type",
+      "src": "profusely striate; smooth at first, becoming striate (up to 3 mm);",
+      "by": "keyword",
+      "flag": "review"
+    },
+    "pileus_surface": {
+      "value": [
+        "viscid"
+      ],
+      "conf": "high",
+      "src": "protolog: 15 - 55 mm wide, white to yellowish, with disc yellowish brown when dry, convex, slightly subumbonate, almost flat, glabrous, smooth, viscid",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "free",
+      "conf": "low",
+      "src": "from protolog: free, ??, white, yellowish when dry, anastomosing. adnexed, close, white;",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white",
+        "yellow"
+      ],
+      "conf": "low",
+      "src": "from protolog: free, ??, white, yellowish when dry, anastomosing. adnexed, close, white;",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "close",
+      "conf": "type",
+      "src": "…lowish when dry, anastomosing. adnexed, close, white;",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 45.0,
+        "max": 65.0
+      },
+      "conf": "high",
+      "src": "protolog: 45 - 65 × 4 - 6 mm, uniform, white, pale yellowish (especially toward base) when dry, viscid;",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 4.0,
+        "max": 6.0
+      },
+      "conf": "high",
+      "src": "protolog: 45 - 65 × 4 - 6 mm, uniform, white, pale yellowish (especially toward base) when dry, viscid;",
+      "by": "regex"
+    },
+    "annulus_position": {
+      "value": "superior",
+      "conf": "high",
+      "src": "as superior glutinous collar, hardly evident;",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "basidia_spore_number": {
+      "value": "2-spored",
+      "conf": "low",
+      "src": "…–32 × 6.5–7.5 µm, 4- and (occasionally) 2-sterigmate, with sterigmata up to 3.5 × 1.4 µm, arising from ??; clamps common to plentiful.",
+      "by": "regex"
+    },
+    "region": {
+      "value": [
+        "North America",
+        "Central/South America"
+      ],
+      "conf": "high",
+      "src": "protolog: Terrestrial, growing among grass. Scattered to subgregarious. Florida: At 17 m elev. On lawns after numerous heavy rains. protolog: MÉXICO: ",
+      "by": "keyword"
+    }
+  },
+  "amanita_porphyria": {
+    "subgenus": {
+      "value": "Amanitina",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanitina",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Validae",
+      "conf": "high",
+      "src": "breadcrumb: section Validae",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "amyloid",
+      "conf": "high",
+      "src": "…yaline, colorless, smooth, thin-walled, amyloid, globose to subglobose, often at least slightly adaxially flattened, occasionally expanded at one end;",
+      "by": "regex-fulltext"
+    },
+    "clamps": {
+      "value": "present",
+      "conf": "high",
+      "src": "…te, with sterigmata up to 7.5 × 4.5 µm; clamps rare(?) to absent.",
+      "by": "regex-fulltext"
+    },
+    "spore_length": {
+      "value": {
+        "min": 7.5,
+        "max": 9.8,
+        "ext_min": 7.2,
+        "ext_max": 11.2
+      },
+      "conf": "high",
+      "src": "RET: [157/8/6] (7.2-) 7.5 - 9.8 (-11.2) × (6.8-) 7.0 - 9.2 (-11.0) µm, (L = (7.8-) 8.5 - 8.9 µm; L’ = 8.7 µm; W = (7.1-) 8.0 - 8.5 µm; W’ = 8.1 µm; Q ",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 7.0,
+        "max": 9.2,
+        "ext_min": 6.8,
+        "ext_max": 11.0
+      },
+      "conf": "high",
+      "src": "RET: [157/8/6] (7.2-) 7.5 - 9.8 (-11.2) × (6.8-) 7.0 - 9.2 (-11.0) µm, (L = (7.8-) 8.5 - 8.9 µm; L’ = 8.7 µm; W = (7.1-) 8.0 - 8.5 µm; W’ = 8.1 µm; Q ",
+      "by": "regex"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.02,
+        "max": 1.14,
+        "ext_min": 1.0,
+        "ext_max": 1.26
+      },
+      "conf": "high",
+      "src": "…; W = (7.1-) 8.0 - 8.5 µm; W’ = 8.1 µm; Q = (1.0-) 1.02 - 1.14 (-1.26); Q = 1.05 - 1.07 (-1.10); Q’ = 1.07), hyaline, colorless, smooth, thin-walled, ",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "globose",
+        "subglobose"
+      ],
+      "conf": "high",
+      "src": "…olorless, smooth, thin-walled, amyloid, globose to subglobose, often at least slightly adaxially flattened, occasionally expanded at one end;",
+      "by": "keyword"
+    },
+    "volva_form": {
+      "value": [
+        "limbate collar",
+        "absent"
+      ],
+      "conf": "high",
+      "src": "absent or occasionally as short submembranous limb or narrow ridge attached at bulb margin, whitish, sometimes graying and then black with age as with",
+      "by": "keyword"
+    },
+    "uv_remnants_pileus": {
+      "value": [
+        "patches",
+        "absent"
+      ],
+      "conf": "high",
+      "src": "absent or in small, friable patches, detersile, white or very pallid at first, becoming concolorous with pileus or grayer.",
+      "by": "keyword"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 29.0,
+        "max": 101.0
+      },
+      "conf": "high",
+      "src": "29 - 101 mm wide, virgate, at first with darker streaks brown to umbrinous brown (e.g. 6D3), often with lavender or purple or reddish cast when young ",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "cream/ivory",
+        "red",
+        "pink",
+        "brown",
+        "gray"
+      ],
+      "conf": "high",
+      "src": "29 - 101 mm wide, virgate, at first with darker streaks brown to umbrinous brown (e.g. 6D3), often with lavender or purple or reddish cast when young ",
+      "by": "keyword"
+    },
+    "pileus_striation": {
+      "value": "nonstriate",
+      "conf": "high",
+      "src": "nonstriate, nonappendiculate;",
+      "by": "keyword"
+    },
+    "margin_appendiculate": {
+      "value": false,
+      "conf": "high",
+      "src": "nonstriate, nonappendiculate;",
+      "by": "keyword"
+    },
+    "pileus_surface": {
+      "value": [
+        "viscid",
+        "shiny"
+      ],
+      "conf": "high",
+      "src": "29 - 101 mm wide, virgate, at first with darker streaks brown to umbrinous brown (e.g. 6D3), often with lavender or purple or reddish cast when young ",
+      "by": "keyword"
+    },
+    "context_color_change": {
+      "value": "unchanging",
+      "conf": "high",
+      "src": "… brownish gray layer below pileipellis, unchanging when cut or bruised, 2 - 8 mm thick, thinning evenly to margin or thinning rather rapidly for about",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "narrowly adnate",
+      "conf": "high",
+      "src": "narrowly adnate at first, then free, seceding, sometimes with short decurrent lines on stipe apex, sometimes lacking such lines, crowded to subcrowded",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white",
+        "cream/ivory"
+      ],
+      "conf": "high",
+      "src": "narrowly adnate at first, then free, seceding, sometimes with short decurrent lines on stipe apex, sometimes lacking such lines, crowded to subcrowded",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "crowded",
+      "conf": "high",
+      "src": "…ipe apex, sometimes lacking such lines, crowded to subcrowded, buff to cream to off-white to white in mass, pale cream to white in side view, unchangi",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 60.0,
+        "max": 110.0
+      },
+      "conf": "high",
+      "src": "60 - 110 × 3 - 14 mm, white, becoming off-white to brown with handling, narrowing upward or subcylindric or cylindric, flaring just at apex, at times ",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 3.0,
+        "max": 14.0
+      },
+      "conf": "high",
+      "src": "60 - 110 × 3 - 14 mm, white, becoming off-white to brown with handling, narrowing upward or subcylindric or cylindric, flaring just at apex, at times ",
+      "by": "regex"
+    },
+    "stipe_surface": {
+      "value": [
+        "fibrillose"
+      ],
+      "conf": "high",
+      "src": "60 - 110 × 3 - 14 mm, white, becoming off-white to brown with handling, narrowing upward or subcylindric or cylindric, flaring just at apex, at times ",
+      "by": "keyword"
+    },
+    "bulb_form": {
+      "value": "marginate",
+      "conf": "high",
+      "src": "… - 35 mm, subglobose to ovoid, often submarginate to marginate, vertically split sometimes, often abrupt or subabrupt;",
+      "by": "keyword"
+    },
+    "annulus_type": {
+      "value": "fragile/floccose",
+      "conf": "high",
+      "src": "…es with stretching during cap expanion, collapsing on stipe;",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "annulus_position": {
+      "value": "superior",
+      "conf": "high",
+      "src": "superior to median, gray-brown to gray, becoming blackish with age (from free edge upward), membranous, persistent, striate above, having dark ring of",
+      "by": "keyword (stipe › partial veil)"
+    },
+    "odor": {
+      "value": [
+        "raphanoid",
+        "other"
+      ],
+      "conf": "high",
+      "src": "of potatoes or raphanoid, sometimes faintly.",
+      "by": "keyword"
+    },
+    "spot_tests_other": {
+      "value": [
+        "tyrosinase +",
+        "laccase -",
+        "other"
+      ],
+      "conf": "high",
+      "src": "Spot test for laccase (syringaldazine) - negative throughout basidiome. Spot test for tyrosinase (paracresol) - positive in scattered samll spots on s",
+      "by": "regex"
+    },
+    "basidia_spore_number": {
+      "value": "4-spored",
+      "conf": "high",
+      "src": "30 - 46 × 9.2 - 14.5 µm, dominantly 4-, infrequently 2-sterigmate, with sterigmata up to 7.5 × 4.5 µm; clamps rare(?) to absent.",
+      "by": "regex"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Fagaceae"
+      ],
+      "conf": "high",
+      "src": "Solitary to subgregarious. Norway: In oligotrophic Pinus sylvestris forest in humus with pH = 4.0± or in Picea abies forest. Switzerland: At 1000 m el",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "North America",
+        "Europe"
+      ],
+      "conf": "high",
+      "src": "Solitary to subgregarious. Norway: In oligotrophic Pinus sylvestris forest in humus with pH = 4.0± or in Picea abies forest. Switzerland: At 1000 m el",
+      "by": "keyword"
     }
   }
 }

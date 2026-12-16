@@ -39,7 +39,7 @@ def show(title, s):
     print("  suggest:", s['suggest'])
 
 with sync_playwright() as pw:
-    b = pw.chromium.launch()
+    b = pw.chromium.launch(**({"executable_path": os.environ["PW_CHROMIUM"]} if os.environ.get("PW_CHROMIUM") else {}))
     p = b.new_page()
     errs = []
     p.on("pageerror", lambda e: errs.append(str(e)))

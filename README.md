@@ -6,10 +6,11 @@ matching taxa narrows in real time. Identify by elimination from multiple angles
 opposite of a fixed dichotomous key.
 
 **The answer is a *section* first, species second.** Most people identifying an Amanita in
-the field have no microscope, and field characters alone place a collection in its section
-with high accuracy. So the app ranks **sections** by how well they fit your selections and
-lists the candidate species *inside* each section — rather than dumping a flat species list
-and asking you about amyloidity.
+the field have no microscope, and the sections of *Amanita* are largely defined by field
+characters (ring, volva, cap margin, bulb). So the app ranks **sections** by how well they fit
+your selections and lists the candidate species *inside* each section — rather than dumping a
+flat species list and asking you about amyloidity. How often it reaches the right section has
+**not yet been measured**; see *Scope and limitations* below.
 
 **Two routes, one engine.** The app opens on a mode picker. *Just tell me the group* is a
 fixed eight-question checklist in plain English — every question answerable holding the
@@ -19,9 +20,31 @@ tier, numeric ranges, per-cell provenance and the QA grid. Both write into the s
 selection object and run the same `evaluate()` / `rankSections()`, so they cannot disagree
 and you can switch mid-identification without losing an answer.
 
-**This repository is the pilot milestone: a working end-to-end slice on 6 taxa,** with the
-full crawl → code → build toolchain in place for the next step, a 30-taxon test crawl
-covering all eleven sections of Cui et al. 2018 (`data/taxa_seed.json`).
+**This repository is a pilot release.** The current dataset version, its counts and its
+field-data coverage are generated from one file, `data/release.json`, which the landing page
+(`index.html`), the app header and `FIELD_COVERAGE.md` all read, so they cannot disagree.
+At the time of writing that is dataset 0.2.0: 30 taxa crawled from the source, chosen to span
+all eleven sections of Cui et al. 2018 (`data/taxa_seed.json`), coded against 33 characters.
+(An earlier six-taxon pilot is described, as history, in `QA_FINDINGS.md`.)
+
+## Scope and limitations
+
+- **A sample, not the family.** 30 taxa out of roughly 1,280 names on the source. A collection
+  of a species that is not in the dataset will still be placed somewhere; the key cannot tell
+  you that your species is missing.
+- **Thin data for many taxa.** Some source pages are near-empty (for example *A. vaginata*,
+  *A. gemmata*, *A. arenaria*, *A. bisporigera*, *A. virosa* have no macroscopic description to
+  code). `FIELD_COVERAGE.md` lists, for each section and each of the eight field characters,
+  how many cells are usable, and every unresolved gap. A taxon with no data stays a candidate
+  (rule 2 below), so a poorly described species is easily mistaken for a well-supported one.
+- **Machine-coded, mostly unreviewed.** Values are read from the source text by keyword and
+  regex coders. The December 2026 audit fixed the coder errors it found, but no field cell has
+  yet been confirmed by a person; the review status of every cell is in
+  `data/field_audit.json`.
+- **Section weights are editorial.** The section profiles that rank sections are judgments,
+  not published or tested values (see *Section profiles are priors, not data*).
+- **Accuracy is unmeasured.** No benchmark against independently identified specimens exists
+  yet. Do not quote a success rate for this key.
 
 > ⚠️ **Not an edibility guide.** Several Amanitaceae are deadly. This is a research
 > identification aid; never use it to decide whether a mushroom is safe to eat.
@@ -100,6 +123,13 @@ It is deliberately kept out of `matrix.json` so the source-derived data stays cl
 labelled `status:"prior"` with a disclaimer surfaced in the UI, and every section carries a
 `review` note for Bryce. `sect. Arenariae` is marked PROVISIONAL and low-weighted.
 
+Citations are kept apart from the species descriptions and from each other.
+`sections.json › sources` lists the works the *section concepts* rest on (Cui et al. 2018,
+Bas 1969, Tulloss's section pages), and each section's `concept_basis` names which of them
+apply. `sections.json › weight_basis` states plainly that the *weights* are editorial and
+unvalidated, and that no trait has a page-level citation yet; each trait's `note` gives the
+reasoning behind its weight.
+
 ---
 
 ## Repository layout
@@ -113,12 +143,17 @@ data/
   taxa.json         # per-taxon records: name, placement, source URL, completeness
   matrix.json       # taxonId -> characterId -> {value, conf, src, by, flag?}  (source-derived)
   conflicts.json    # extraction conflicts/flags awaiting human QA
+  reviews.json      # HUMAN reviewer decisions (never written by the pipeline) + open proposals
+  field_audit.json  # generated: every taxon × field character, machine status + review status
+  release.json      # generated: dataset version, release date, data hash and every public count
   sections.json     # EDITORIAL section profiles + Simple-mode questions — priors, never filters
   taxon_concepts.json # EDITORIAL concepts, names, sourced relationships, vouchers (see below)
 scraper/
   scrape.py            # dikarya.us mirror -> cache/records.json  (index / sections / crawl)
 pipeline/
-  extract.py           # cache/records.json -> matrix.json, taxa.json, conflicts.json
+  extract.py           # cache/records.json -> matrix.json, taxa.json, conflicts.json  (machine coding)
+  review.py            # applies data/reviews.json on top of the machine coding; audit rules
+  build_release.py     # release.json, field_audit.json, FIELD_COVERAGE.md, index.html
   test_coders.py       # regression tests for the parser and every coder (no network)
   build_characters.py  # emits characters.json + vocab.json   (edit the vocabulary + tiers here)
   build_sections.py    # emits sections.json                   (section priors + Simple questions)
@@ -126,12 +161,15 @@ pipeline/
   concepts.py          # validates taxon_concepts.json; rename / split / resolve_voucher / key_result
 web/
   app.template.html    # the app (vanilla JS, no build step); data goes in at one placeholder
+  index.template.html  # the landing page; counts filled in from release.json
   amanita_key.html     # BUILT prototype — open this in a browser
 tests/
   fixtures/            # trimmed real source pages used by test_coders.py
   check_build.py       # fails if sections.json or amanita_key.html is stale vs its sources
   verify_ui.py         # headless browser checks of both routes and all three rules
-QA_FINDINGS.md         # what the pilot proved, and the decisions waiting on review
+QA_FINDINGS.md         # audit findings for the current release, then the six-taxon pilot (history)
+FIELD_COVERAGE.md      # generated: field-data coverage by character and section, unresolved gaps
+index.html             # generated: the GitHub Pages landing page
 ```
 
 `characters.json`, `taxa.json` and `conflicts.json` each wrap their array in a single key of
@@ -174,6 +212,7 @@ made before the two-mode split still open into the full key.
 ```bash
 python3 pipeline/build_characters.py   # vocabulary + tiers  -> characters.json, vocab.json
 python3 pipeline/build_sections.py     # section priors + Simple questions -> sections.json
+python3 pipeline/build_release.py      # release.json, field_audit.json, FIELD_COVERAGE.md, index.html
 python3 pipeline/build_web.py          # -> web/amanita_key.html
 python3 tests/check_build.py           # confirm the committed build matches its sources
 python3 tests/verify_ui.py             # headless checks (pip install playwright; playwright install chromium)
@@ -192,7 +231,8 @@ python3 scraper/scrape.py sections     # adds each name's section from the 11 se
 python3 scraper/scrape.py crawl        # data/taxa_seed.json -> cache/records.json (5 s/page)
 python3 pipeline/extract.py            # cache -> matrix.json / taxa.json / conflicts.json
 python3 pipeline/test_coders.py        # run after any change to extract.py or scrape.py
-python3 pipeline/build_sections.py && python3 pipeline/build_web.py && python3 tests/check_build.py
+python3 pipeline/build_sections.py && python3 pipeline/build_release.py && python3 pipeline/build_web.py
+python3 tests/check_build.py
 ```
 
 The 30-taxon crawl takes about three minutes. Pages are cached in `cache/html/` (git-ignored),
@@ -213,6 +253,18 @@ crawl-delay, identifies itself, and caches every page so each taxon is fetched o
 
 ---
 
+## Live site and PR previews
+
+GitHub Pages serves the `gh-pages` branch, which two workflows write to:
+
+- `.github/workflows/deploy-pages.yml` publishes `main` to the site root on every merge:
+  https://bthorson1029.github.io/amanitaceae-synoptic-key/
+- `.github/workflows/pr-preview.yml` publishes each open pull request to
+  `.../amanitaceae-synoptic-key/pr-preview/pr-<number>/`, posts that link on the PR, and
+  removes it when the PR closes. Try a change in the browser there before merging.
+
+Pages settings: *Source = Deploy from a branch*, *Branch = gh-pages / (root)*.
+
 ## Data model
 
 `matrix.json` — `taxonId → { characterId → cell }`, where a cell is:
@@ -222,10 +274,17 @@ crawl-delay, identifies itself, and caches every page so each taxon is fetched o
   "value": "amyloid",              // string, list (catN), {min,max} (num), or bool
   "conf":  "type|high|low|med",    // from source text colour (see below)
   "src":   "…source snippet…",     // provenance for QA
-  "by":    "regex|keyword|breadcrumb|regex-fulltext",
+  "by":    "regex|keyword|breadcrumb|regex-fulltext",   // coding method
+  "loc":   "stipe › universal veil",   // where in the description the snippet was read
   "flag":  "review|uncertain-number|vocab-review"   // optional, surfaces in QA
 }
 ```
+
+In the released data (the app, after `review.py` applies `reviews.json`) a reviewed cell also
+carries `"review": {"status", "reviewer", "date", "note"}`, and a corrected one keeps the
+machine reading under `"machine"`. `taxa.json` records each taxon's `source_fields`, the parts
+of the description that exist on the source page, so a missing cell can be told apart as
+"the source is silent" or "the source says something the coder did not read".
 
 **Absent cell = unknown.** We never write `value:false`. Numeric cells may include
 `ext_min`/`ext_max` (the parenthetical extremes in the source’s `(min-) low – high (-max)`
@@ -243,9 +302,32 @@ read from):
 
 Text containing an unknown marker (`??`, `t.b.d.`) is always `low`.
 
-Pilot fixtures captured in-session carry no per-field colour, so their cells default to
-`med` — that is why the QA grid currently shows most pilot cells as "low-confidence": they
-are awaiting the colour signal that the full `scrape.py` run supplies.
+(In the six-taxon pilot, cells captured in-session had no colour and defaulted to `med`; since
+the 30-taxon crawl every cell carries its source colour.)
+
+## Reviewing the data
+
+Reviewer decisions live in `data/reviews.json`, separate from the machine coding in
+`data/matrix.json`. `extract.py` rewrites the matrix on every crawl; it never touches the
+reviews, and the build applies them on top, so **a clean rebuild reproduces every
+correction**. `pipeline/test_coders.py` checks that (`corrections_survive_a_clean_rebuild`).
+
+To review a cell, open `FIELD_COVERAGE.md` or the app's *QA / coding* tab, read the source
+snippet, and add one entry to `reviews`:
+
+```jsonc
+{ "taxon": "amanita_jacksonii", "character": "volva_form",
+  "decision": "accept",                      // accept | correct | reject | confirm-missing
+  "basis": {"value": ["saccate membranous"]},   // the machine value you looked at
+  "reviewer": "Bryce", "date": "2026-12-20", "note": "matches the source" }
+```
+
+`correct` also needs a `value` from the vocabulary; `reject` removes the value (the taxon
+becomes *unknown* for that character, never a false negative). If a later crawl reads a
+different value from the one in `basis`, an `accept` is shown as **needs-re-review** rather
+than applied blindly. Entries under `proposals` are suggestions that have not been reviewed;
+they are listed in the coverage report and change nothing. Then run `build_release.py` and
+`build_web.py`; the build fails with a clear message on an unknown taxon, character or state.
 
 ---
 

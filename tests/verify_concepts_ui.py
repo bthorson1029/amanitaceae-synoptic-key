@@ -17,12 +17,9 @@ import concepts as C  # noqa: E402
 
 APP = (ROOT / "web" / "amanita_key.html").as_uri()
 SET = """(o)=>{ sel={}; for(const k in o) sel[k]=new Set(o[k]); render(); }"""
-# Ring + short-striate red/orange cap keeps A. jacksonii in play. (The classic
-# sac + deeply grooved margin currently EXCLUDES it: its matrix row codes the volva
-# as "limbate collar" — read from "limbus internus" — and the striation as short.
-# That is a field-data audit issue, not a concepts issue.)
-CAES = {"annulus_type": ["membranous skirt"], "pileus_striation": ["short-striate"],
-        "pileus_color": ["red", "orange"]}
+# The classic Caesar's observation: skirt + saccate volva + deeply grooved margin.
+CAES = {"annulus_type": ["membranous skirt"], "volva_form": ["saccate membranous"],
+        "pileus_striation": ["long-striate/sulcate"]}
 fails = []
 
 

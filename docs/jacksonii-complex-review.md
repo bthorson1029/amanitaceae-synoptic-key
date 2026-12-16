@@ -87,11 +87,10 @@ collection (RET 637-9) was nrITS-sequenced.
 - **Vocabulary gaps:** the vocabulary has no state for a "margin a different colour from the
   disc" (bicoloured cap) and no character for the limbus internus. Both distinguish members
   on the source pages. Adding them is a vocabulary change and needs Bryce's decision.
-- **Data issue found on the way:** the matrix codes *A. jacksonii*'s volva as
-  `limbate collar, friable-floccose patches/warts`. The source says *saccate volva … with
-  limbus internus*. It also codes the striation as `short-striate` (0.4–0.45 R). Together
-  these **exclude *A. jacksonii* under the classic Caesar's observation** of a sac and a
-  deeply grooved margin. This has been passed to the field-data audit (action plan item 1).
+- **Data issue found on the way (now fixed):** the matrix used to code *A. jacksonii*'s volva
+  as `limbate collar`, read from "limbus internus", and its striation as `short-striate`.
+  That excluded it under the classic Caesar's observation of a sac and a deeply grooved
+  margin. The field-data audit (PR #7) corrected both through `data/reviews.json`.
 
 ## Questions for reviewers
 

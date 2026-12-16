@@ -2,6 +2,16 @@
   "version": 1,
   "status": "prior",
   "disclaimer": "Section trait profiles are editorial priors (Bas 1969; Tulloss, Studies in the Amanitaceae; Cui et al. 2018) used only to RANK sections. They are not derived from the source descriptions and never eliminate a taxon. Per-taxon values in matrix.json remain the only source-derived data.",
+  "sources": {
+    "cui2018": "Cui Y-Y, Cai Q, Tang L-P, Liu J-W, Yang ZL. 2018. The family Amanitaceae: molecular phylogeny, higher-rank taxonomy and the species in China. Fungal Diversity 91: 5–230.",
+    "tulloss": "Tulloss RE, Yang ZL (eds). Studies in the Amanitaceae (amanitaceae.org), section pages.",
+    "bas1969": "Bas C. 1969. Morphology and subdivision of Amanita and a monograph of its section Lepidella. Persoonia 5: 285–579."
+  },
+  "weight_basis": {
+    "status": "editorial, unvalidated",
+    "statement": "Trait weights (w = 1 to 3) are editorial judgments drafted for this pilot. They are not taken from a published key or from the species descriptions, and they have not been tested against identified specimens. w = 3 asserts that a trait is nearly diagnostic for the section; each trait's 'note' gives the reasoning. They are the first thing the voucher benchmark (action plan item 3) should test.",
+    "trait_citations": "not yet recorded: no trait has a page-level citation yet"
+  },
   "sections": [
     {
       "id": "Vaginatae",
@@ -79,6 +89,10 @@
         }
       ],
       "status": "prior",
+      "concept_basis": [
+        "cui2018",
+        "tulloss"
+      ],
       "observed": {
         "n_taxa": 3,
         "states": {
@@ -100,7 +114,6 @@
             "subglobose"
           ],
           "volva_form": [
-            "limbate collar",
             "saccate membranous"
           ],
           "uv_remnants_pileus": [
@@ -262,6 +275,10 @@
         }
       ],
       "status": "prior",
+      "concept_basis": [
+        "cui2018",
+        "tulloss"
+      ],
       "observed": {
         "n_taxa": 3,
         "states": {
@@ -338,12 +355,10 @@
             "striate"
           ],
           "bulb_form": [
-            "fusiform-rooting",
-            "napiform"
+            "globose/subglobose"
           ],
           "annulus_type": [
-            "double",
-            "fragile/floccose"
+            "membranous skirt"
           ],
           "annulus_position": [
             "superior"
@@ -459,6 +474,10 @@
         }
       ],
       "status": "prior",
+      "concept_basis": [
+        "cui2018",
+        "tulloss"
+      ],
       "observed": {
         "n_taxa": 3,
         "states": {
@@ -481,9 +500,8 @@
             "subglobose"
           ],
           "volva_form": [
-            "circumscissile ring-zones",
             "friable-floccose patches/warts",
-            "limbate collar"
+            "saccate membranous"
           ],
           "uv_remnants_pileus": [
             "absent",
@@ -501,6 +519,7 @@
             "yellow"
           ],
           "pileus_striation": [
+            "long-striate/sulcate",
             "short-striate"
           ],
           "margin_appendiculate": [
@@ -521,7 +540,6 @@
             "crowded"
           ],
           "annulus_type": [
-            "fragile/floccose",
             "membranous skirt"
           ],
           "annulus_position": [
@@ -604,6 +622,10 @@
         }
       ],
       "status": "prior",
+      "concept_basis": [
+        "cui2018",
+        "tulloss"
+      ],
       "observed": {
         "n_taxa": 2,
         "states": {
@@ -624,6 +646,9 @@
           "volva_form": [
             "friable-floccose patches/warts",
             "limbate collar"
+          ],
+          "uv_remnants_pileus": [
+            "patches"
           ],
           "pileus_color": [
             "brown",
@@ -652,7 +677,8 @@
             "striate"
           ],
           "annulus_type": [
-            "fragile/floccose"
+            "fragile/floccose",
+            "membranous skirt"
           ],
           "koh_pileus": [
             "none"
@@ -667,9 +693,6 @@
           ],
           "clamps": [
             "absent"
-          ],
-          "uv_remnants_pileus": [
-            "patches"
           ],
           "pileus_surface": [
             "dry",
@@ -788,6 +811,11 @@
         }
       ],
       "status": "prior",
+      "concept_basis": [
+        "cui2018",
+        "tulloss",
+        "bas1969"
+      ],
       "observed": {
         "n_taxa": 3,
         "states": {
@@ -992,6 +1020,11 @@
         }
       ],
       "status": "prior",
+      "concept_basis": [
+        "cui2018",
+        "tulloss",
+        "bas1969"
+      ],
       "observed": {
         "n_taxa": 3,
         "states": {
@@ -1017,9 +1050,9 @@
           ],
           "volva_form": [
             "absent",
-            "circumscissile ring-zones",
             "friable-floccose patches/warts",
-            "limbate collar"
+            "limbate collar",
+            "powdery-mealy"
           ],
           "uv_tissue": [
             "mixed"
@@ -1069,7 +1102,7 @@
             "napiform"
           ],
           "annulus_type": [
-            "fragile/floccose"
+            "membranous skirt"
           ],
           "annulus_position": [
             "superior"
@@ -1205,6 +1238,11 @@
         }
       ],
       "status": "prior",
+      "concept_basis": [
+        "cui2018",
+        "tulloss",
+        "bas1969"
+      ],
       "observed": {
         "n_taxa": 2,
         "states": {
@@ -1226,7 +1264,7 @@
             "elongate"
           ],
           "volva_form": [
-            "limbate collar"
+            "saccate membranous"
           ],
           "uv_remnants_pileus": [
             "floccose",
@@ -1276,6 +1314,9 @@
           "stipe_surface": [
             "fibrillose",
             "floccose"
+          ],
+          "bulb_form": [
+            "none"
           ],
           "annulus_type": [
             "absent"
@@ -1387,6 +1428,11 @@
         }
       ],
       "status": "prior",
+      "concept_basis": [
+        "cui2018",
+        "tulloss",
+        "bas1969"
+      ],
       "observed": {
         "n_taxa": 3,
         "states": {
@@ -1429,7 +1475,6 @@
             "white"
           ],
           "pileus_striation": [
-            "long-striate/sulcate",
             "nonstriate"
           ],
           "margin_appendiculate": [
@@ -1463,8 +1508,8 @@
             "crowded"
           ],
           "bulb_form": [
-            "fusiform-rooting",
-            "napiform"
+            "abrupt",
+            "fusiform-rooting"
           ],
           "annulus_type": [
             "double",
@@ -1589,6 +1634,11 @@
         }
       ],
       "status": "prior",
+      "concept_basis": [
+        "cui2018",
+        "tulloss",
+        "bas1969"
+      ],
       "observed": {
         "n_taxa": 2,
         "states": {
@@ -1639,6 +1689,9 @@
             "shiny",
             "viscid"
           ],
+          "context_color_change": [
+            "other"
+          ],
           "lamellae_attachment": [
             "narrowly adnate"
           ],
@@ -1659,7 +1712,7 @@
             "fusiform-rooting"
           ],
           "annulus_type": [
-            "membranous skirt"
+            "fragile/floccose"
           ],
           "odor": [
             "chlorine",
@@ -1756,6 +1809,11 @@
         }
       ],
       "status": "prior",
+      "concept_basis": [
+        "cui2018",
+        "tulloss",
+        "bas1969"
+      ],
       "observed": {
         "n_taxa": 2,
         "states": {
@@ -1784,7 +1842,7 @@
             "yellow"
           ],
           "pileus_striation": [
-            "long-striate/sulcate"
+            "nonstriate"
           ],
           "margin_appendiculate": [
             "True"
@@ -1845,6 +1903,9 @@
           "stipe_surface": [
             "fibrillose",
             "squamose"
+          ],
+          "bulb_form": [
+            "none"
           ],
           "basidia_spore_number": [
             "4-spored"
@@ -1910,6 +1971,10 @@
         }
       ],
       "status": "prior",
+      "concept_basis": [
+        "cui2018",
+        "tulloss"
+      ],
       "observed": {
         "n_taxa": 1,
         "states": {

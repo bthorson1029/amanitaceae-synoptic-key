@@ -159,6 +159,12 @@
   .bigsec h2{margin:3px 0 1px;font-size:24px;font-weight:600}
   .bigsec .sci{color:var(--muted);font-size:14px}
   .bigsec .gloss{margin-top:9px;font-size:13.5px;color:var(--ink);opacity:.92;max-width:64ch}
+  .nearbox{border:1px dashed var(--warn);border-radius:12px;padding:12px 14px;margin:16px 0 10px;background:var(--panel)}
+  .nearbox h3{margin:0 0 2px;font-size:14px;color:var(--warn)}
+  .nearbox .gloss{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .nearitem{border-top:1px solid var(--line);padding:8px 0;font-size:12.5px}
+  .nearitem .src{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .nearitem .revise{margin-left:6px;font-size:11.5px}
   .runner{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px;margin-bottom:10px}
   .runner h3{margin:0;font-size:15px;font-weight:600}
   .runner h3 .sci{font-style:italic;color:var(--muted);font-size:12.5px;font-weight:400}
@@ -291,7 +297,7 @@
     <div class="controls">
       <button class="btn" id="reset">Reset</button>
       <label class="switch"><input type="checkbox" id="welldesc"> well-described only</label>
-      <label class="switch"><input type="checkbox" id="tol"> allow 1 mismatch</label>
+      <label class="switch" title="Taxa ruled out by exactly one documented conflict, listed separately — never mixed into the candidates"><input type="checkbox" id="near" class="neartoggle"> show near matches</label>
     </div>
     <div class="controls" style="margin-bottom:4px">
       <label class="switch"><input type="checkbox" id="micro"> I have a microscope / reagents</label>
@@ -308,6 +314,7 @@
     </div>
     <div id="lead"></div>
     <div id="sections"></div>
+    <div id="nearbox"></div>
     <h3 style="color:var(--muted);font-size:13px;margin-top:20px">Excluded by your selections</h3>
     <div id="excluded" class="cardgrid"></div>
   </div>
@@ -558,6 +565,7 @@ const SIMPLE = (SECDATA.simple && SECDATA.simple.questions) ? SECDATA.simple.que
 
 let sel = {};             // charId -> Set(values)   or {min,max} for numeric
 let mode = 'pick';        // 'pick' | 'simple' | 'key' | 'qa'
+let showNear = false;     // opt-in near-matches panel; strict filtering is always the baseline
 let openGroups = new Set(['Veil','Stipe','Pileus']);
 let openTiers = new Set(['field']);
 let openSecs = new Set();     // section ids whose "why" panel is expanded
@@ -581,6 +589,7 @@ function saveURL(){
   const o={};
   for(const k in sel){ o[k] = sel[k] instanceof Set ? [...sel[k]] : sel[k]; }
   const payload = {m: mode, s: o};
+  if(showNear) payload.n = 1;
   if(skipped.size) payload.k = [...skipped];
   if(!pics) payload.p = 0;
   const s = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
@@ -594,9 +603,10 @@ function loadURL(){
     const s = (o && typeof o==='object' && o.s && typeof o.s==='object') ? o.s : o;
     if(o && typeof o.m==='string' && ['pick','simple','key','qa'].includes(o.m)) mode=o.m;
     else if(s!==o || Object.keys(s).length) mode='key';   // old link -> the key it was built for
-    for(const k in s){ if(k==='m'||k==='s') continue; sel[k] = Array.isArray(s[k]) ? new Set(s[k]) : s[k]; }
+    for(const k in s){ if(k==='m'||k==='s'||k==='n') continue; sel[k] = Array.isArray(s[k]) ? new Set(s[k]) : s[k]; }
     if(s!==o && Array.isArray(o.k)) skipped = new Set(o.k.filter(k=>CHID[k]));
     if(s!==o && o.p===0) pics = false;
+    if(o && o.s && o.n) showNear = true;
   }catch(e){}
 }
 
@@ -605,7 +615,9 @@ function loadURL(){
 // page's long-standing global names (used by tests/verify_ui.py and the benchmark
 // harness) and feed them the page's option checkboxes.
 const ENGINE = makeEngine(DATA);
-function engineOpts(){ return {tolerance: document.getElementById('tol').checked ? 1 : 0,
+// Strict filtering is the baseline: one documented conflict excludes. Taxa with
+// exactly one conflict are shown apart, opt-in, by renderNearMatches().
+function engineOpts(){ return {tolerance: 0,
                                wellDescribedOnly: document.getElementById('welldesc').checked}; }
 function cellMatch(char, cell, chosen){ return ENGINE.cellMatch(char, cell, chosen); }
 function activeSelections(){ return ENGINE.activeSelections(sel); }
@@ -693,6 +705,80 @@ function render(){
   lastVM = vm;
   renderKey(vm);
   renderSimple(vm);
+  const near = nearMatches(vm.rows);
+  for(const cb of document.querySelectorAll('.neartoggle')) cb.checked = showNear;
+  renderNearMatches(document.getElementById('nearbox'), near, vm.act, false);
+  const snb=document.getElementById('s-nearbox');
+  if(snb) renderNearMatches(snb, near, vm.act, true);
+}
+
+
+// ---------- NEAR MATCHES (opt-in, never mixed into the candidates) ----------
+// A near match is a taxon ruled out by EXACTLY ONE documented conflict. Unknown
+// cells never count (cellMatch returns 'unknown', which never adds to r.mism), so a
+// taxon cannot become a near match through missing data.
+function nearMatches(rows){
+  return rows.filter(r=>r.status==='excluded' && r.mism===1 && r.why && r.why.length===1);
+}
+function fmtCell(char, v, plain){
+  if(char.type==='num'){
+    const lo=v.ext_min!==undefined?v.ext_min:v.min, hi=v.ext_max!==undefined?v.ext_max:v.max;
+    return `${lo}–${hi}${char.unit?' '+char.unit:''}`;
+  }
+  const vals=Array.isArray(v)?v:[v];
+  return plain&&SQ.has(char.id) ? plainAll(char.id, vals.map(String)) : vals.join(' / ');
+}
+function fmtPick(char, chosen, plain){
+  if(char.type==='num') return `${chosen.min!==undefined&&chosen.min!==''?chosen.min:'…'}–${chosen.max!==undefined&&chosen.max!==''?chosen.max:'…'}${char.unit?' '+char.unit:''}`;
+  const vals=[...chosen];
+  return plain&&SQ.has(char.id) ? plainAll(char.id, vals) : vals.join(' / ');
+}
+function renderNearMatches(box, near, act, plain){
+  box.innerHTML='';
+  if(!act.length) return;
+  if(!showNear){
+    // stay discoverable without showing anything that was ruled out
+    if(plain && near.length){
+      box.innerHTML=`<label class="switch" style="font-size:12px;color:var(--muted)"><input type="checkbox" class="neartoggle">
+        show ${near.length} near match${near.length>1?'es':''} (one answer disagrees with the description)</label>`;
+      box.querySelector('input').onchange=(e)=>{ showNear=e.target.checked; render(); };
+    }
+    return;
+  }
+  const d=document.createElement('div'); d.className='nearbox';
+  const picks=Object.fromEntries(act.map(([c,ch])=>[c.id,ch]));
+  let h=`<h3>Near matches — one documented conflict each</h3>
+    <div class="gloss">${near.length? `${near.length} ${near.length>1?'taxa':'taxon'} ruled out by exactly one answer.`:'No taxon is ruled out by exactly one answer.'}
+      These are <b>not</b> candidates and are not counted above. If you are unsure of that answer, revise it.
+      Missing descriptions never put a taxon here — only a recorded value that disagrees.</div>`;
+  for(const r of near){
+    const c=r.why[0], cell=M[r.t.id][c.id]||{};
+    const lbl = plain&&SQ.has(c.id) ? (SQ.get(c.id).prompt||c.label) : c.label;
+    h+=`<div class="nearitem" data-id="${esc(r.t.id)}">
+      <a href="#" class="dt" data-id="${esc(r.t.id)}"><i>${esc(r.t.name)}</i></a>
+      <span style="color:var(--muted)">· ${esc([r.t.subgenus,r.t.section].filter(Boolean).join(' · ')||r.t.genus)}</span>
+      <div style="margin-top:3px"><b>${esc(lbl)}</b>: you said <b>${esc(fmtPick(c,picks[c.id],plain))}</b>;
+        the description records <b style="color:var(--bad)">${esc(fmtCell(c,cell.value,plain))}</b>
+        <button class="btn revise" data-char="${esc(c.id)}">Revise this answer</button></div>
+      <div class="src">“${esc(cell.src||'')}” — ${esc(cell.by||'')}, <span class="${confClass(cell.conf)}">${esc(cell.conf||'')} confidence</span>
+        · <a href="${esc(r.t.sourceUrl||'#')}" target="_blank" rel="noopener">source ↗</a></div>
+    </div>`;
+  }
+  h+=`<label class="switch" style="font-size:12px;margin-top:6px"><input type="checkbox" class="neartoggle" checked> show near matches</label>`;
+  d.innerHTML=h;
+  d.querySelectorAll('a.dt').forEach(a=>a.onclick=(e)=>{e.preventDefault(); openDrawer(TAXA.find(t=>t.id===a.dataset.id), act);});
+  d.querySelectorAll('button.revise').forEach(b=>b.onclick=()=>reviseAnswer(b.dataset.char));
+  d.querySelector('input.neartoggle').onchange=(e)=>{ showNear=e.target.checked; render(); };
+  box.appendChild(d);
+}
+// Clear the conflicting answer and bring its row into view so the user can re-enter it.
+function reviseAnswer(charId){
+  delete sel[charId];
+  const c=CHID[charId];
+  if(c){ openGroups.add(c.group); if(c.tier) openTiers.add(c.tier); }
+  render();
+  const row=document.querySelector(`${mode==='simple'?'#squestions .qrow':'#chars .char'}[data-char="${charId}"]`);
+  if(row && row.scrollIntoView) row.scrollIntoView({block:'center'});
 }
 
 function renderKey({act, rows, inc, excl, bySec, limacella, unplaced, scored}){
@@ -835,7 +921,7 @@ function renderSimple({act, inc, excl, bySec, limacella, unplaced, scored}){
     const skip = skipped.has(q.char) && !cur.size;
     const row=document.createElement('div');
     row.className='qrow'+(cur.size?' answered':'')+(skip?' skipped':'');
-    row.id='q-'+q.char;
+    row.id='q-'+q.char; row.dataset.char=q.char;
     row.innerHTML=`<div class="q" id="qp-${esc(q.char)}">${esc(q.prompt)}${skip?' <span class="badge">skipped</span>':''}</div><div class="qh">${esc(q.hint||'')}</div>`;
     const ill=ILL[q.char];
     const states=document.createElement('div');
@@ -989,6 +1075,8 @@ function renderSimple({act, inc, excl, bySec, limacella, unplaced, scored}){
       <div class="ruledout">${ruledOutList(excl)}</div>`;
     out.appendChild(ro);
   }
+
+  const snb=document.createElement('div'); snb.id='s-nearbox'; out.appendChild(snb);
 
   const pn=document.createElement('div'); pn.className='prior-note'; pn.style.marginTop='14px';
   pn.innerHTML=`<b>How this works.</b> Groups are ranked, never eliminated. A species whose
@@ -1497,7 +1585,7 @@ function isActive(c){
   return !!(s && (s instanceof Set ? s.size : (s.min||s.max)));
 }
 function charRow(c){
-  const d=document.createElement('div'); d.className='char'; d.id='c-'+c.id;
+  const d=document.createElement('div'); d.className='char'; d.id='c-'+c.id; d.dataset.char=c.id;
   const star=c.primary?'<span class="star" title="primary diagnostic">★</span>':'';
   const secm=SECTION_CHARS.has(c.id)?'<span class="secmark" title="used to rank sections">§</span>':'';
   d.innerHTML=`<div class="lab">${star}${secm}<span id="cl-${esc(c.id)}">${esc(c.label)}</span>${c.unit?`<span class="num"><span class="unit">(${esc(c.unit)})</span></span>`:''}<span class="help" title="${esc(c.help||'')}">?</span></div>`;
@@ -1641,7 +1729,7 @@ document.getElementById('reset').onclick=()=>{ sel={}; skipped.clear(); openSecs
 for(const id of ['s-pics','pics']) document.getElementById(id).onchange=(e)=>{ pics=e.target.checked; syncPics(); render(); };
 function syncPics(){ for(const id of ['s-pics','pics']) document.getElementById(id).checked=pics; }
 document.getElementById('welldesc').onchange=render;
-document.getElementById('tol').onchange=render;
+document.getElementById('near').onchange=(e)=>{ showNear=e.target.checked; render(); };
 document.getElementById('micro').onchange=()=>{ if(document.getElementById('micro').checked) openTiers.add('micro'); else openTiers.delete('micro'); render(); };
 
 loadURL(); syncPics(); buildQA(); render(); switchTab(mode);

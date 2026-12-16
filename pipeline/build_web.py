@@ -36,6 +36,7 @@ def assemble():
         "matrix": load("matrix.json"),
         "conflicts": load("conflicts.json", "conflicts"),
         "sections": load("sections.json"),   # editorial priors — see build_sections.py
+        "concepts": load("taxon_concepts.json"),  # editorial — see pipeline/concepts.py
     }
 
 

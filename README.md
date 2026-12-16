@@ -114,6 +114,7 @@ data/
   matrix.json       # taxonId -> characterId -> {value, conf, src, by, flag?}  (source-derived)
   conflicts.json    # extraction conflicts/flags awaiting human QA
   sections.json     # EDITORIAL section profiles + Simple-mode questions — priors, never filters
+  taxon_concepts.json # EDITORIAL concepts, names, sourced relationships, vouchers (see below)
 scraper/
   scrape.py            # dikarya.us mirror -> cache/records.json  (index / sections / crawl)
 pipeline/
@@ -122,6 +123,7 @@ pipeline/
   build_characters.py  # emits characters.json + vocab.json   (edit the vocabulary + tiers here)
   build_sections.py    # emits sections.json                   (section priors + Simple questions)
   build_web.py         # inlines data/*.json into the template -> one self-contained HTML file
+  concepts.py          # validates taxon_concepts.json; rename / split / resolve_voucher / key_result
 web/
   app.template.html    # the app (vanilla JS, no build step); data goes in at one placeholder
   amanita_key.html     # BUILT prototype — open this in a browser
@@ -246,6 +248,37 @@ Pilot fixtures captured in-session carry no per-field colour, so their cells def
 are awaiting the colour signal that the full `scrape.py` run supplies.
 
 ---
+
+## Names, concepts and unresolved groups
+
+`data/taxon_concepts.json` (editorial, hand-curated) separates four things the matrix runs
+together:
+
+- **Concepts** (`TC-####`): a name as circumscribed by one source. Each id is opaque and permanent.
+- **Names** (`TN-####`): formal, provisional, temporary codes such as sp-T31, lineage
+  codes such as sp. jack5, informal group labels, synonyms and misapplications.
+- **Sourced relationships** (`TR-####`): each one is dated.
+- **Vouchers**: each one keeps its full determination history.
+
+A key row points at a concept through `key_taxon`. When that concept sits in a complex that
+field characters cannot resolve, both routes report **the complex** as the result. They say
+why and list the members the dataset does not code.
+
+`pipeline/concepts.py` validates the registry and holds the revision operations: `rename`,
+`split`, `determine` and `add_collection`. They are append-only. A rename keeps the concept
+id, so voucher links follow it automatically. A split keeps old vouchers at the coarser level
+until someone re-determines them. There is deliberately **no equivalence predicate**.
+Similarity is recorded as `compared_with` and never moves a result. `unverified` links are
+shown to experts and never used.
+
+```bash
+python3 pipeline/concepts.py          # validate + report
+python3 tests/test_concepts.py        # name change, split, merge, unresolved collection
+python3 tests/verify_concepts_ui.py   # app and pipeline agree; complex-level result in both routes
+```
+
+The pilot is the *A. jacksonii* complex. `docs/jacksonii-complex-review.md` gives the cases
+for expert review: sp-T31, sp-S10 and the questions only a human reviewer can answer.
 
 ## Attribution & licence
 

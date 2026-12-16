@@ -39,7 +39,8 @@ USABLE_MIN = 3
 
 MACHINE_ORDER = ["documented", "documented-absent", "ambiguous", "conflicting",
                  "missing-not-coded", "missing-no-source-text"]
-REVIEW_ORDER = ["unreviewed", "accepted", "corrected", "rejected", "confirmed-missing", "needs-re-review"]
+REVIEW_ORDER = ["unreviewed", "accepted", "corrected", "rejected", "confirmed-missing", "deferred",
+                "needs-re-review"]
 MACHINE_GLOSS = {
     "documented": "the source states a value and it was coded cleanly",
     "documented-absent": "the source states the structure is absent (a real value, not silence)",
@@ -81,7 +82,7 @@ def build(out_dir=None):
     reviews = review.load_reviews()
     review.validate(reviews, vocab, {t["id"] for t in taxa})
 
-    released, rstatus = review.apply(matrix, reviews)
+    released, rstatus = review.apply(matrix, reviews, review.load_passages())
     fchars = review.field_characters(sections)
     rows = review.audit(matrix, released, rstatus, taxa, conflicts, fchars, reviews.get("proposals", []))
     by_id = {t["id"]: t for t in taxa}
@@ -94,7 +95,7 @@ def build(out_dir=None):
         ("dataset_version", DATASET_VERSION),
         ("released", RELEASED),
         ("data_sha256", data_hash(["characters.json", "taxa.json", "matrix.json", "conflicts.json",
-                                   "sections.json", "reviews.json"])),
+                                   "sections.json", "reviews.json", "source_passages.json"])),
         ("source", SOURCE),
         ("taxonomy", "Cui et al. 2018"),
         ("counts", OrderedDict([

@@ -39,7 +39,7 @@ def assemble():
     review.validate(reviews, {c["id"]: c for c in chars}, {t["id"] for t in taxa})
     # The released matrix: machine coding (extract.py) with reviewer decisions (reviews.json)
     # applied on top, so a rebuild of matrix.json can never drop a correction.
-    released, _ = review.apply(load("matrix.json"), reviews)
+    released, _ = review.apply(load("matrix.json"), reviews, review.load_passages())
     return {
         "characters": chars,
         "taxa": [{k: v for k, v in t.items() if k != "source_fields"} for t in taxa],

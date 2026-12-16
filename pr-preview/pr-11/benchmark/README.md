@@ -1,0 +1,61 @@
+# Benchmark
+
+Repeatable scoring of the key's engine against test cases (plan item 3).
+
+| File | What it is |
+|---|---|
+| `run_benchmark.py` | Drives the built `web/amanita_key.html` headlessly, runs every case under four inputs (field, full, field with base masked, field with annulus masked), scores them and writes `results/`. |
+| `make_self_consistency.py` | Generates `cases/self_consistency_v0.json`: each key taxon described by its own coded description, plus a leave-one-out copy that simulates a taxon absent from the key. **Circular — an engine check, not accuracy.** |
+| `reviewer_template.csv` | Blank sheet for blind trait scoring of vouchers. |
+| `ingest_reviews.py` | Turns filled sheets plus the curator's reference file into a case file, and fixes the dev / held-out split in `split.json`. |
+| `REVIEW_PROTOCOL.md` | How vouchers are chosen and scored blind. |
+| `results/BASELINE.md` | The current baseline report. |
+
+```
+pip install playwright        # Python package only; set PW_CHROMIUM to a Chrome/Chromium binary if Playwright has none
+python3 benchmark/make_self_consistency.py
+python3 benchmark/run_benchmark.py --baseline
+```
+
+## Case format
+
+```json
+{"dataset_version": "vouchers_v1",
+ "cases": [{
+   "case_id": "v1", "collection_group": "g1", "source": "https://…", "condition": "mature",
+   "reference": {"taxon_id": "amanita_phalloides", "name": "Amanita phalloides",
+                 "section": "Phalloideae", "finest_rank": "species", "in_key": true},
+   "observations": {"volva_form": ["saccate membranous"], "pileus_diameter": {"min": 50, "max": 90}},
+   "observation_status": {"bulb_form": "not_observable"}}]}
+```
+
+A character absent from `observations` is genuinely missing. Masking in the
+`*_masked` inputs is simulated by the harness and is reported separately; it
+only ever removes characters the case actually observed. Optional fields:
+`split` (`dev`/`heldout`), `simulated_out_of_scope` with `withhold_taxa`
+(removes taxa from the candidate pool for that case).
+
+Scoring rules are written out at the top of every report.
+
+## Voucher candidates (`vouchers/`)
+
+`vouchers/voucher_candidates.csv` lists 199 iNaturalist observations (186
+collections) that carry the "DNA Barcode ITS" field: 87 matched to key taxa
+(17 of the 30 have any), 71 lookalikes outside the key, 32 provisional names and
+9 whose barcode-inferred name disagrees with the community name. They are
+**candidates only**. The reference identifications are iNat community IDs, not
+independent expert review, and the DNA field being filled in does not prove the
+sequence matches the name. See `vouchers/SUMMARY.md` for counts, queries and limits.
+
+```
+python3 benchmark/vouchers/scripts/make_review_sheets.py   # -> voucher_refs.csv (curator) + reviewer_worksheet.csv (blind)
+# reviewers fill copies of reviewer_worksheet.csv, then:
+python3 benchmark/ingest_reviews.py benchmark/vouchers/voucher_refs.csv reviews/*.csv \
+    --dataset vouchers_v1 --out benchmark/cases/vouchers_v1.json
+python3 benchmark/run_benchmark.py benchmark/cases/vouchers_v1.json --split dev
+```
+
+`split.json` already reserves the held-out set (71 of 199 cases, by collection
+group) so it is fixed before any tuning. The fetch scripts in `vouchers/scripts/`
+re-query the iNaturalist and NCBI APIs (≤1 request/s) and cache raw responses
+in `vouchers/scripts/cache/`, which is not committed.

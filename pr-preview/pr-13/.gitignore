@@ -1,0 +1,15 @@
+# scraper output — the crawl is cached locally and never re-fetched; the cache is not source
+cache/
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# node
+node_modules/
+benchmark/vouchers/private/

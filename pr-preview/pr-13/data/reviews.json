@@ -1,0 +1,79 @@
+{
+  "about": "Reviewer decisions on coded cells. Written by people, never by the pipeline, so re-running the crawl or extract.py cannot erase them. Format and meaning: pipeline/review.py. 'reviews' change the released data; 'proposals' are unreviewed suggestions and change nothing.",
+  "reviews": [],
+  "proposals": [
+    {
+      "taxon": "amanita_cokeri",
+      "character": "pileus_striation",
+      "decision": "accept",
+      "basis": {
+        "value": "nonstriate"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "Source margin reads 'nonsulcate'/'non-sulcate'; for this section that is the usual way of saying the margin is not striate. Accept nonstriate unless you know of striate material."
+    },
+    {
+      "taxon": "amanita_onusta",
+      "character": "pileus_striation",
+      "decision": "accept",
+      "basis": {
+        "value": "nonstriate"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "Source margin reads 'nonsulcate'/'non-sulcate'; for this section that is the usual way of saying the margin is not striate. Accept nonstriate unless you know of striate material."
+    },
+    {
+      "taxon": "amanita_thiersii",
+      "character": "pileus_striation",
+      "decision": "accept",
+      "basis": {
+        "value": "nonstriate"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "Source margin reads 'nonsulcate'/'non-sulcate'; for this section that is the usual way of saying the margin is not striate. Accept nonstriate unless you know of striate material."
+    },
+    {
+      "taxon": "amanita_vittadinii",
+      "character": "pileus_striation",
+      "decision": "accept",
+      "basis": {
+        "value": "nonstriate"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "Source margin reads 'nonsulcate'/'non-sulcate'; for this section that is the usual way of saying the margin is not striate. Accept nonstriate unless you know of striate material."
+    },
+    {
+      "taxon": "amanita_grauiana",
+      "character": "pileus_striation",
+      "decision": "accept",
+      "basis": {
+        "value": "short-striate"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "Source: 'short striate, extending slightly beyond ends of lamellae' — short, though no R-fraction is given."
+    },
+    {
+      "taxon": "zhuliangomyces_subillinitus",
+      "character": "pileus_striation",
+      "decision": "accept",
+      "basis": {
+        "value": "short-striate"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "Source: 'becoming striate (up to 3 mm)' on a 20–40 mm cap, i.e. well under 0.3R."
+    },
+    {
+      "taxon": "amanita_phalloides",
+      "character": "volva_form",
+      "decision": "accept",
+      "basis": {
+        "value": [
+          "saccate membranous",
+          "limbate collar"
+        ]
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "Source: 'as limbate volva ... membranous, persistent ... top of limb up 26 - 65 mm from base of bulb'. A field observer sees this as a sac on the bulb; keeping both states means neither answer excludes A. phalloides. Alternative: decide that 'limbate collar' is reserved for low rims and correct to saccate only."
+    }
+  ]
+}

@@ -1,0 +1,608 @@
+{
+  "characters": [
+    {
+      "id": "subgenus",
+      "group": "Taxonomic",
+      "label": "Subgenus",
+      "type": "cat1",
+      "states": [
+        "Amanita",
+        "Amanitina",
+        "Lepidella"
+      ],
+      "appliesTo": "Amanita",
+      "primary": true,
+      "weight": 9,
+      "help": "High-level group (Cui et al. 2018). Amanita = inamyloid spores (no annulus in many); Amanitina and Lepidella = amyloid spores. Not applicable to the Limacelloideae genera.",
+      "display_only": false,
+      "tier": "derived"
+    },
+    {
+      "id": "section",
+      "group": "Taxonomic",
+      "label": "Section",
+      "type": "cat1",
+      "states": [
+        "Amanita",
+        "Amarrendiae",
+        "Caesareae",
+        "Vaginatae",
+        "Amidella",
+        "Arenariae",
+        "Phalloideae",
+        "Roanokenses",
+        "Strobiliformes",
+        "Validae",
+        "Lepidella"
+      ],
+      "appliesTo": "Amanita",
+      "primary": true,
+      "weight": 8,
+      "help": "Infrageneric section: the eleven sections of Cui et al. 2018. Usually inferred from a combination of characters rather than observed directly.",
+      "display_only": false,
+      "tier": "derived"
+    },
+    {
+      "id": "spore_amyloid",
+      "group": "Spores",
+      "label": "Spore amyloidity",
+      "type": "cat1",
+      "states": [
+        "amyloid",
+        "inamyloid"
+      ],
+      "appliesTo": "all",
+      "primary": true,
+      "weight": 10,
+      "help": "Reaction of spores in Melzer's reagent. Amyloid = turns blue-black; inamyloid = no reaction. Requires a microscope and Melzer's. 'Not tested' should be left blank (unknown), not guessed.",
+      "display_only": false,
+      "tier": "micro"
+    },
+    {
+      "id": "clamps",
+      "group": "Spores",
+      "label": "Clamps at basidia base",
+      "type": "cat1",
+      "states": [
+        "present",
+        "absent"
+      ],
+      "appliesTo": "all",
+      "primary": true,
+      "weight": 7,
+      "help": "Clamp connections at the base of basidia. 'Not observed' is treated as unknown, not as absent.",
+      "display_only": false,
+      "tier": "micro"
+    },
+    {
+      "id": "spore_length",
+      "group": "Spores",
+      "label": "Spore length",
+      "type": "num",
+      "unit": "µm",
+      "appliesTo": "all",
+      "primary": true,
+      "weight": 8,
+      "help": "Typical length range in micrometres. Enter a value you measured or observed; the filter keeps any taxon whose recorded range overlaps.",
+      "display_only": false,
+      "states": [],
+      "tier": "micro"
+    },
+    {
+      "id": "spore_width",
+      "group": "Spores",
+      "label": "Spore width",
+      "type": "num",
+      "unit": "µm",
+      "appliesTo": "all",
+      "primary": true,
+      "weight": 8,
+      "help": "Typical width range in micrometres (range-overlap filter).",
+      "display_only": false,
+      "states": [],
+      "tier": "micro"
+    },
+    {
+      "id": "spore_q",
+      "group": "Spores",
+      "label": "Spore Q (length/width)",
+      "type": "num",
+      "appliesTo": "all",
+      "primary": true,
+      "weight": 7,
+      "help": "Length divided by width. ~1.0 = round; >2 = elongate. Range-overlap filter.",
+      "display_only": false,
+      "states": [],
+      "tier": "micro"
+    },
+    {
+      "id": "spore_shape",
+      "group": "Spores",
+      "label": "Spore shape",
+      "type": "catN",
+      "states": [
+        "globose",
+        "subglobose",
+        "broadly ellipsoid",
+        "ellipsoid",
+        "elongate",
+        "cylindric"
+      ],
+      "appliesTo": "all",
+      "primary": true,
+      "weight": 7,
+      "help": "Overall spore outline. Often correlates with Q.",
+      "display_only": false,
+      "tier": "micro"
+    },
+    {
+      "id": "volva_form",
+      "group": "Veil",
+      "label": "Volva / universal-veil form",
+      "type": "catN",
+      "states": [
+        "saccate membranous",
+        "limbate collar",
+        "friable-floccose patches/warts",
+        "conical/pyramidal warts",
+        "powdery-mealy",
+        "circumscissile ring-zones",
+        "marginate-bulb rim",
+        "absent"
+      ],
+      "appliesTo": "all",
+      "primary": true,
+      "weight": 9,
+      "help": "Form of the universal veil at the stipe base. Saccate = a loose sac (e.g. grisettes, Death Cap); warty/floccose = crumbly patches; powdery = mealy dust.",
+      "display_only": false,
+      "tier": "field"
+    },
+    {
+      "id": "uv_remnants_pileus",
+      "group": "Veil",
+      "label": "Veil remnants on pileus",
+      "type": "catN",
+      "states": [
+        "conical/pyramidal warts",
+        "patches",
+        "floccose",
+        "powdery",
+        "absent"
+      ],
+      "appliesTo": "all",
+      "primary": true,
+      "weight": 7,
+      "help": "What the universal veil leaves on the cap surface (the 'spots' on a fly agaric are warts/patches). 'Absent' = a bald cap.",
+      "display_only": false,
+      "tier": "field"
+    },
+    {
+      "id": "uv_tissue",
+      "group": "Microscopic",
+      "label": "Universal-veil tissue",
+      "type": "cat1",
+      "states": [
+        "filamentous-dominated",
+        "abundant inflated cells",
+        "mixed"
+      ],
+      "appliesTo": "all",
+      "primary": false,
+      "weight": 4,
+      "help": "Microscopic makeup of veil tissue: mostly thread-like hyphae vs. many swollen cells. Requires a microscope.",
+      "display_only": false,
+      "tier": "micro"
+    },
+    {
+      "id": "pileus_diameter",
+      "group": "Pileus",
+      "label": "Cap diameter",
+      "type": "num",
+      "unit": "mm",
+      "appliesTo": "all",
+      "primary": true,
+      "weight": 6,
+      "help": "Width of the cap in millimetres (range-overlap filter).",
+      "display_only": false,
+      "states": [],
+      "tier": "field"
+    },
+    {
+      "id": "pileus_color",
+      "group": "Pileus",
+      "label": "Cap colour",
+      "type": "catN",
+      "states": [
+        "white",
+        "cream/ivory",
+        "yellow",
+        "orange",
+        "red",
+        "pink",
+        "brown",
+        "tan",
+        "olive/green",
+        "gray",
+        "blackish"
+      ],
+      "appliesTo": "all",
+      "primary": true,
+      "weight": 7,
+      "help": "Dominant cap colour(s). Pick every bucket that applies — many species vary. Source colour codes (e.g. 1C3) are shown in the expert detail view.",
+      "display_only": false,
+      "tier": "field"
+    },
+    {
+      "id": "pileus_striation",
+      "group": "Pileus",
+      "label": "Cap margin striation",
+      "type": "cat1",
+      "states": [
+        "nonstriate",
+        "short-striate",
+        "long-striate/sulcate"
+      ],
+      "appliesTo": "all",
+      "primary": true,
+      "weight": 8,
+      "help": "Grooving at the cap edge. Long/sulcate lines usually mean an inamyloid grisette; a smooth (nonstriate) margin points toward the annulate, amyloid groups.",
+      "display_only": false,
+      "tier": "field"
+    },
+    {
+      "id": "margin_appendiculate",
+      "group": "Pileus",
+      "label": "Margin appendiculate",
+      "type": "bool",
+      "appliesTo": "all",
+      "primary": false,
+      "weight": 3,
+      "help": "Are there veil fragments hanging from the cap edge? Yes / No.",
+      "display_only": false,
+      "states": [],
+      "tier": "field"
+    },
+    {
+      "id": "pileus_surface",
+      "group": "Pileus",
+      "label": "Cap surface",
+      "type": "catN",
+      "states": [
+        "viscid",
+        "dry",
+        "shiny",
+        "pruinose"
+      ],
+      "appliesTo": "all",
+      "primary": false,
+      "weight": 3,
+      "help": "Texture of the cap skin: sticky (viscid), dry, glossy, or finely powdered.",
+      "display_only": false,
+      "tier": "field"
+    },
+    {
+      "id": "context_color_change",
+      "group": "Pileus",
+      "label": "Flesh colour change",
+      "type": "cat1",
+      "states": [
+        "unchanging",
+        "reddening",
+        "yellowing",
+        "other"
+      ],
+      "appliesTo": "all",
+      "primary": true,
+      "weight": 6,
+      "help": "Does cut/bruised flesh change colour? Reddening (e.g. A. rubescens) and yellowing are diagnostic for some sections.",
+      "display_only": false,
+      "tier": "field"
+    },
+    {
+      "id": "pileipellis_gelatinized",
+      "group": "Microscopic",
+      "label": "Pileipellis gelatinized",
+      "type": "bool",
+      "appliesTo": "all",
+      "primary": false,
+      "weight": 3,
+      "help": "Is the cap-skin tissue gelatinized (slimy layer under the microscope)? Yes / No.",
+      "display_only": false,
+      "states": [],
+      "tier": "micro"
+    },
+    {
+      "id": "lamellae_attachment",
+      "group": "Lamellae",
+      "label": "Gill attachment",
+      "type": "cat1",
+      "states": [
+        "free",
+        "narrowly adnate",
+        "adnexed",
+        "adnate ± decurrent line"
+      ],
+      "appliesTo": "all",
+      "primary": false,
+      "weight": 4,
+      "help": "How the gills meet the stem. 'Free' = not touching the stem (typical of Amanita).",
+      "display_only": false,
+      "tier": "field"
+    },
+    {
+      "id": "lamellae_color",
+      "group": "Lamellae",
+      "label": "Gill colour",
+      "type": "catN",
+      "states": [
+        "white",
+        "cream/ivory",
+        "yellow",
+        "orange",
+        "pink",
+        "gray",
+        "brown"
+      ],
+      "appliesTo": "all",
+      "primary": false,
+      "weight": 3,
+      "help": "Colour of the gills in mass.",
+      "display_only": false,
+      "tier": "field"
+    },
+    {
+      "id": "lamellae_spacing",
+      "group": "Lamellae",
+      "label": "Gill spacing",
+      "type": "cat1",
+      "states": [
+        "crowded",
+        "close",
+        "subdistant",
+        "distant"
+      ],
+      "appliesTo": "all",
+      "primary": false,
+      "weight": 3,
+      "help": "How tightly packed the gills are.",
+      "display_only": false,
+      "tier": "field"
+    },
+    {
+      "id": "stipe_length",
+      "group": "Stipe",
+      "label": "Stem length",
+      "type": "num",
+      "unit": "mm",
+      "appliesTo": "all",
+      "primary": false,
+      "weight": 4,
+      "help": "Length of the stem in millimetres (range-overlap filter).",
+      "display_only": false,
+      "states": [],
+      "tier": "field"
+    },
+    {
+      "id": "stipe_width",
+      "group": "Stipe",
+      "label": "Stem width",
+      "type": "num",
+      "unit": "mm",
+      "appliesTo": "all",
+      "primary": false,
+      "weight": 4,
+      "help": "Width/thickness of the stem in millimetres (range-overlap filter).",
+      "display_only": false,
+      "states": [],
+      "tier": "field"
+    },
+    {
+      "id": "stipe_surface",
+      "group": "Stipe",
+      "label": "Stem surface",
+      "type": "catN",
+      "states": [
+        "smooth",
+        "fibrillose",
+        "floccose",
+        "squamose",
+        "striate",
+        "reticulate"
+      ],
+      "appliesTo": "all",
+      "primary": false,
+      "weight": 3,
+      "help": "Texture/ornament of the stem surface.",
+      "display_only": false,
+      "tier": "field"
+    },
+    {
+      "id": "bulb_form",
+      "group": "Stipe",
+      "label": "Basal bulb form",
+      "type": "cat1",
+      "states": [
+        "none",
+        "globose/subglobose",
+        "napiform",
+        "marginate",
+        "fusiform-rooting",
+        "abrupt"
+      ],
+      "appliesTo": "all",
+      "primary": true,
+      "weight": 6,
+      "help": "Shape of the stem base. Marginate = a rimmed bulb; napiform = turnip-shaped; fusiform-rooting = tapering into the soil.",
+      "display_only": false,
+      "tier": "field"
+    },
+    {
+      "id": "annulus_type",
+      "group": "Stipe",
+      "label": "Ring (annulus) type",
+      "type": "cat1",
+      "states": [
+        "absent",
+        "membranous skirt",
+        "fragile/floccose",
+        "double"
+      ],
+      "appliesTo": "all",
+      "primary": true,
+      "weight": 8,
+      "help": "The ring on the stem. A persistent membranous skirt vs. a fragile powdery zone vs. none. A missing ring points toward the grisette groups.",
+      "display_only": false,
+      "tier": "field"
+    },
+    {
+      "id": "annulus_position",
+      "group": "Stipe",
+      "label": "Ring position",
+      "type": "cat1",
+      "states": [
+        "superior",
+        "median",
+        "inferior"
+      ],
+      "appliesTo": "all",
+      "primary": false,
+      "weight": 2,
+      "help": "Where the ring sits on the stem: near the top, middle, or low.",
+      "display_only": false,
+      "tier": "field"
+    },
+    {
+      "id": "odor",
+      "group": "Odor",
+      "label": "Odour",
+      "type": "catN",
+      "states": [
+        "none",
+        "sweet/nauseous",
+        "raphanoid",
+        "chlorine",
+        "of decay/carrion",
+        "other"
+      ],
+      "appliesTo": "all",
+      "primary": true,
+      "weight": 5,
+      "help": "Smell of fresh tissue. Raphanoid = like radish; sweet/nauseous is typical of some Phalloideae. 'Not recorded' = leave blank (unknown).",
+      "display_only": false,
+      "tier": "field"
+    },
+    {
+      "id": "koh_pileus",
+      "group": "Chemical",
+      "label": "KOH on cap",
+      "type": "cat1",
+      "states": [
+        "none",
+        "yellow",
+        "other"
+      ],
+      "appliesTo": "all",
+      "primary": true,
+      "weight": 5,
+      "help": "Colour reaction of a drop of KOH (potassium hydroxide) on the cap. A yellow reaction is diagnostic for parts of section Amanita.",
+      "display_only": false,
+      "tier": "chem"
+    },
+    {
+      "id": "spot_tests_other",
+      "group": "Chemical",
+      "label": "Other spot tests",
+      "type": "catN",
+      "states": [
+        "tyrosinase +",
+        "tyrosinase -",
+        "laccase +",
+        "laccase -",
+        "other"
+      ],
+      "appliesTo": "all",
+      "primary": false,
+      "weight": 2,
+      "help": "Recorded results of other macrochemical spot tests. A recorded 'negative' is a real value, not unknown.",
+      "display_only": false,
+      "tier": "chem"
+    },
+    {
+      "id": "basidia_spore_number",
+      "group": "Microscopic",
+      "label": "Basidia spore number",
+      "type": "cat1",
+      "states": [
+        "4-spored",
+        "2-spored",
+        "mixed"
+      ],
+      "appliesTo": "all",
+      "primary": true,
+      "weight": 5,
+      "help": "How many spores each basidium bears. Predominantly 2-spored basidia are diagnostic for a few white Phalloideae (e.g. A. bisporigera).",
+      "display_only": false,
+      "tier": "micro"
+    },
+    {
+      "id": "host_family",
+      "group": "Ecology",
+      "label": "Mycorrhizal host family",
+      "type": "catN",
+      "states": [
+        "Pinaceae",
+        "Fagaceae",
+        "Betulaceae",
+        "Myrtaceae",
+        "Dipterocarpaceae",
+        "Salicaceae",
+        "Fabaceae",
+        "other"
+      ],
+      "appliesTo": "all",
+      "primary": true,
+      "weight": 6,
+      "help": "Tree family the fungus partners with. Pinaceae = pines/spruce/fir; Fagaceae = oak/beech/chestnut; Myrtaceae = eucalyptus.",
+      "display_only": false,
+      "tier": "field"
+    },
+    {
+      "id": "region",
+      "group": "Ecology",
+      "label": "Continent / region",
+      "type": "catN",
+      "states": [
+        "North America",
+        "Central/South America",
+        "Europe",
+        "Africa",
+        "Asia",
+        "Australasia"
+      ],
+      "appliesTo": "all",
+      "primary": false,
+      "weight": 4,
+      "help": "Where the taxon is recorded. Many Amanita are introduced outside their native range with planted trees, so treat region as a weak filter.",
+      "display_only": false,
+      "tier": "field"
+    },
+    {
+      "id": "toxicity",
+      "group": "Toxicity",
+      "label": "Toxicity (reference only)",
+      "type": "cat1",
+      "states": [
+        "deadly (amatoxins)",
+        "toxic",
+        "unknown",
+        "reportedly edible"
+      ],
+      "appliesTo": "all",
+      "primary": false,
+      "weight": 0,
+      "display_only": true,
+      "help": "REFERENCE ONLY behind a safety disclaimer. This tool is NOT an edibility guide and must never be used to decide whether a mushroom is safe to eat.",
+      "tier": "field"
+    }
+  ]
+}

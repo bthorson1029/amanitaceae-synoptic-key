@@ -1,14 +1,9 @@
 {
   "conflicts": [
     {
-      "taxon": "amanita_muscaria",
+      "taxon": "amanita_cokeri",
       "character": "pileus_striation",
-      "detail": "margin striate but extent not stated; coded short-striate"
-    },
-    {
-      "taxon": "amanita_pantherina",
-      "character": "pileus_striation",
-      "detail": "margin striate but extent not stated; coded short-striate"
+      "detail": "margin 'nonsulcate' read as nonstriate; confirm"
     },
     {
       "taxon": "amanita_pantherina",
@@ -34,11 +29,6 @@
       "taxon": "amanita_umbrinella",
       "character": "bulb_form",
       "detail": "a basal bulb is described but no shape word was found"
-    },
-    {
-      "taxon": "amanita_jacksonii",
-      "character": "pileus_striation",
-      "detail": "margin striate but extent not stated; coded short-striate"
     },
     {
       "taxon": "amanita_ceciliae",
@@ -46,14 +36,9 @@
       "detail": "generic 'warts' with no conical/pyramidal qualifier; no generic-warts state in vocab"
     },
     {
-      "taxon": "amanita_pseudovolvata",
+      "taxon": "amanita_onusta",
       "character": "pileus_striation",
-      "detail": "margin striate but extent not stated; coded short-striate"
-    },
-    {
-      "taxon": "amanita_pseudovolvata",
-      "character": "bulb_form",
-      "detail": "a basal bulb is described but no shape word was found"
+      "detail": "margin 'nonsulcate' read as nonstriate; confirm"
     },
     {
       "taxon": "amanita_onusta",
@@ -71,14 +56,14 @@
       "detail": "generic 'warts' with no conical/pyramidal qualifier; no generic-warts state in vocab"
     },
     {
-      "taxon": "amanita_vittadinii",
-      "character": "bulb_form",
-      "detail": "a basal bulb is described but no shape word was found"
+      "taxon": "amanita_thiersii",
+      "character": "pileus_striation",
+      "detail": "margin 'nonsulcate' read as nonstriate; confirm"
     },
     {
-      "taxon": "limacella_glischra",
-      "character": "bulb_form",
-      "detail": "a basal bulb is described but no shape word was found"
+      "taxon": "amanita_vittadinii",
+      "character": "pileus_striation",
+      "detail": "margin 'nonsulcate' read as nonstriate; confirm"
     },
     {
       "taxon": "zhuliangomyces_subillinitus",

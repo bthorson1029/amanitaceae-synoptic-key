@@ -88,6 +88,22 @@
   .meter{height:5px;background:var(--line);border-radius:3px;margin-top:7px;overflow:hidden}
   .meter>i{display:block;height:100%;background:var(--accent)}
   .excluded{opacity:.5}
+  /* ---- evidence ---- */
+  .badge.lab-supported{color:var(--accent);border-color:var(--accent)}
+  .badge.lab-compatible{color:var(--accent2);border-color:var(--accent2)}
+  .badge.lab-insufficient{color:var(--muted);border-style:dashed}
+  .badge.lab-excluded{color:var(--bad);border-color:var(--bad)}
+  .evc{display:flex;gap:8px;flex-wrap:wrap;font-size:11.5px;margin-top:6px;color:var(--muted)}
+  .evc b{color:var(--ink)} .evc .m b{color:var(--accent)} .evc .c b{color:var(--bad)} .evc .u b{color:var(--warn)}
+  .cov{font-size:11px;color:var(--muted);margin-top:6px}
+  .evsec{margin:10px 0 4px}
+  .evsec h4{margin:12px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  .evsec h4.m{color:var(--accent)} .evsec h4.c{color:var(--bad)} .evsec h4.u{color:var(--warn)}
+  .onecand{border:1px solid var(--warn);border-radius:10px;background:#221d10;padding:10px 12px;margin:8px 0 12px;font-size:13px}
+  .onecand b.k{color:var(--warn)}
+  .ruledout{font-size:12px;color:var(--muted);margin-top:8px}
+  .ruledout div{margin:2px 0}
+  .evmini{font-size:11px;color:var(--muted);white-space:nowrap}
   .empty{font-size:12.5px;color:var(--muted);padding:8px 0}
   .chip{display:inline-block;font-size:11px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:2px 8px;margin:2px 3px 2px 0;color:var(--muted)}
   .chip b{color:var(--ink)}
@@ -270,6 +286,204 @@
 
 <div class="drawer" id="drawer"><button class="btn close" onclick="closeDrawer()">close</button><div id="drawerbody"></div></div>
 
+<script id="engine">
+// ===================== ENGINE =====================
+// Pure functions only: no DOM, no globals except what is passed in. Both routes
+// (Simple and Advanced) call this one engine, and tests/engine.test.js loads this
+// exact block from web/app.template.html against a frozen dataset. Keep it that way.
+//
+// Rules this engine guarantees (and the tests check):
+//   1. Order-independent: the result depends on WHICH answers are given, never on
+//      the order they were given in. Evidence lists follow character order.
+//   2. Missing data never eliminates: a taxon whose description does not cover an
+//      answered character is "undocumented" for it, never excluded by it.
+//   3. Evidence is explicit: every candidate carries the characters that matched,
+//      conflicted, or are undocumented, with the source cell for each.
+function makeEngine(D){
+  const CH = D.characters, TAXA = D.taxa, M = D.matrix;
+  const SECDATA = D.sections || {sections:[]};
+  const SECS = SECDATA.sections.filter(s=>s.status==='prior');
+  const CHID = Object.fromEntries(CH.map(c=>[c.id,c]));
+  const CHORDER = Object.fromEntries(CH.map((c,i)=>[c.id,i]));
+
+  // 'match' | 'mismatch' | 'unknown'
+  function cellMatch(char, cell, chosen){
+    if(cell===undefined || cell===null) return 'unknown';
+    const v = cell.value;
+    if(char.type==='num'){
+      const lo = (v.ext_min!==undefined? v.ext_min : v.min);
+      const hi = (v.ext_max!==undefined? v.ext_max : v.max);
+      const cmin = chosen.min!==undefined&&chosen.min!=='' ? +chosen.min : -Infinity;
+      const cmax = chosen.max!==undefined&&chosen.max!=='' ? +chosen.max : Infinity;
+      return (cmin<=hi && cmax>=lo) ? 'match':'mismatch';
+    }
+    if(char.type==='bool') return chosen.has(String(v)) ? 'match':'mismatch';
+    const vals = Array.isArray(v)? v : [v];
+    for(const x of vals){ if(chosen.has(x)) return 'match'; }
+    return 'mismatch';
+  }
+
+  // [[char, chosen]] in CHARACTER order (not answer order) — rule 1.
+  function activeSelections(sel){
+    const out=[];
+    for(const k in sel){
+      const c=CHID[k]; if(!c) continue;
+      const s=sel[k];
+      if(c.type==='num'){ if(s && ((s.min!==undefined&&s.min!=='')||(s.max!==undefined&&s.max!==''))) out.push([c,s]); }
+      else if(s && s.size) out.push([c,s]);
+    }
+    out.sort((a,b)=>CHORDER[a[0].id]-CHORDER[b[0].id]);
+    return out;
+  }
+  function picked(char, chosen){
+    if(char.type==='num'){
+      const lo = chosen.min!==undefined&&chosen.min!=='' ? chosen.min : '…';
+      const hi = chosen.max!==undefined&&chosen.max!=='' ? chosen.max : '…';
+      return [`${lo}–${hi}${char.unit?' '+char.unit:''}`];
+    }
+    return [...chosen].sort();
+  }
+
+  // Candidate labels. These are editorial conventions under trial (action plan
+  // item 2), not validated confidence levels — the counts are always shown too.
+  //   supported    >=2 documented matches, no conflicts
+  //   compatible   exactly 1 documented match, no conflicts
+  //   insufficient no documented matches and no conflicts
+  //   excluded     >=1 documented conflict (strict filtering)
+  function evidenceLabel(nMatch, nConflict){
+    if(nConflict>0) return 'excluded';
+    if(nMatch>=2) return 'supported';
+    if(nMatch===1) return 'compatible';
+    return 'insufficient';
+  }
+
+  // opts: {tolerance: 0|1, wellDescribedOnly: bool}
+  // Row fields:
+  //   status  'match' (all answers documented & matching) | 'kept' (no conflict,
+  //           some answers undocumented) | 'tol' (conflicts <= tolerance) |
+  //           'excluded' | 'hidden' (well-described filter)
+  //   label   evidenceLabel(...) — strict, independent of tolerance
+  //   matched / conflicting: [{char, cell, picked}]   undocumented: [char]
+  //   mism, unk, why  — kept for older callers (why = conflicting chars)
+  function evaluate(sel, opts){
+    opts = opts || {};
+    const act = activeSelections(sel);
+    const allow = opts.tolerance ? +opts.tolerance : 0;
+    const rows=[];
+    for(const t of TAXA){
+      if(opts.wellDescribedOnly && t.completeness < 0.30){ rows.push({t,status:'hidden'}); continue; }
+      const matched=[], conflicting=[], undocumented=[];
+      for(const [char,chosen] of act){
+        const cell = (M[t.id]||{})[char.id];
+        const r = cellMatch(char, cell, chosen);
+        const ev = {char, cell, picked: picked(char, chosen)};
+        if(r==='unknown') undocumented.push(char);
+        else if(r==='match') matched.push(ev);
+        else conflicting.push(ev);
+      }
+      const mism=conflicting.length, unk=undocumented.length;
+      let status;
+      if(mism===0) status = unk>0 ? 'kept' : 'match';
+      else if(mism<=allow) status='tol';
+      else status='excluded';
+      rows.push({t, status, label: evidenceLabel(matched.length, mism),
+                 matched, conflicting, undocumented,
+                 answered: act.length, mism, unk, why: conflicting.map(e=>e.char)});
+    }
+    return {act, rows};
+  }
+
+  // ---- sections: ranked, never eliminated ----
+  // A selection the profile says nothing about is NEUTRAL. Section evidence comes
+  // only from the editorial profiles in sections.json — never from how well the
+  // member species happen to be described.
+  function scoreSections(act){
+    return SECS.map(s=>{
+      let support=0, conflict=0, neutral=0; const ev=[];
+      for(const [char,chosen] of act){
+        const tr = s.traits.find(t=>t.char===char.id);
+        if(!tr || char.type==='num'){ neutral++; continue; }
+        const pk = [...chosen].sort();
+        const hit = pk.some(v=>tr.states.includes(String(v)));
+        if(hit){ support+=tr.w; ev.push({char,tr,kind:'support',picked:pk}); }
+        else   { conflict+=tr.w; ev.push({char,tr,kind:'conflict',picked:pk}); }
+      }
+      const denom = support+conflict;
+      let status;
+      if(denom===0) status='unrated';
+      else if(conflict===0) status='fits';
+      else if(support>conflict) status='partial';
+      else status='atypical';
+      return {s, support, conflict, neutral, net:support-conflict,
+              fit: denom? support/denom : null, status, ev};
+    });
+  }
+
+  function bucketBySection(inc){
+    const bySec=new Map(), limacella=[], unplaced=[];
+    for(const r of inc){
+      const t=r.t;
+      if(t.genus && t.genus!=='Amanita'){ limacella.push(r); continue; }
+      if(!t.section){ unplaced.push(r); continue; }
+      if(!bySec.has(t.section)) bySec.set(t.section,[]);
+      bySec.get(t.section).push(r);
+    }
+    return {bySec, limacella, unplaced};
+  }
+
+  const SEC_RANK = {fits:0, partial:1, unrated:2, atypical:3};
+  // With no answers there is nothing to rank on, so the starting state is
+  // alphabetical — it must not look like a ranking.
+  function rankSections(act, bySec){
+    const scored = scoreSections(act);
+    if(!act.length){
+      scored.sort((a,b)=>String(a.s.label).localeCompare(String(b.s.label)));
+      return scored;
+    }
+    scored.sort((a,b)=> SEC_RANK[a.status]-SEC_RANK[b.status]
+                     || b.net-a.net
+                     || (bySec.get(b.s.id)||[]).length-(bySec.get(a.s.id)||[]).length
+                     || a.s.id.localeCompare(b.s.id));
+    return scored;
+  }
+
+  // Species order inside a section: evidence first, then name. Description
+  // coverage is deliberately NOT a sort key — a well-described species is not
+  // more likely, only better documented.
+  const LABEL_RANK = {supported:0, compatible:1, insufficient:2, excluded:3};
+  function sortCandidates(rows){
+    return rows.slice().sort((a,b)=>
+      (LABEL_RANK[a.label]-LABEL_RANK[b.label]) ||
+      (b.matched.length-a.matched.length) ||
+      (a.conflicting.length-b.conflicting.length) ||
+      a.t.name.localeCompare(b.t.name));
+  }
+
+  // One call = everything both routes render. Simple and Advanced read the same
+  // object; they cannot disagree.
+  function run(sel, opts){
+    const {act, rows} = evaluate(sel, opts);
+    const inc  = rows.filter(r=>r.status==='match'||r.status==='kept'||r.status==='tol');
+    const excl = rows.filter(r=>r.status==='excluded');
+    const {bySec, limacella, unplaced} = bucketBySection(inc);
+    const scored = rankSections(act, bySec);
+    return {act, rows, inc, excl, bySec, limacella, unplaced, scored};
+  }
+
+  // Compact, comparable fingerprint of a row's evidence (used by tests and as a
+  // data-ev attribute on every card so the two routes can be compared).
+  function evidenceKey(r){
+    if(!r.matched) return r.status;
+    const ids = a=>a.map(e=>(e.char||e).id).join(',');
+    return `${r.label}|m:${ids(r.matched)}|c:${ids(r.conflicting)}|u:${ids(r.undocumented)}`;
+  }
+
+  return {cellMatch, activeSelections, describeAnswer: picked, evidenceLabel, evaluate, scoreSections,
+          bucketBySection, rankSections, sortCandidates, run, evidenceKey,
+          LABEL_RANK, SECS};
+}
+</script>
+
 <script>
 const DATA = /*__DATA__*/null;
 // ---- data shape: DATA.characters[], DATA.taxa[], DATA.matrix{tid:{cid:cell}},
@@ -332,110 +546,88 @@ function loadURL(){
   }catch(e){}
 }
 
-// ---------- filtering (order-independent; unknown never eliminates) ----------
-function cellMatch(char, cell, chosen){
-  // returns 'match' | 'mismatch' | 'unknown'
-  if(cell===undefined || cell===null) return 'unknown';
-  const v = cell.value;
-  if(char.type==='num'){
-    const lo = (v.ext_min!==undefined? v.ext_min : v.min);
-    const hi = (v.ext_max!==undefined? v.ext_max : v.max);
-    const cmin = chosen.min!==undefined&&chosen.min!=='' ? +chosen.min : -Infinity;
-    const cmax = chosen.max!==undefined&&chosen.max!=='' ? +chosen.max : Infinity;
-    return (cmin<=hi && cmax>=lo) ? 'match':'mismatch';
-  }
-  if(char.type==='bool'){
-    return chosen.has(String(v)) ? 'match':'mismatch';
-  }
-  const vals = Array.isArray(v)? v : [v];
-  for(const x of vals){ if(chosen.has(x)) return 'match'; }
-  return 'mismatch';
-}
-
-function activeSelections(){
-  const out=[];
-  for(const k in sel){
-    const c=CHID[k];
-    if(!c) continue;
-    if(c.type==='num'){ const s=sel[k]; if((s.min!==undefined&&s.min!=='')||(s.max!==undefined&&s.max!=='')) out.push([c,s]); }
-    else { if(sel[k] && sel[k].size) out.push([c,sel[k]]); }
-  }
-  return out;
-}
-
-function evaluate(){
-  const act = activeSelections();
-  const allow = document.getElementById('tol').checked ? 1 : 0;
-  const well = document.getElementById('welldesc').checked;
-  const rows=[];
-  for(const t of TAXA){
-    if(well && t.completeness < 0.30) { rows.push({t,status:'hidden'}); continue; }
-    let mism=0, unk=0, why=[];
-    for(const [char,chosen] of act){
-      const r = cellMatch(char, M[t.id][char.id], chosen);
-      if(r==='unknown') unk++;
-      else if(r==='mismatch'){ mism++; why.push(char); }
-    }
-    let status;
-    if(mism===0) status = unk>0 ? 'kept' : 'match';
-    else if(mism<=allow) status='tol';
-    else status='excluded';
-    rows.push({t,status,mism,unk,why});
-  }
-  return {act,rows};
-}
-
-// ---------- SECTION SCORING ----------
-// The same rule as taxa: a selection the profile says nothing about is NEUTRAL.
-// Sections are ranked, never eliminated — a conflicting section drops down the
-// page but keeps its candidate species visible.
-function scoreSections(act){
-  return SECS.map(s=>{
-    let support=0, conflict=0, neutral=0; const ev=[];
-    for(const [char,chosen] of act){
-      const tr = s.traits.find(t=>t.char===char.id);
-      if(!tr || char.type==='num'){ neutral++; continue; }   // profile silent -> neutral
-      const picked = [...chosen];
-      const hit = picked.some(v=>tr.states.includes(String(v)));
-      if(hit){ support+=tr.w; ev.push({char,tr,kind:'support',picked}); }
-      else   { conflict+=tr.w; ev.push({char,tr,kind:'conflict',picked}); }
-    }
-    const denom = support+conflict;
-    let status;
-    if(denom===0) status='unrated';
-    else if(conflict===0) status='fits';
-    else if(support>conflict) status='partial';
-    else status='atypical';
-    return {s, support, conflict, neutral, net:support-conflict,
-            fit: denom? support/denom : null, status, ev};
-  });
-}
-
-// Shared by both modes so the two can never disagree about which species sit in
-// which section, or about how sections are ordered.
-function bucketBySection(inc){
-  const bySec=new Map(), limacella=[], unplaced=[];
-  for(const r of inc){
-    const t=r.t;
-    if(t.genus && t.genus!=='Amanita'){ limacella.push(r); continue; }
-    if(!t.section){ unplaced.push(r); continue; }
-    if(!bySec.has(t.section)) bySec.set(t.section,[]);
-    bySec.get(t.section).push(r);
-  }
-  return {bySec, limacella, unplaced};
-}
-const SEC_RANK = {fits:0, partial:1, unrated:2, atypical:3};
-function rankSections(act, bySec){
-  const scored = scoreSections(act);
-  scored.sort((a,b)=> SEC_RANK[a.status]-SEC_RANK[b.status]
-                   || b.net-a.net
-                   || (bySec.get(b.s.id)||[]).length-(bySec.get(a.s.id)||[]).length
-                   || a.s.id.localeCompare(b.s.id));
-  return scored;
-}
+// ---------- engine wrappers ----------
+// The engine itself lives in the <script id="engine"> block above. These keep the
+// page's long-standing global names (used by tests/verify_ui.py and the benchmark
+// harness) and feed them the page's option checkboxes.
+const ENGINE = makeEngine(DATA);
+function engineOpts(){ return {tolerance: document.getElementById('tol').checked ? 1 : 0,
+                               wellDescribedOnly: document.getElementById('welldesc').checked}; }
+function cellMatch(char, cell, chosen){ return ENGINE.cellMatch(char, cell, chosen); }
+function activeSelections(){ return ENGINE.activeSelections(sel); }
+function evaluate(){ return ENGINE.evaluate(sel, engineOpts()); }
+function scoreSections(act){ return ENGINE.scoreSections(act); }
+function bucketBySection(inc){ return ENGINE.bucketBySection(inc); }
+function rankSections(act, bySec){ return ENGINE.rankSections(act, bySec); }
 
 function confClass(c){ return 'conf-'+(c||'med'); }
 function esc(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+
+// ---------- evidence presentation (shared by both routes) ----------
+// Labels are editorial conventions under trial; the counts are always shown next
+// to them so nobody has to trust the label alone.
+const EVLABEL = {
+  supported:   {text:'Supported',         tip:'At least two of your answers match its description, and none conflict.'},
+  compatible:  {text:'Compatible',        tip:'One of your answers matches its description, and none conflict.'},
+  insufficient:{text:'Insufficient data', tip:'Its description covers none of your answers, so nothing supports or contradicts it.'},
+  excluded:    {text:'Excluded',          tip:'Its description contradicts at least one of your answers.'},
+};
+let lastVM = null;
+function rowFor(t){ return lastVM ? lastVM.rows.find(r=>r.t.id===t.id) : null; }
+function cellText(c, cell){
+  if(!cell) return '';
+  let v=cell.value;
+  if(c.type==='num') return `${v.min}–${v.max}${v.ext_min!==undefined||v.ext_max!==undefined?` (${v.ext_min??v.min}–${v.ext_max??v.max})`:''} ${c.unit||''}`.trim();
+  return Array.isArray(v)? v.join(', ') : String(v);
+}
+function labelBadge(r){
+  const L=EVLABEL[r.label]; if(!L) return '';
+  return `<span class="badge lab-${r.label}" title="${esc(L.tip)}">${esc(L.text)}</span>`;
+}
+// Counts against the user's answers — kept apart from description coverage.
+function evidenceCounts(r){
+  if(!r.answered) return '';
+  const names=a=>a.map(e=>(e.char||e).label).join(', ');
+  return `<div class="evc" title="Of your ${r.answered} answer${r.answered>1?'s':''}">
+    <span class="m" title="${esc(names(r.matched))}"><b>${r.matched.length}</b> match</span>
+    <span class="c" title="${esc(names(r.conflicting))}"><b>${r.conflicting.length}</b> conflict</span>
+    <span class="u" title="${esc(names(r.undocumented))}"><b>${r.undocumented.length}</b> not described</span>
+    <span>of ${r.answered} answer${r.answered>1?'s':''}</span></div>`;
+}
+function conflictText(e){
+  return `<b>${esc(e.char.label)}</b>: you chose <i>${esc(e.picked.join(', '))}</i>; described as <i>${esc(cellText(e.char,e.cell))}</i>`;
+}
+// "Ruled out by your answers" — which alternatives a filter removed, and why.
+function ruledOutList(excl){
+  return excl.map(r=>`<div><a href="#" class="dt" data-id="${esc(r.t.id)}"><i>${esc(r.t.name)}</i></a> —
+    ${r.conflicting.map(conflictText).join('; ')}</div>`).join('');
+}
+// A candidate named in a list (runners-up, demoted, other genera): name plus its
+// evidence counts, so every candidate shows its evidence in both routes.
+function nameLink(r){
+  const ev = r.answered
+    ? ` <span class="evmini" title="${esc(EVLABEL[r.label].text)}: ${r.matched.length} match, ${r.conflicting.length} conflict, ${r.undocumented.length} not described">(${r.matched.length}✓ ${r.conflicting.length}✕ ${r.undocumented.length}?)</span>`
+    : '';
+  return `<a href="#" class="dt" data-id="${esc(r.t.id)}" data-ev="${esc(ENGINE.evidenceKey(r))}"><i>${esc(r.t.name)}</i></a>${ev}`;
+}
+function oneCandidateBox(r){
+  const d=document.createElement('div'); d.className='onecand'; d.id='onecand';
+  const gaps=r.undocumented.map(c=>c.label);
+  d.innerHTML=`<b class="k">One candidate in this dataset:</b> <a href="#" class="dt" data-id="${esc(r.t.id)}"><i>${esc(r.t.name)}</i></a>.
+    This is the only one of the ${TAXA.length} taxa in this pilot that nothing you answered rules out — not a confirmed identification.
+    ${evidenceCounts(r)}
+    <div style="margin-top:6px">${gaps.length
+      ? `Its description says nothing about ${gaps.length===r.answered?'any of your answers':esc(gaps.join(', '))}, so ${gaps.length===1?'that answer':'those answers'} neither support${gaps.length===1?'s':''} nor contradict${gaps.length===1?'s':''} it.`
+      : 'Its description covers every answer you gave.'}
+      Description coverage overall: ${Math.round(r.t.completeness*100)}% (${r.t.coded_characters} characters coded).</div>`;
+  return d;
+}
+function wireDrawerLinks(root){
+  root.querySelectorAll('a.dt').forEach(a=>a.onclick=(e)=>{
+    e.preventDefault(); e.stopPropagation();
+    openDrawer(TAXA.find(t=>t.id===a.dataset.id), lastVM?lastVM.act:[]);
+  });
+}
 
 // ---------- render ----------
 // One evaluation feeds BOTH routes. Simple and Advanced are two presentations of
@@ -443,34 +635,33 @@ function esc(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,
 // every answer.
 function render(){
   saveURL();
-  const {act,rows}=evaluate();
-  const inc = rows.filter(r=>r.status==='match'||r.status==='kept'||r.status==='tol');
-  const excl = rows.filter(r=>r.status==='excluded');
-  const {bySec, limacella, unplaced} = bucketBySection(inc);
-  const scored = rankSections(act, bySec);
-  const vm = {act, rows, inc, excl, bySec, limacella, unplaced, scored};
+  const vm = ENGINE.run(sel, engineOpts());
+  lastVM = vm;
   renderKey(vm);
   renderSimple(vm);
 }
 
 function renderKey({act, rows, inc, excl, bySec, limacella, unplaced, scored}){
   document.getElementById('ncount').textContent = inc.length;
-  const keptN = inc.filter(r=>r.status==='kept').length;
+  const keptN = inc.filter(r=>r.undocumented && r.undocumented.length).length;
   const kn=document.getElementById('keptnote');
-  if(keptN){ kn.classList.remove('hidden'); kn.textContent = `${keptN} kept despite unknown data`; }
+  if(keptN && act.length){ kn.classList.remove('hidden');
+    kn.textContent = `${keptN} with an incomplete description`;
+    kn.title = 'Their descriptions say nothing about at least one of your answers, so those answers cannot rule them out.'; }
   else kn.classList.add('hidden');
 
   const exclBySec = new Map();
-  for(const r of excl){ const k=r.t.section||'—'; exclBySec.set(k,(exclBySec.get(k)||0)+1); }
+  for(const r of excl){ const k=r.t.section||'—'; if(!exclBySec.has(k)) exclBySec.set(k,[]); exclBySec.get(k).push(r); }
 
   // headline
   const leadBox=document.getElementById('lead');
   const evaluated = scored.filter(x=>x.status==='fits'||x.status==='partial');
   const secnote=document.getElementById('secnote');
   if(!act.length){
-    leadBox.innerHTML = `<div class="prior-note">Pick any characters on the left — start with the
-      <b>field characters</b>. The sections below re-rank live, and species stay listed under each one.
-      Nothing is ever eliminated for missing data.</div>`;
+    leadBox.innerHTML = `<div class="prior-note" id="unranked"><b>Not ranked yet.</b> Nothing is answered,
+      so the sections below are listed alphabetically, not by likelihood. Pick any characters on the
+      left — start with the <b>field characters</b>. The sections then re-rank live, and species stay
+      listed under each one. Nothing is ever eliminated for missing data.</div>`;
     secnote.classList.add('hidden');
   } else if(evaluated.length){
     const top=evaluated[0], second=evaluated[1];
@@ -489,6 +680,8 @@ function renderKey({act, rows, inc, excl, bySec, limacella, unplaced, scored}){
       <b>veil remnants on the cap</b> — those four separate the sections best.</div>`;
     secnote.classList.add('hidden');
   }
+  if(act.length && inc.length===1) leadBox.appendChild(oneCandidateBox(inc[0]));
+  wireDrawerLinks(leadBox);
 
   // section cards — promoted get a full card, demoted (atypical) get one compact
   // line each so they stay on the page (they are ranked down, never ruled out).
@@ -498,14 +691,14 @@ function renderKey({act, rows, inc, excl, bySec, limacella, unplaced, scored}){
     const cands = bySec.get(sc.s.id)||[];
     if(sc.status==='atypical'){ demoted.push([sc,cands]); continue; }
     if(!cands.length && sc.status==='unrated'){ quiet.push(sc); continue; }
-    box.appendChild(sectionCard(sc, cands, exclBySec.get(sc.s.id)||0, act));
+    box.appendChild(sectionCard(sc, cands, exclBySec.get(sc.s.id)||[], act));
   }
   // containers: Limacella + section-not-recorded (never hidden — rule 2)
   for(const g of CONTAINERS){
     const cands = g.id==='__limacella'? limacella : unplaced;
     if(!cands.length) continue;
     box.appendChild(sectionCard({s:g,support:0,conflict:0,neutral:0,net:0,fit:null,status:'container',ev:[]},
-                                cands, 0, act));
+                                cands, [], act));
   }
   if(demoted.length){
     const d=document.createElement('div'); d.className='sec atypical demotedbox'; d.style.marginTop='14px';
@@ -521,7 +714,7 @@ function renderKey({act, rows, inc, excl, bySec, limacella, unplaced, scored}){
       h+=`<div style="font-size:12.5px;margin:4px 0">
         <b>${esc(sc.s.label)}</b>
         <span style="color:var(--bad)">−${sc.conflict}</span>${sc.support?` <span style="color:var(--accent)">+${sc.support}</span>`:''}
-        ${cands.length? '· '+cands.map(r=>`<a href="#" class="dt" data-id="${esc(r.t.id)}"><i>${esc(r.t.name)}</i></a>`).join(', ')
+        ${cands.length? '· '+cands.map(r=>nameLink(r)).join(', ')
                       : '<span style="color:var(--muted)">· no candidate in this dataset</span>'}
       </div>`;
     }
@@ -574,7 +767,7 @@ function secTitle(s){
   return m ? `${esc(m[1])} <i>${esc(m[2])}</i>` : `<i>${esc(s.label||'')}</i>`;
 }
 
-function renderSimple({act, inc, bySec, limacella, unplaced, scored}){
+function renderSimple({act, inc, excl, bySec, limacella, unplaced, scored}){
   const qbox=document.getElementById('squestions');
   document.getElementById('s-intro').textContent =
     (SECDATA.simple && SECDATA.simple.intro) || '';
@@ -633,11 +826,12 @@ function renderSimple({act, inc, bySec, limacella, unplaced, scored}){
 
   const evaluated = scored.filter(x=>x.status==='fits'||x.status==='partial');
   const demoted   = scored.filter(x=>x.status==='atypical');
+  if(inc.length===1) out.appendChild(oneCandidateBox(inc[0]));
 
   if(!evaluated.length){
-    out.innerHTML=`<div class="prior-note">Nothing you have answered yet points at a particular
+    out.insertAdjacentHTML('beforeend', `<div class="prior-note">Nothing you have answered yet points at a particular
       group. The rows that separate the groups best are <b>the base of the stem</b>,
-      <b>the cap edge</b> and <b>what is left on top of the cap</b> — try one of those.</div>`;
+      <b>the cap edge</b> and <b>what is left on top of the cap</b> — try one of those.</div>`);
   } else {
     const top=evaluated[0], second=evaluated[1];
     const clear = !second || (top.net - second.net) >= 3;
@@ -665,18 +859,17 @@ function renderSimple({act, inc, bySec, limacella, unplaced, scored}){
     // full candidate species list — the user asked for every one, not examples
     const h=document.createElement('div');
     h.style.cssText='font-size:12.5px;color:var(--muted);margin:14px 0 6px';
-    const kept=cands.filter(r=>r.status==='kept').length;
+    const kept=cands.filter(r=>r.undocumented && r.undocumented.length).length;
     h.innerHTML = cands.length
       ? `<b style="color:var(--fg)">${cands.length===1?'The one species in this group still possible'
                                                      :'All '+cands.length+' species in this group still possible'}</b>`
-        + (kept?` · ${cands.length===1?'it has':(kept===1?'one of them has':kept+' of them have')} no recorded value for something you answered, so ${kept===1?'it stays':'they stay'} on the list`:'')
-        + ` — tap ${cands.length===1?'it':'any one'} for the full description.`
+        + (kept?` · ${cands.length===1?'its description is':(kept===1?'one has a description that is':kept+' have descriptions that are')} incomplete for something you answered, so ${kept===1?'it stays':'they stay'} on the list`:'')
+        + ` — tap ${cands.length===1?'it':'any one'} to see the evidence for each answer.`
       : `No species from this group is in the pilot dataset yet — the pilot covers ${TAXA.length} of ~1,000+ taxa.`;
     out.appendChild(h);
     if(cands.length){
       const g=document.createElement('div'); g.className='cardgrid';
-      cands.slice().sort((a,b)=>(a.status==='kept')-(b.status==='kept')||b.t.completeness-a.t.completeness)
-           .forEach(r=>g.appendChild(card(r,act)));
+      ENGINE.sortCandidates(cands).forEach(r=>g.appendChild(card(r,act)));
       out.appendChild(g);
     }
 
@@ -690,7 +883,7 @@ function renderSimple({act, inc, bySec, limacella, unplaced, scored}){
       const list=document.createElement('div');
       list.style.cssText='font-size:12.5px;margin-top:6px';
       list.innerHTML = cs.length
-        ? cs.map(x=>`<a href="#" class="dt" data-id="${esc(x.t.id)}"><i>${esc(x.t.name)}</i></a>`).join(', ')
+        ? cs.map(x=>nameLink(x)).join(', ')
         : '<span style="color:var(--muted)">no species from this group in the pilot dataset</span>';
       r.appendChild(list);
       out.appendChild(r);
@@ -704,7 +897,7 @@ function renderSimple({act, inc, bySec, limacella, unplaced, scored}){
     o.innerHTML=`<div style="font-size:13px"><b>Outside the Amanita sections</b>
         <span style="color:var(--muted)">— other genera in the family, or no section recorded</span></div>
       <div style="font-size:12.5px;margin-top:6px">`+
-      others.map(x=>`<a href="#" class="dt" data-id="${esc(x.t.id)}"><i>${esc(x.t.name)}</i></a>`).join(', ')+`</div>`;
+      others.map(x=>nameLink(x)).join(', ')+`</div>`;
     out.appendChild(o);
   }
 
@@ -721,16 +914,27 @@ function renderSimple({act, inc, bySec, limacella, unplaced, scored}){
       const cs=bySec.get(sc.s.id)||[];
       hh+=`<div style="font-size:12.5px;margin:3px 0"><b>${secTitle(sc.s)}</b>
         ${sc.s.common?`<span style="color:var(--muted)">${esc(sc.s.common)}</span>`:''}
-        ${cs.length? '· '+cs.map(x=>`<a href="#" class="dt" data-id="${esc(x.t.id)}"><i>${esc(x.t.name)}</i></a>`).join(', ')
+        ${cs.length? '· '+cs.map(x=>nameLink(x)).join(', ')
                    : '<span style="color:var(--muted)">· no species in this dataset</span>'}</div>`;
     }
     d.innerHTML=hh;
     out.appendChild(d);
   }
 
+  if(excl.length){
+    const ro=document.createElement('details'); ro.className='runner'; ro.id='s-ruledout';
+    ro.innerHTML=`<summary style="font-size:13px;cursor:pointer"><b>Ruled out by your answers</b>
+      <span style="color:var(--muted)">· ${excl.length} species whose description contradicts something you answered</span></summary>
+      <div class="ruledout">${ruledOutList(excl)}</div>`;
+    out.appendChild(ro);
+  }
+
   const pn=document.createElement('div'); pn.className='prior-note'; pn.style.marginTop='14px';
-  pn.innerHTML=`<b>How this works.</b> Groups are ranked, never eliminated. A species with no
-    recorded value for something you answered stays on the list rather than disappearing.
+  pn.innerHTML=`<b>How this works.</b> Groups are ranked, never eliminated. A species whose
+    description says nothing about something you answered stays on the list rather than
+    disappearing. Species labels count your answers against each description:
+    <b>Supported</b> (2+ matches, no conflicts), <b>Compatible</b> (1 match), <b>Insufficient data</b>
+    (no matches or conflicts). These labels are provisional conventions — the counts are shown with them.
     ${esc(SECDATA.disclaimer||'')}
     <div style="margin-top:8px"><a href="#" id="s-to-key">Open the full character key with these
       ${act.length} answer${act.length>1?'s':''} kept →</a></div>`;
@@ -769,8 +973,9 @@ function whyPlain(sc, extra){
   return box;
 }
 
-function sectionCard(sc, cands, nExcl, act){
+function sectionCard(sc, cands, exclRows, act){
   const s=sc.s;
+  const nExcl=exclRows.length;
   const d=document.createElement('div');
   d.className='sec '+sc.status+(sc.status==='fits'&&sc.support>0?' lead':'');
   const denom=sc.support+sc.conflict;
@@ -783,7 +988,7 @@ function sectionCard(sc, cands, nExcl, act){
     unrated:'no section evidence yet',
     container:''
   }[sc.status];
-  const kept = cands.filter(r=>r.status==='kept').length;
+  const kept = cands.filter(r=>r.undocumented && r.undocumented.length).length;
   const bodyOpen = openBodies.has(s.id) || cands.length<=12;
 
   d.innerHTML = `
@@ -834,16 +1039,18 @@ function sectionCard(sc, cands, nExcl, act){
   if(!cands.length){
     const e=document.createElement('div'); e.className='empty';
     e.textContent = nExcl
-      ? `No candidates left here — ${nExcl} taxon${nExcl>1?'a':''} in this section were ruled out by a recorded value that contradicts your selection.`
+      ? `No candidates left here — ${nExcl===1?'1 taxon':nExcl+' taxa'} in this section ${nExcl===1?'was':'were'} ruled out by a recorded value that contradicts your selection.`
       : 'No taxon from this section is in the pilot dataset yet.';
     body.appendChild(e);
   } else {
     const hdr=document.createElement('div'); hdr.className='meta';
     hdr.style.cssText='font-size:11.5px;color:var(--muted);margin-top:8px';
-    hdr.textContent = `${cands.length} possible species${kept?` · ${kept} kept despite unknown data`:''}`;
+    hdr.textContent = act.length
+      ? `${cands.length} possible species, ordered by evidence${kept&&act.length?` · ${kept} with an incomplete description`:''}`
+      : `${cands.length} species, alphabetical`;
     body.appendChild(hdr);
     const g=document.createElement('div'); g.className='cardgrid';
-    cands.sort((a,b)=> (a.status==='kept')-(b.status==='kept') || b.t.completeness-a.t.completeness);
+    cands = ENGINE.sortCandidates(cands);
     if(bodyOpen){ for(const r of cands) g.appendChild(card(r,act)); }
     body.appendChild(g);
     if(!bodyOpen){
@@ -852,22 +1059,35 @@ function sectionCard(sc, cands, nExcl, act){
       body.appendChild(more);
     }
   }
+  if(nExcl){
+    const ro=document.createElement('div'); ro.className='ruledout';
+    ro.innerHTML=`<div style="color:var(--ink)">Ruled out here by your answers:</div>`+ruledOutList(exclRows);
+    wireDrawerLinks(ro);
+    body.appendChild(ro);
+  }
   d.querySelector('.hd').onclick=()=>{ openSecs.has(s.id)?openSecs.delete(s.id):openSecs.add(s.id); render(); };
   return d;
 }
 
 function card(r,act){
   const t=r.t, d=document.createElement('div');
-  d.className='card'+(r.status==='kept'?' kept':'')+(r.status==='excluded'?' excluded':'');
+  const incomplete = !!(r.undocumented && r.undocumented.length);
+  d.className='card'+(incomplete&&r.status!=='excluded'?' kept':'')+(r.status==='excluded'?' excluded':'');
+  d.dataset.id=t.id;
+  d.dataset.ev=ENGINE.evidenceKey(r);
   const sub=[t.subgenus,t.section].filter(Boolean).join(' · ');
   let b='';
-  if(r.status==='kept') b='<span class="badge kept">unknown-kept</span>';
-  if(r.status==='match') b='<span class="badge ok">match</span>';
-  if(r.status==='tol') b='<span class="badge">1 mismatch</span>';
+  if(r.answered){
+    b = labelBadge(r);
+    if(r.status==='tol') b+='<span class="badge" title="Shown because “allow 1 mismatch” is on">1 conflict allowed</span>';
+    if(incomplete && r.status!=='excluded')
+      b+='<span class="badge kept" title="Its description says nothing about at least one of your answers">Incomplete description</span>';
+  }
   d.innerHTML=`<h4>${esc(t.name)}</h4><div class="meta">${esc(sub||t.genus)}</div>${b}
-    <div class="meter"><i style="width:${Math.round(t.completeness*100)}%"></i></div>
-    <div class="meta" style="margin-top:3px">${t.coded_characters} chars · ${Math.round(t.completeness*100)}% described${t.is_stub?' · stub':''}</div>
-    ${r.status==='excluded'&&r.why&&r.why.length?`<div class="why">✕ ${r.why.map(c=>esc(c.label)).join(', ')}</div>`:''}`;
+    ${evidenceCounts(r)}
+    ${r.status==='excluded'||r.status==='tol'?`<div class="why">✕ ${r.conflicting.map(conflictText).join('<br>✕ ')}</div>`:''}
+    <div class="cov">Description coverage: ${Math.round(t.completeness*100)}% · ${t.coded_characters} characters coded${t.is_stub?' · stub':''}</div>
+    <div class="meter"><i style="width:${Math.round(t.completeness*100)}%"></i></div>`;
   d.onclick=(e)=>{e.stopPropagation();openDrawer(t,act);};
   return d;
 }
@@ -997,6 +1217,31 @@ function charRow(c){
 function openDrawer(t,act){
   const chosen=new Set((act||[]).map(a=>a[0].id));
   const b=document.getElementById('drawerbody');
+  // Evidence for the user's answers first: one list per count shown on the card.
+  const r=rowFor(t);
+  let evh='';
+  if(r && r.answered){
+    const item=(e,kind)=>{
+      const c=e.char||e, cell=e.cell;
+      const a = lastVM.act.find(x=>x[0].id===c.id);
+      const pk = e.picked || (a ? ENGINE.describeAnswer(a[0], a[1]) : null);
+      const said = pk ? `you chose <i>${esc(pk.join(', '))}</i>` : 'you answered this';
+      if(kind==='u') return `<div class="cellrow"><span class="k">${esc(c.label)}</span> · ${said}
+        <div class="src">The source description does not record this character — it neither supports nor rules out this taxon.</div></div>`;
+      return `<div class="cellrow"><span class="k">${esc(c.label)}</span> · ${said}; described as
+        <span class="conf-${esc(cell.conf)}">${esc(cellText(c,cell))}</span> <span class="badge ${confClass(cell.conf)}">${esc(cell.conf)}</span>
+        ${cell.flag?` <span class="flag">⚑${esc(cell.flag)}</span>`:''}
+        <div class="src">“${esc(cell.src||'')}” <span style="opacity:.6">— via ${esc(cell.by)}</span></div></div>`;
+    };
+    const L=EVLABEL[r.label];
+    evh=`<div class="evsec" id="evidence">
+      <div style="font-size:13px">${labelBadge(r)} ${esc(L?L.tip:'')}</div>
+      ${evidenceCounts(r)}
+      ${r.matched.length?`<h4 class="m">Matches (${r.matched.length})</h4>`+r.matched.map(e=>item(e,'m')).join(''):''}
+      ${r.conflicting.length?`<h4 class="c">Conflicts (${r.conflicting.length})</h4>`+r.conflicting.map(e=>item(e,'c')).join(''):''}
+      ${r.undocumented.length?`<h4 class="u">Not in the description (${r.undocumented.length})</h4>`+r.undocumented.map(c=>item(c,'u')).join(''):''}
+      <div class="k" style="margin-top:14px;color:var(--muted)">Full description below</div></div>`;
+  }
   let rows='';
   for(const g of GROUPS){
     const cs=CH.filter(c=>c.group===g);
@@ -1015,8 +1260,9 @@ function openDrawer(t,act){
     }
   }
   b.innerHTML=`<h2>${esc(t.name)}</h2>
-    <div class="meta">${esc([t.subgenus,t.section].filter(Boolean).join(' · ')||t.genus)} · ${Math.round(t.completeness*100)}% described (${t.coded_characters} characters)${t.is_stub?' · <b style="color:var(--warn)">stub</b>':''}</div>
+    <div class="meta">${esc([t.subgenus,t.section].filter(Boolean).join(' · ')||t.genus)} · ${Math.round(t.completeness*100)}% description coverage (${t.coded_characters} characters coded)${t.is_stub?' · <b style="color:var(--warn)">stub</b>':''}</div>
     <div style="margin:8px 0"><a href="${esc(t.sourceUrl)}" target="_blank" rel="noopener">source description ↗</a></div>
+    ${evh}
     ${rows||'<p class="meta">No coded characters — this taxon is an empty stub on the source. Under the “unknown never eliminates” rule it stays a candidate until a character it actually has data for rules it out.</p>'}`;
   document.getElementById('drawer').classList.add('open');
 }

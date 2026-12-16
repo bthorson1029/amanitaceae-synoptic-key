@@ -140,8 +140,9 @@ test('release: one remaining candidate is labelled as such, with its gaps', asyn
   await setSel({ section: ['Vaginatae'], region: ['Asia'] });
   for (const m of ['key', 'simple']) {
     await go(m);
-    const box = (await page.innerText(`#view-${m} #onecand`)).replace(/\s+/g, ' ');
-    assert.match(box, /One candidate in this dataset: Amanita vaginata/);
+    const box = (await page.innerText(`#view-${m} #resultnote`)).replace(/\s+/g, ' ');
+    assert.match(box, /One candidate remains in this dataset: Amanita vaginata/);
+    assert.match(box, /not an identification/);
     assert.match(box, /1 match 0 conflict 1 not described/);
     assert.match(box, /says nothing about Continent \/ region/);
   }

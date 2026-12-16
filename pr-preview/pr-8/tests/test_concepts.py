@@ -68,9 +68,9 @@ def retired_ids_are_never_reused():
 # --------------------------------------------------------------------------- names vs concepts
 @case
 def a_name_is_not_a_concept():
-    # One string, two circumscriptions: the source page's broad concept and the 2026 s.s.
-    assert C.concepts_for_name(REG, "Amanita jacksonii") == ["TC-0002", "TC-0003"]
-    assert C.display_name(REG, "TC-0002") != C.display_name(REG, "TC-0003")
+    # One string, three circumscriptions: the source page's, the 2026 s.s., iNaturalist's.
+    assert C.concepts_for_name(REG, "Amanita jacksonii") == ["TC-0002", "TC-0003", "TC-0012"]
+    assert len({C.display_name(REG, c) for c in ("TC-0002", "TC-0003", "TC-0012")}) == 3
 
 
 @case
@@ -112,7 +112,8 @@ def name_change_keeps_concept_and_vouchers():
     # the old code still finds the concept, and the history says what happened
     assert C.concepts_for_name(reg, "Amanita sp-T31") == ["TC-0004"]
     roles = dict((n["string"], rl) for n, rl in C.names_of(reg, "TC-0004"))
-    assert roles == {"Amanita sp-T31": "former", "Amanita testiana": "accepted"}, roles
+    assert roles == {"Amanita sp-T31": "former", "Amanita sp. 'T31'": "former",
+                     "Amanita testiana": "accepted"}, roles
     assert any(r["predicate"] == "renamed_to" for r in reg["relationships"])
     assert reg["events"][-1]["kind"] == "name change"
     # the original registry is untouched
@@ -122,24 +123,25 @@ def name_change_keeps_concept_and_vouchers():
 # --------------------------------------------------------------------------- scenario 2: split
 @case
 def split_stops_old_vouchers_at_the_complex():
-    reg, (a, b) = C.split(REG, "TC-0005", [
-        {"label": "TEST sp-S10 part A", "name": "Amanita TEST-S10A", "name_type": "temporary_code"},
-        {"label": "TEST sp-S10 part B", "name": "Amanita TEST-S10B", "name_type": "temporary_code"},
+    reg, (a, b) = C.split(REG, "TC-0004", [
+        {"label": "TEST sp-T31 part A", "name": "Amanita TEST-T31A", "name_type": "temporary_code"},
+        {"label": "TEST sp-T31 part B", "name": "Amanita TEST-T31B", "name_type": "temporary_code"},
     ], SRC, "2027-06-01")
     valid(reg)
-    r = C.resolve_voucher(reg, "RET 477-1")
+    r = C.resolve_voucher(reg, "RET 453-1")
     assert r["level"] == "complex" and r["concept"] == "TC-0001", r
     assert "not been re-examined" in r["reason"] and set(r["candidates"]) == {a, b}, r
     # the old concept and its name survive, marked superseded
-    old = next(c for c in reg["concepts"] if c["id"] == "TC-0005")
+    old = next(c for c in reg["concepts"] if c["id"] == "TC-0004")
     assert old["status"] == "superseded"
-    assert C.concepts_for_name(reg, "Amanita sp-S10") == ["TC-0005"]
+    assert C.concepts_for_name(reg, "Amanita sp-T31") == ["TC-0004"]
+    assert "TC-0004" not in C.members(reg, "TC-0001")
     # a re-determination narrows it again, and the history keeps both
-    reg = C.determine(reg, "RET 797-7", a, "TEST reviewer", "2027-07-01", "nrITS", SRC)
-    r = C.resolve_voucher(reg, "RET 797-7")
+    reg = C.determine(reg, "RET 637-9", a, "TEST reviewer", "2027-07-01", "nrITS", SRC)
+    r = C.resolve_voucher(reg, "RET 637-9")
     assert r["level"] == "concept" and r["concept"] == a, r
-    v = next(x for x in reg["vouchers"] if x["id"] == "RET 797-7")
-    assert [d["concept"] for d in v["determinations"]] == ["TC-0005", a]
+    v = next(x for x in reg["vouchers"] if x["id"] == "RET 637-9")
+    assert [d["concept"] for d in v["determinations"]] == ["TC-0004", a]
     # the new parts inherit the complex
     assert a in C.members(reg, "TC-0001") and b in C.members(reg, "TC-0001")
 
@@ -156,8 +158,8 @@ def merge_is_followed():
 # --------------------------------------------------------------------------- scenario 3: unresolved collection
 @case
 def unresolved_collection_stays_at_the_complex():
-    # A bicoloured Caesar from Hawn St. Pk., field notes only: sp-T31 and sp-S10 are
-    # both recorded from that park, and nothing in hand separates them.
+    # A bicoloured Caesar from Hawn St. Pk., field notes only: sp-T31 and (former)
+    # sp-S10, now A. jacksonii on iNaturalist, are both recorded from that park.
     reg = C.add_collection(REG, "TEST-HAWN-1", "TC-0001", "TEST", "2026-08-01",
                            "field characters only", SRC, "Missouri, Hawn St. Pk.")
     valid(reg)
@@ -165,7 +167,22 @@ def unresolved_collection_stays_at_the_complex():
     assert r["level"] == "complex", r
     assert r["reason"].startswith("Narrower identification unavailable"), r
     assert r["to_go_further"], r
-    assert {"TC-0004", "TC-0005"} <= set(r["candidates"]), r
+    assert "TC-0004" in r["candidates"] and "TC-0005" not in r["candidates"], r
+
+
+@case
+def s10_merge_into_jacksonii_is_recorded():
+    # Real case (iNaturalist): sp-S10 is now a synonym of A. jacksonii (taxon 204589).
+    for vid in ("RET 477-1", "RET 797-7", "RET 343-6"):
+        r = C.resolve_voucher(REG, vid)
+        assert r["concept"] == "TC-0012" and r["trail"] == ["TC-0005", "TC-0012"], r
+    # both spellings of the old code still find the old concept, and nothing else
+    assert C.concepts_for_name(REG, "Amanita sp-S10") == ["TC-0005"]
+    assert C.concepts_for_name(REG, "Amanita sp. 'S10'") == ["TC-0005", "TC-0012"]
+    # iNaturalist's A. jacksonii is not silently equated with the key's row
+    assert C.concept_for_taxon(REG, "amanita_jacksonii") == "TC-0002"
+    assert not [r for r in REG["relationships"]
+                if {r["subject"], r["object"]} == {"TC-0002", "TC-0012"}]
 
 
 # --------------------------------------------------------------------------- the key
@@ -176,7 +193,7 @@ def key_reports_the_complex_not_a_member():
     assert len(groups) == 1 and groups[0]["complex"] == "TC-0001", groups
     g = groups[0]
     assert g["candidates"] == ["amanita_jacksonii"]
-    assert {"TC-0004", "TC-0005"} <= set(g["uncoded"]), g
+    assert "TC-0004" in g["uncoded"] and "TC-0005" not in g["uncoded"], g   # S10 merged away
     assert "TC-0006" not in g["members"]                   # unverified, not used
 
 

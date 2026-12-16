@@ -46,7 +46,24 @@ lineage table. **No temporary code is mapped to a 2026 lineage here.**
 spores and one overmature collection with truncated length and Q distributions. Treat its
 range as provisional.
 
-## Case 1: *Amanita* sp-S10
+## Case 1: *Amanita* sp-S10 (now treated as *A. jacksonii*)
+
+**Update 2026-12-16.** On iNaturalist, *Amanita* sp. 'S10' is now an inactive taxon
+([1679149](https://www.inaturalist.org/taxa/1679149)). Its current synonym is *A. jacksonii*
+([204589](https://www.inaturalist.org/taxa/204589)), which lists sp. 'S10' as an invalid
+provisional name. Bryce confirmed that this is Tulloss's sp-S10. The registry records it as a
+merge (`TR-0026`, event `TE-0003`). sp-S10 is no longer listed as a separate member of the
+complex, and its three vouchers now resolve to *A. jacksonii* sensu iNaturalist (`TC-0012`).
+We could not read the date of the change or the basis it cites, because the taxon-change page
+sits behind a bot check. 2026-12-16 is only the date we retrieved it.
+
+The merge creates one new question. The 2026 study restricts *A. jacksonii* s.s. to the
+Appalachians and eastern Canada. sp-S10's vouchers come from Missouri, South Carolina and
+Raleigh, NC. Either iNaturalist uses *A. jacksonii* in a broad sense, or sp-S10 falls inside
+*A. jacksonii* s.s. Which is it? The registry keeps iNaturalist's concept separate from the
+source page's concept and from the 2026 one until a source says how they relate.
+
+The notes below describe the source page as it stood before the merge.
 
 **What the source page says can be resolved.** It separates sp-S10 from *A. jacksonii*
 by three characters. The cap is bicoloured. The spores are proportionately narrower
@@ -58,7 +75,7 @@ sp-F11 by broader spores, and from sp-AR01 by more yellow on the cap margin.
   only spores and ecology, so sp-S10 would always be *Incomplete description* in the key.
 - The spore Q ranges of sp-S10 and sp-T31 overlap almost entirely (1.39–1.64 vs 1.33–1.67).
   The S10 data may be distorted by immaturity.
-- sp-S10 and sp-T31 are both recorded from **Hawn State Park, Ste. Genevieve Co.,
+- sp-S10 (now *A. jacksonii* on iNaturalist) and sp-T31 are both recorded from **Hawn State Park, Ste. Genevieve Co.,
   Missouri** (RET 477-1 vs RET 453-1, 516-3, 552-4 and 637-9). Both have caps with a yellow
   margin. Nothing recorded on the pages separates them in the field.
 
@@ -83,7 +100,9 @@ collection (RET 637-9) was nrITS-sequenced.
   colour qualifier for `stipe_surface`, which the locked vocabulary does not have.
 - **Can (micro, partly):** separate sp-F11 from *A. jacksonii* by spore Q, which barely
   overlaps (1.54 vs 1.53). The other pairs overlap.
-- **Cannot:** separate sp-T31 from sp-S10 with anything recorded.
+- **Cannot:** separate sp-T31 from former sp-S10 with anything recorded. sp-T31 is still an
+  active taxon on iNaturalist ([1679152](https://www.inaturalist.org/taxa/1679152)), so if
+  sp-S10 is *A. jacksonii*, this is now a sp-T31 vs *A. jacksonii* question.
 - **Vocabulary gaps:** the vocabulary has no state for a "margin a different colour from the
   disc" (bicoloured cap) and no character for the limbus internus. Both distinguish members
   on the source pages. Adding them is a vocabulary change and needs Bryce's decision.
@@ -97,8 +116,10 @@ collection (RET 637-9) was nrITS-sequenced.
 1. **Lineage mapping.** Which species in Sánchez-Ramírez et al. 2026 hold sp-T31 (RET 637-9),
    sp-S10 (RET 797-7), sp-F11 and sp-AR01? Which hold the Hidalgo material on the
    *A. jacksonii* page?
-2. **Are sp-T31 and sp-S10 distinct?** If they are, does any field or microscopic character
-   separate them reliably? Is the shared Hawn State Park record a coincidence of sampling?
+2. **sp-S10 = *A. jacksonii*.** What is the basis for iNaturalist's merge (a publication,
+   sequences, a curator's decision)? Which *A. jacksonii* does it mean, s.s. of 2026 or the
+   broad sense? Given that, does any field or microscopic character separate sp-T31 from
+   *A. jacksonii* at Hawn State Park, where both are now recorded?
 3. **sp-F11 and sp-AR01.** Should they be placed in *A. jacksonii* s.l.? They stay
    *unverified* until a source says so.
 4. **The key's *A. jacksonii* row.** Should it be recoded from *A. jacksonii* s.s. material

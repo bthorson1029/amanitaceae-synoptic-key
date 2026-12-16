@@ -220,6 +220,65 @@ with sync_playwright() as pw:
       return {onpage:[...document.querySelectorAll('#sanswer a.dt, #sanswer .cardgrid .card h4')].map(e=>e.textContent)};}""")
     print("  taxa still on the Simple page:", ", ".join(u['onpage']))
 
+    # ---------------- milestone 3: illustrated choices + next question ----------------
+    fails = []
+    def check(name, ok, detail=""):
+        print(f"  {'ok  ' if ok else 'FAIL'} {name}{(' — ' + str(detail)) if detail else ''}")
+        if not ok: fails.append(name)
+
+    print("\n=== ILLUSTRATED CHOICES ===")
+    p.evaluate("()=>{sel={};skipped.clear();pics=true;syncPics();switchTab('simple');render();}")
+    ill = p.evaluate("""()=>Object.fromEntries(['volva_form','pileus_striation','bulb_form'].map(c=>{
+      const r=document.getElementById('q-'+c);
+      return [c,{pics:r.querySelectorAll('button.state.pic').length,
+                 opts:r.querySelectorAll('button.state:not(.unsure)').length,
+                 described:[...r.querySelectorAll('button.state.pic')].every(b=>{
+                   const d=document.getElementById(b.getAttribute('aria-describedby')); return d && d.textContent.length>20;}),
+                 unsurePic:!!r.querySelector('button.state.unsure.pic')}];}))""")
+    for c, v in ill.items():
+        check(f"{c}: every option drawn and described", v['pics'] - v['unsurePic'] == v['opts'] and v['described'], v)
+    check("volva 'can't tell' shows a missing base, distinct from 'Nothing — bare'", ill['volva_form']['unsurePic'])
+    check("all choices are buttons with aria-pressed",
+          p.evaluate("()=>[...document.querySelectorAll('#squestions .state')].every(b=>b.tagName==='BUTTON'&&b.hasAttribute('aria-pressed'))"))
+
+    print("\n=== KEYBOARD ===")
+    p.evaluate("()=>document.querySelector('#q-volva_form button.state.unsure').focus()")
+    p.keyboard.press("Tab"); p.keyboard.press("Enter")
+    k1 = p.evaluate("()=>[document.activeElement.dataset.fk, document.activeElement.getAttribute('aria-pressed'), [...(sel.volva_form||[])]]")
+    check("Enter on a drawn choice selects it and keeps focus", k1[1] == 'true' and k1[0].startswith('volva_form|') and len(k1[2]) == 1, k1)
+    p.evaluate("()=>document.querySelector('#q-volva_form button.state.unsure').focus()")
+    p.keyboard.press("Space")
+    check("Space on 'can't tell' clears the row", p.evaluate("()=>!sel.volva_form"))
+
+    print("\n=== WHAT SHOULD I EXAMINE NEXT? ===")
+    p.evaluate("()=>{sel={};skipped.clear();render();}")
+    n0 = p.evaluate("()=>document.querySelector('#s-next .nq').textContent")
+    check("with nothing answered, the base of the stem comes first", 'base of the stem' in n0, n0)
+    check("it names the groups the answer separates", p.evaluate("()=>document.querySelectorAll('#s-next li').length>=2"))
+    p.click("#s-next button[data-act=skip]")
+    n1 = p.evaluate("()=>document.querySelector('#s-next .nq').textContent")
+    check("skip moves on and never filters", n1 != n0 and p.evaluate("()=>!sel.volva_form && skipped.has('volva_form')"), n1)
+    check("the skipped question is marked, not hidden", p.evaluate("()=>document.getElementById('q-volva_form').classList.contains('skipped')"))
+    p.click("#s-next button[data-act=go]")
+    check("'Answer this' focuses that question", p.evaluate("()=>document.activeElement.closest('.qrow')?.id"), p.evaluate("()=>document.activeElement.closest('.qrow')?.id"))
+    p.evaluate("()=>{sel={pileus_striation:new Set(['long-striate/sulcate'])};render();switchTab('key');document.getElementById('micro').checked=false;render();}")
+    kn = p.evaluate("()=>document.getElementById('suggest').innerText")
+    check("advanced route never suggests microscope traits without a microscope",
+          p.evaluate("()=>{const t=document.querySelector('#suggest .nq').textContent;return !CH.some(c=>(c.tier==='micro'||c.tier==='chem')&&t.startsWith(c.label));}"), kn[:90])
+    check("skips survive switching routes", p.evaluate("()=>skipped.has('volva_form')"))
+
+    print("\n=== TEXT-ONLY CONDITION + URL ===")
+    p.evaluate("()=>{switchTab('simple');document.getElementById('s-pics').click();}")
+    check("pictures off: no drawings, same options",
+          p.evaluate("()=>!document.querySelector('#squestions .art') && document.querySelectorAll('#q-volva_form button.state:not(.unsure)').length===8"))
+    h3 = p.evaluate("()=>location.hash")
+    p4 = b.new_page(); p4.goto(APP + h3)
+    r4 = p4.evaluate("()=>({pics, skipped:[...skipped], s:[...(sel.pileus_striation||[])], art:!!document.querySelector('#squestions .art')})")
+    check("shared link keeps answers, skips and the text-only setting", r4['pics'] is False and r4['skipped'] == ['volva_form'] and r4['s'] and not r4['art'], r4)
+    p4.close()
+    p.evaluate("()=>{pics=true;syncPics();skipped.clear();sel={};render();}")
+    if fails: errs.append(f"{len(fails)} milestone-3 check(s) failed: {fails}")
+
     print("\npage errors:", errs if errs else "none")
     b.close()
     if errs: sys.exit(1)

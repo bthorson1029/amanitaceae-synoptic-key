@@ -26,6 +26,36 @@ def T(char, states, w, note):
 
 DISCLAIMER = ("Section trait profiles are editorial priors (Bas 1969; Tulloss, Studies in the Amanitaceae; Cui et al. 2018) used only to RANK sections. They are not derived from the source descriptions and never eliminate a taxon. Per-taxon values in matrix.json remain the only source-derived data.")
 
+# --------------------------------------------------------------------------- citations
+# Where the profiles come from, kept apart from the species descriptions (matrix.json) and
+# from each other: the *section concept* has published sources; the *weights* do not.
+WEIGHT_BASIS = {
+    "status": "editorial, unvalidated",
+    "statement": ("Trait weights (w = 1 to 3) are editorial judgments drafted for this pilot. They are "
+                  "not taken from a published key or from the species descriptions, and they have not "
+                  "been tested against identified specimens. w = 3 asserts that a trait is nearly "
+                  "diagnostic for the section; each trait's 'note' gives the reasoning. They are the "
+                  "first thing the voucher benchmark (action plan item 3) should test."),
+    "trait_citations": "not yet recorded: no trait has a page-level citation yet",
+}
+CONCEPT_SOURCES = {
+    "cui2018": "Cui Y-Y, Cai Q, Tang L-P, Liu J-W, Yang ZL. 2018. The family Amanitaceae: molecular "
+               "phylogeny, higher-rank taxonomy and the species in China. Fungal Diversity 91: 5–230.",
+    "tulloss": "Tulloss RE, Yang ZL (eds). Studies in the Amanitaceae (amanitaceae.org), section pages.",
+    "bas1969": "Bas C. 1969. Morphology and subdivision of Amanita and a monograph of its section "
+               "Lepidella. Persoonia 5: 285–579.",
+}
+# Which sources each section's concept (circumscription and diagnostic characters) rests on.
+SECTION_BASIS = {
+    "Vaginatae": ["cui2018", "tulloss"], "Amanita": ["cui2018", "tulloss"],
+    "Caesareae": ["cui2018", "tulloss"], "Amarrendiae": ["cui2018", "tulloss"],
+    "Phalloideae": ["cui2018", "tulloss", "bas1969"], "Validae": ["cui2018", "tulloss", "bas1969"],
+    "Amidella": ["cui2018", "tulloss", "bas1969"], "Roanokenses": ["cui2018", "tulloss", "bas1969"],
+    "Strobiliformes": ["cui2018", "tulloss", "bas1969"], "Lepidella": ["cui2018", "tulloss", "bas1969"],
+    "Arenariae": ["cui2018", "tulloss"],
+}
+
+
 SECTIONS = [
     {
         "id": "Vaginatae",
@@ -469,8 +499,12 @@ def main(out_path=None):
     simple = build_simple(chars_by_id)
 
     sections = []
+    missing = [s["id"] for s in SECTIONS if s["id"] not in SECTION_BASIS]
+    if missing:
+        raise SystemExit(f"no concept sources recorded for {missing}; add them to SECTION_BASIS")
     for s in SECTIONS:
         sections.append({**s, "status": "prior",
+                         "concept_basis": SECTION_BASIS[s["id"]],
                          "observed": obs.get(s["id"], {"n_taxa": 0, "states": {}}),
                          "max_support": sum(t["w"] for t in s["traits"])})
     for g in OTHER_GROUPS:
@@ -482,6 +516,8 @@ def main(out_path=None):
         "version": 1,
         "status": "prior",
         "disclaimer": DISCLAIMER,
+        "sources": CONCEPT_SOURCES,
+        "weight_basis": WEIGHT_BASIS,
         "sections": sections,
         "simple": {"intro": SIMPLE_INTRO, "questions": simple},
     }

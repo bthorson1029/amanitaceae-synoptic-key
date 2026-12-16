@@ -311,6 +311,7 @@ def main():
             for case in cases:
                 rec = {"case_id": case["case_id"], "collection_group": case.get("collection_group"),
                        "reference": case["reference"], "condition": case.get("condition"),
+                       "split": case.get("split"),
                        "simulated_out_of_scope": bool(case.get("simulated_out_of_scope")),
                        "runs": {}}
                 for cond in CONDITIONS:

@@ -1,0 +1,528 @@
+{
+ "tranche": "feasibility_v1",
+ "purpose": "feasibility target of 50 independently identified collections (Phase 2 plan, v0.4 item 3)",
+ "unit": "collection_group; every observation of a collection is scored together as one case",
+ "seed": "amanita-key feasibility_v1 2026-12-16",
+ "quotas": {
+  "in_key": 30,
+  "lookalike_out_of_key": 10,
+  "provisional_out_of_key": 6,
+  "discordant_out_of_key": 4
+ },
+ "inputs": {
+  "voucher_candidates.csv_sha256": "7bbf2c91aa6d780f2853037af5be7ddea2d3e8aea12353804c6481ef089c4716",
+  "split.json_sha256": "090b9bdf765e2a02cdaf593c43323d90825a93d4014243e5e895df14d7c54833"
+ },
+ "frozen": "Do not edit by hand. Later tranches go in new files; these 50 keep their split forever.",
+ "n_collections": 50,
+ "n_by_split": {
+  "dev": 31,
+  "heldout": 19
+ },
+ "collections": [
+  {
+   "collection_group": "G0001",
+   "stratum": "in_key",
+   "split": "dev",
+   "primary_case_id": "V0001",
+   "case_ids": [
+    "V0001"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0002",
+   "stratum": "in_key",
+   "split": "dev",
+   "primary_case_id": "V0002",
+   "case_ids": [
+    "V0002"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0007",
+   "stratum": "in_key",
+   "split": "dev",
+   "primary_case_id": "V0007",
+   "case_ids": [
+    "V0007"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0008",
+   "stratum": "in_key",
+   "split": "dev",
+   "primary_case_id": "V0008",
+   "case_ids": [
+    "V0008"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0013",
+   "stratum": "in_key",
+   "split": "heldout",
+   "primary_case_id": "V0013",
+   "case_ids": [
+    "V0013"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0014",
+   "stratum": "in_key",
+   "split": "dev",
+   "primary_case_id": "V0014",
+   "case_ids": [
+    "V0014"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0016",
+   "stratum": "in_key",
+   "split": "heldout",
+   "primary_case_id": "V0016",
+   "case_ids": [
+    "V0016"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0017",
+   "stratum": "in_key",
+   "split": "heldout",
+   "primary_case_id": "V0017",
+   "case_ids": [
+    "V0017"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0018",
+   "stratum": "in_key",
+   "split": "heldout",
+   "primary_case_id": "V0018",
+   "case_ids": [
+    "V0018"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0019",
+   "stratum": "in_key",
+   "split": "dev",
+   "primary_case_id": "V0019",
+   "case_ids": [
+    "V0019"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0022",
+   "stratum": "in_key",
+   "split": "heldout",
+   "primary_case_id": "V0022",
+   "case_ids": [
+    "V0022"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0025",
+   "stratum": "in_key",
+   "split": "dev",
+   "primary_case_id": "V0025",
+   "case_ids": [
+    "V0025"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0026",
+   "stratum": "in_key",
+   "split": "heldout",
+   "primary_case_id": "V0026",
+   "case_ids": [
+    "V0026"
+   ],
+   "species_level_eligible": false
+  },
+  {
+   "collection_group": "G0029",
+   "stratum": "in_key",
+   "split": "heldout",
+   "primary_case_id": "V0032",
+   "case_ids": [
+    "V0032"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0030",
+   "stratum": "in_key",
+   "split": "dev",
+   "primary_case_id": "V0033",
+   "case_ids": [
+    "V0033",
+    "V0034"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0034",
+   "stratum": "in_key",
+   "split": "dev",
+   "primary_case_id": "V0039",
+   "case_ids": [
+    "V0039"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0035",
+   "stratum": "in_key",
+   "split": "dev",
+   "primary_case_id": "V0040",
+   "case_ids": [
+    "V0040"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0039",
+   "stratum": "in_key",
+   "split": "dev",
+   "primary_case_id": "V0044",
+   "case_ids": [
+    "V0044"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0041",
+   "stratum": "in_key",
+   "split": "heldout",
+   "primary_case_id": "V0046",
+   "case_ids": [
+    "V0046"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0045",
+   "stratum": "in_key",
+   "split": "dev",
+   "primary_case_id": "V0050",
+   "case_ids": [
+    "V0050"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0046",
+   "stratum": "in_key",
+   "split": "heldout",
+   "primary_case_id": "V0051",
+   "case_ids": [
+    "V0051"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0047",
+   "stratum": "in_key",
+   "split": "heldout",
+   "primary_case_id": "V0052",
+   "case_ids": [
+    "V0052"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0053",
+   "stratum": "in_key",
+   "split": "dev",
+   "primary_case_id": "V0058",
+   "case_ids": [
+    "V0058"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0054",
+   "stratum": "in_key",
+   "split": "dev",
+   "primary_case_id": "V0059",
+   "case_ids": [
+    "V0059"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0059",
+   "stratum": "in_key",
+   "split": "dev",
+   "primary_case_id": "V0064",
+   "case_ids": [
+    "V0064"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0068",
+   "stratum": "in_key",
+   "split": "dev",
+   "primary_case_id": "V0073",
+   "case_ids": [
+    "V0073"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0069",
+   "stratum": "in_key",
+   "split": "dev",
+   "primary_case_id": "V0074",
+   "case_ids": [
+    "V0074"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0074",
+   "stratum": "in_key",
+   "split": "dev",
+   "primary_case_id": "V0079",
+   "case_ids": [
+    "V0079"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0075",
+   "stratum": "in_key",
+   "split": "heldout",
+   "primary_case_id": "V0080",
+   "case_ids": [
+    "V0080"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0077",
+   "stratum": "in_key",
+   "split": "heldout",
+   "primary_case_id": "V0082",
+   "case_ids": [
+    "V0082"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0083",
+   "stratum": "discordant_out_of_key",
+   "split": "heldout",
+   "primary_case_id": "V0088",
+   "case_ids": [
+    "V0088"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0086",
+   "stratum": "discordant_out_of_key",
+   "split": "dev",
+   "primary_case_id": "V0091",
+   "case_ids": [
+    "V0091"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0089",
+   "stratum": "discordant_out_of_key",
+   "split": "heldout",
+   "primary_case_id": "V0094",
+   "case_ids": [
+    "V0094"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0091",
+   "stratum": "discordant_out_of_key",
+   "split": "dev",
+   "primary_case_id": "V0096",
+   "case_ids": [
+    "V0096"
+   ],
+   "species_level_eligible": false
+  },
+  {
+   "collection_group": "G0102",
+   "stratum": "lookalike_out_of_key",
+   "split": "heldout",
+   "primary_case_id": "V0109",
+   "case_ids": [
+    "V0109"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0106",
+   "stratum": "lookalike_out_of_key",
+   "split": "dev",
+   "primary_case_id": "V0113",
+   "case_ids": [
+    "V0113"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0110",
+   "stratum": "lookalike_out_of_key",
+   "split": "dev",
+   "primary_case_id": "V0117",
+   "case_ids": [
+    "V0117",
+    "V0118"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0121",
+   "stratum": "lookalike_out_of_key",
+   "split": "dev",
+   "primary_case_id": "V0129",
+   "case_ids": [
+    "V0129"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0124",
+   "stratum": "lookalike_out_of_key",
+   "split": "heldout",
+   "primary_case_id": "V0133",
+   "case_ids": [
+    "V0133"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0127",
+   "stratum": "lookalike_out_of_key",
+   "split": "dev",
+   "primary_case_id": "V0136",
+   "case_ids": [
+    "V0136"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0130",
+   "stratum": "lookalike_out_of_key",
+   "split": "dev",
+   "primary_case_id": "V0139",
+   "case_ids": [
+    "V0139"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0133",
+   "stratum": "lookalike_out_of_key",
+   "split": "dev",
+   "primary_case_id": "V0142",
+   "case_ids": [
+    "V0142",
+    "V0143"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0142",
+   "stratum": "lookalike_out_of_key",
+   "split": "heldout",
+   "primary_case_id": "V0152",
+   "case_ids": [
+    "V0152",
+    "V0153"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0145",
+   "stratum": "lookalike_out_of_key",
+   "split": "heldout",
+   "primary_case_id": "V0156",
+   "case_ids": [
+    "V0156"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0158",
+   "stratum": "provisional_out_of_key",
+   "split": "heldout",
+   "primary_case_id": "V0169",
+   "case_ids": [
+    "V0169"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0160",
+   "stratum": "provisional_out_of_key",
+   "split": "dev",
+   "primary_case_id": "V0171",
+   "case_ids": [
+    "V0171"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0162",
+   "stratum": "provisional_out_of_key",
+   "split": "dev",
+   "primary_case_id": "V0173",
+   "case_ids": [
+    "V0173"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0167",
+   "stratum": "provisional_out_of_key",
+   "split": "dev",
+   "primary_case_id": "V0179",
+   "case_ids": [
+    "V0179"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0171",
+   "stratum": "provisional_out_of_key",
+   "split": "dev",
+   "primary_case_id": "V0183",
+   "case_ids": [
+    "V0183"
+   ],
+   "species_level_eligible": true
+  },
+  {
+   "collection_group": "G0173",
+   "stratum": "provisional_out_of_key",
+   "split": "dev",
+   "primary_case_id": "V0186",
+   "case_ids": [
+    "V0186"
+   ],
+   "species_level_eligible": true
+  }
+ ]
+}

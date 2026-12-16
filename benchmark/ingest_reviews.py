@@ -22,6 +22,16 @@ The held-out split is decided by a hash of ``collection_group`` (so duplicate
 observations of one collection always land together) and written once to
 ``benchmark/split.json``. Groups already in that file keep their assignment;
 tuning may only look at ``dev`` cases. Re-running never moves a group.
+
+Blind packets (``vouchers/scripts/make_packets.py``) put a packet id in ``case_id``.
+Pass the curator's ``--packet-map`` to translate it back to the collection's primary
+case id; the scorer never sees that mapping.
+
+``--confirmations`` reads the curator's DNA confirmation sheet
+(``vouchers/dna_confirmation_v1.csv``). A row with ``decision`` confirm / downgrade /
+replace sets ``reference.confirmed = true`` and, where given, the confirmed name, rank
+and section; ``reject`` drops the case; blank or ``defer`` leaves the reference
+provisional (``confirmed = false``), which reports keep apart from confirmed results.
 """
 import argparse
 import csv
@@ -75,9 +85,23 @@ def main():
     ap.add_argument("reviews", nargs="+")
     ap.add_argument("--dataset", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--packet-map", help="curator packet_map.csv: packet_id -> primary_case_id")
+    ap.add_argument("--confirmations", help="DNA confirmation sheet (dna_confirmation_v1.csv)")
     a = ap.parse_args()
     C = chars()
     refs = {r["case_id"]: r for r in csv.DictReader(open(a.refs, encoding="utf-8"))}
+    pmap = None
+    if a.packet_map:
+        pmap = {r["packet_id"]: r["primary_case_id"] for r in csv.DictReader(open(a.packet_map, encoding="utf-8"))}
+    conf = {}
+    if a.confirmations:
+        for r in csv.DictReader(open(a.confirmations, encoding="utf-8")):
+            if r["case_id"].startswith("#"):
+                continue
+            d = (r.get("decision") or "").strip().lower()
+            if d and d not in ("confirm", "downgrade", "replace", "reject", "defer"):
+                sys.exit(f"{a.confirmations}: case {r['case_id']}: unknown decision {d!r}")
+            conf[r["case_id"]] = dict(r, decision=d)
     split = json.load(open(SPLIT, encoding="utf-8")) if os.path.exists(SPLIT) else {}
 
     cases = {}
@@ -85,7 +109,11 @@ def main():
         for row in csv.DictReader(open(path, encoding="utf-8")):
             if row["case_id"].startswith("#"):
                 continue  # header-note row
-            cid = row["case_id"]
+            cid = row["case_id"].strip()
+            if pmap is not None:
+                if cid not in pmap:
+                    sys.exit(f"{path}: packet {cid} is not in the packet map")
+                cid = pmap[cid]
             if cid not in refs:
                 sys.exit(f"{path}: case {cid} has no reference row")
             c = cases.setdefault(cid, {"obs": {}, "status": {}, "reviewers": [], "per": {}, "cond": set()})
@@ -108,9 +136,21 @@ def main():
                 elif k not in c["status"] or c["status"][k] == "missing":
                     c["status"][k] = st
 
-    out = []
+    out, rejected = [], []
     for cid, c in sorted(cases.items()):
-        ref = refs[cid]
+        ref = dict(refs[cid])
+        cf = conf.get(cid, {})
+        confirmed = cf.get("decision") in ("confirm", "downgrade", "replace")
+        if cf.get("decision") == "reject":
+            rejected.append(cid)
+            continue
+        if confirmed:
+            if cf.get("confirmed_reference"):
+                ref["reference_name"] = cf["confirmed_reference"]
+            if cf.get("confirmed_finest_rank"):
+                ref["finest_rank"] = cf["confirmed_finest_rank"]
+            if cf.get("confirmed_section"):
+                ref["reference_section"] = cf["confirmed_section"]
         group = ref["collection_group"] or cid
         split[group] = split_for(group, split)
         out.append({
@@ -122,7 +162,11 @@ def main():
                           "name": ref["reference_name"],
                           "section": ref.get("reference_section") or None,
                           "finest_rank": ref.get("finest_rank") or "species",
-                          "in_key": ref.get("in_key", "").lower() == "true"},
+                          "in_key": ref.get("in_key", "").lower() == "true",
+                          "confirmed": confirmed,
+                          "confirmation": ({k: cf.get(k, "") for k in ("decision", "method", "best_match_identity_pct",
+                                                                       "confirmed_by", "confirmed_on")}
+                                           if cf else None)},
             "observations": c["obs"],
             "observation_status": {k: v for k, v in c["status"].items() if v != "missing"},
             "reviewers": c["reviewers"],
@@ -136,7 +180,9 @@ def main():
         json.dump(dict(sorted(split.items())), f, indent=1)
         f.write("\n")
     n_held = sum(1 for x in out if x["split"] == "heldout")
-    print(f"Wrote {a.out}: {len(out)} cases ({n_held} held out); split recorded in benchmark/split.json")
+    n_conf = sum(1 for x in out if x["reference"]["confirmed"])
+    print(f"Wrote {a.out}: {len(out)} cases ({n_held} held out, {n_conf} with a confirmed reference"
+          + (f", {len(rejected)} rejected" if rejected else "") + "); split recorded in benchmark/split.json")
 
 
 if __name__ == "__main__":

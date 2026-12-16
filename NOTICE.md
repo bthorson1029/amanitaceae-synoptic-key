@@ -11,9 +11,10 @@ confidence. Keep this attribution in any fork or deployment.
 (after Bas 1969; Tulloss; Cui et al. 2018), not source data, and it only ranks sections —
 it never removes a taxon.
 
-Taxon names are cross-checked against Index Fungorum, MycoBank and GBIF. The seed list comes
-from MushroomObserver's sanctioned nightly `names` dump. MushroomObserver's `/api2/` is
-disallowed by robots.txt and is not used.
+Taxon names are cross-checked against Index Fungorum, MycoBank and GBIF. Descriptions and the
+species list are crawled from the dikarya.us static mirror of amanitaceae.org
+(https://dikarya.us/amanitaceae/), politely (robots.txt, 5 s delay, every page fetched once).
+MushroomObserver's `/api2/` is disallowed by robots.txt and is not used.
 
 **Not an edibility guide.** Several Amanitaceae are deadly. Nothing in this repository may be
 used to decide whether a mushroom is safe to eat.

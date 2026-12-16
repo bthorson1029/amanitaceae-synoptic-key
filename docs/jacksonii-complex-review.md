@@ -48,20 +48,23 @@ range as provisional.
 
 ## Case 1: *Amanita* sp-S10 (now treated as *A. jacksonii*)
 
-**Update 2026-12-16.** On iNaturalist, *Amanita* sp. 'S10' is now an inactive taxon
-([1679149](https://www.inaturalist.org/taxa/1679149)). Its current synonym is *A. jacksonii*
-([204589](https://www.inaturalist.org/taxa/204589)), which lists sp. 'S10' as an invalid
-provisional name. Bryce confirmed that this is Tulloss's sp-S10. The registry records it as a
-merge (`TR-0026`, event `TE-0003`). sp-S10 is no longer listed as a separate member of the
-complex, and its three vouchers now resolve to *A. jacksonii* sensu iNaturalist (`TC-0012`).
-We could not read the date of the change or the basis it cites, because the taxon-change page
-sits behind a bot check. 2026-12-16 is only the date we retrieved it.
+**Update 2026-12-16.** iNaturalist
+[Taxonomic Swap 175788](https://www.inaturalist.org/taxon_changes/175788), committed on
+2026-08-03, replaced *Amanita* sp. 'S10' ([1679149](https://www.inaturalist.org/taxa/1679149))
+with *A. jacksonii* ([204589](https://www.inaturalist.org/taxa/204589)). Its stated basis is
+"available genomic data shows conspecificity". It cites iNaturalist flag 823308 and a
+dikarya.us job page, and we have not reviewed either of those here. The registry records the
+swap as a merge (`TR-0026`, event `TE-0003`). sp-S10 is no longer listed as a separate member
+of the complex, and its three vouchers now resolve to *A. jacksonii* sensu iNaturalist
+(`TC-0012`).
 
-The merge creates one new question. The 2026 study restricts *A. jacksonii* s.s. to the
-Appalachians and eastern Canada. sp-S10's vouchers come from Missouri, South Carolina and
-Raleigh, NC. Either iNaturalist uses *A. jacksonii* in a broad sense, or sp-S10 falls inside
-*A. jacksonii* s.s. Which is it? The registry keeps iNaturalist's concept separate from the
-source page's concept and from the 2026 one until a source says how they relate.
+iNaturalist's *A. jacksonii* is the broad concept. Its observations run from eastern Canada
+and the eastern U.S.A. through Mexico to Central America. The 2026 study restricts
+*A. jacksonii* s.s. to the Appalachians and eastern Canada, and sp-S10's vouchers come from
+Missouri, South Carolina and Raleigh, NC. So the swap places sp-S10 in *A. jacksonii* s.l.
+It does not tell us which of the 2026 species sp-S10 belongs to. The registry keeps
+iNaturalist's concept separate from the source page's concept and from the 2026 concept until
+a source says how they relate.
 
 The notes below describe the source page as it stood before the merge.
 
@@ -116,9 +119,9 @@ collection (RET 637-9) was nrITS-sequenced.
 1. **Lineage mapping.** Which species in Sánchez-Ramírez et al. 2026 hold sp-T31 (RET 637-9),
    sp-S10 (RET 797-7), sp-F11 and sp-AR01? Which hold the Hidalgo material on the
    *A. jacksonii* page?
-2. **sp-S10 = *A. jacksonii*.** What is the basis for iNaturalist's merge (a publication,
-   sequences, a curator's decision)? Which *A. jacksonii* does it mean, s.s. of 2026 or the
-   broad sense? Given that, does any field or microscopic character separate sp-T31 from
+2. **sp-S10 = *A. jacksonii*.** iNaturalist Swap 175788 rests on genomic data (flag 823308
+   and a dikarya.us job). Does that data place sp-S10 in *A. jacksonii* s.s. of 2026, or only
+   in the broad sense? Given that, does any field or microscopic character separate sp-T31 from
    *A. jacksonii* at Hawn State Park, where both are now recorded?
 3. **sp-F11 and sp-AR01.** Should they be placed in *A. jacksonii* s.l.? They stay
    *unverified* until a source says so.

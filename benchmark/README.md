@@ -10,6 +10,8 @@ Repeatable scoring of the key's engine against test cases (plan item 3).
 | `ingest_reviews.py` | Turns filled sheets plus the curator's reference file into a case file, and fixes the dev / held-out split in `split.json`. |
 | `REVIEW_PROTOCOL.md` | How vouchers are chosen and scored blind. |
 | `results/BASELINE.md` | The current baseline report. |
+| `results/frozen/dataset-0.2.1/` | The baseline as it stood at dataset 0.2.1 (commit `90ebcb5`), saved before phase-2 matrix review. Never regenerated; compare later runs case by case against it. |
+| `trace_single_candidate.js` | Re-runs the three leave-one-out cases that left one candidate on 0.2.1 and records why (`tests/fixtures/regressions/single_candidate.json`, `docs/single-candidate-regressions.md`). |
 
 ```
 pip install playwright        # Python package only; set PW_CHROMIUM to a Chrome/Chromium binary if Playwright has none
@@ -36,6 +38,17 @@ only ever removes characters the case actually observed. Optional fields:
 (removes taxa from the candidate pool for that case).
 
 Scoring rules are written out at the top of every report.
+
+### Single-candidate results
+
+Up to dataset 0.2.1 the report had one column, "Definitive ID", that counted any
+out-of-scope case leaving exactly one candidate. A lone survivor is often a stub
+kept only by missing data, so the report now has three separate figures, for
+out-of-scope and in-key cases alike: **single** (one candidate remains),
+**zero-support single** (it has no documented match; the app leads with
+"Insufficient evidence for a species identification") and **looks definitive**
+(one candidate with documented matches, shown without that lead). The last comes
+from the app's own `ENGINE.resultSummary`, so it measures what the interface says.
 
 ## Voucher candidates (`vouchers/`)
 

@@ -85,9 +85,20 @@ counts are always shown with them:
 | Insufficient data | no documented matches or conflicts |
 | Excluded | at least one documented conflict (strict filtering) |
 
-With no answers the sections are listed alphabetically (unranked). When a single taxon
-remains, both routes say "One candidate in this dataset" and name the answers its
-description does not cover.
+With no answers the sections are listed alphabetically (unranked).
+
+**How many candidates remain and how much evidence supports them are reported
+separately** (`resultSummary()` in the engine). When a single taxon remains, both routes
+say "One candidate remains in this dataset", which is a statement about the pilot's
+coverage, never an identification, and show its evidence label and counts beside it. When
+no remaining candidate has a documented match, the result note leads with **"Insufficient
+evidence for a species identification."** In dataset 0.2.1 three leave-one-out cases left
+only *A. vaginata*, a stub with nothing coded, as the sole candidate; they are frozen as
+regression tests (`docs/single-candidate-regressions.md`).
+
+A section with no candidates says why (`sectionCoverage()`): no taxon from it is in the
+dataset, every taxon from it conflicts with your answers, or (with candidates) none has a
+documented match.
 
 ---
 

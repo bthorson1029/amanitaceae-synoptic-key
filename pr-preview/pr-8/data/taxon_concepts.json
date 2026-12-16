@@ -126,7 +126,7 @@
       "by": "iNaturalist taxonomy",
       "url": "https://www.inaturalist.org/taxa/1679149",
       "retrieved": "2026-12-16",
-      "read": "API record only. The taxon change itself (its date, curator and cited basis) could not be read: the page is behind a bot check."
+      "read": "API record; the swap that inactivated it is inat:swap:175788."
     },
     {
       "id": "inat:taxon:204589",
@@ -145,6 +145,15 @@
       "url": "https://www.inaturalist.org/taxa/1679152",
       "retrieved": "2026-12-16",
       "read": "API record"
+    },
+    {
+      "id": "inat:swap:175788",
+      "kind": "taxonomy",
+      "title": "iNaturalist Taxonomic Swap 175788: Amanita sp. 'S10' (1679149) replaced with Amanita jacksonii (204589)",
+      "by": "iNaturalist curators (added and committed by bthorson)",
+      "published": "2026-08-03",
+      "url": "https://www.inaturalist.org/taxon_changes/175788",
+      "read": "Screenshot supplied by Bryce, 2026-12-16. Stated basis: 'Available genomic data shows conspecificity'. Cites iNaturalist flag 823308 and a dikarya.us job page (https://dikarya.us/job/7741261c-2764-4c55-bf0b-e93490d797db/view), neither of which has been read here."
     }
   ],
   "names": [
@@ -374,7 +383,7 @@
       "kind": "species",
       "status": "accepted",
       "label": "Amanita jacksonii sensu iNaturalist (taxon 204589)",
-      "circumscription": "iNaturalist's concept, which has absorbed Amanita sp. 'S10' and lists A. tullossii as a synonym. It is not asserted to match either the source page's concept (TC-0002) or A. jacksonii s.s. of the 2026 study (TC-0003).",
+      "circumscription": "iNaturalist's concept (taxon 204589, ~11,200 observations, mapped from eastern Canada and the eastern U.S.A. through Mexico to Central America). It absorbed Amanita sp. 'S10' by Taxonomic Swap 175788 (2026-08-03) and lists A. tullossii as a synonym. Its range is broader than A. jacksonii s.s. of the 2026 study (TC-0003); it is not asserted to match the source page's concept (TC-0002) either.",
       "source": "inat:taxon:204589",
       "section": "Caesareae"
     }
@@ -759,8 +768,8 @@
       "object": "TN-0013",
       "role": "former",
       "assertion": "published",
-      "source": "inat:taxon:1679149",
-      "revised": "2026-12-16",
+      "source": "inat:swap:175788",
+      "revised": "2026-08-03",
       "note": "Bryce confirmed (2026-12-16) that iNaturalist's Amanita sp. 'S10' is Tulloss's sp-S10."
     },
     {
@@ -780,10 +789,10 @@
       "predicate": "merged_into",
       "object": "TC-0012",
       "assertion": "published",
-      "source": "inat:taxon:1679149",
-      "revised": "2026-12-16",
+      "source": "inat:swap:175788",
+      "revised": "2026-08-03",
       "event": "TE-0003",
-      "note": "iNaturalist made sp-S10 an inactive taxon whose current synonym is A. jacksonii (204589). The change's date and cited basis could not be read; 2026-12-16 is the date we retrieved it."
+      "note": "Taxonomic Swap 175788, committed 2026-08-03: 'Available genomic data shows conspecificity between Amanita sp. 'S10' and Amanita jacksonii.' The genomic data it cites (flag 823308; a dikarya.us job) has not been reviewed here."
     },
     {
       "id": "TR-0054",
@@ -820,10 +829,10 @@
     },
     {
       "id": "TE-0003",
-      "date": "2026-12-16",
+      "date": "2026-08-03",
       "kind": "merge",
-      "source": "inat:taxon:1679149",
-      "summary": "Amanita sp-S10 treated as conspecific with A. jacksonii on iNaturalist (taxon 1679149 inactive, synonym of 204589). Date recorded = date retrieved; the change's own date and basis are unread.",
+      "source": "inat:swap:175788",
+      "summary": "iNaturalist Taxonomic Swap 175788: Amanita sp. 'S10' replaced with A. jacksonii (204589) on the basis of available genomic data.",
       "affects": [
         "TC-0005",
         "TC-0012"

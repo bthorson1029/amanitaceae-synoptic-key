@@ -1,4 +1,63 @@
-# Pilot QA findings — for Bryce
+# QA findings — for Bryce
+
+Two parts: the audit of the current release (dataset 0.2.0, 30 taxa, December 2026), then the
+findings of the earlier six-taxon pilot, kept unchanged below as history. Counts here are a
+snapshot; the live numbers are in `FIELD_COVERAGE.md` and `data/release.json`.
+
+## Release 0.2.0 field-data audit (2026-12-16)
+
+**Scope.** The eight field characters of the Simple route (ring, volva, cap-margin
+striation, cap veil remnants, bulb, flesh colour change, appendiculate margin, cap colour)
+across all 30 taxa: 240 cells. Every cell now has a machine status and a review
+status in `data/field_audit.json`, and `FIELD_COVERAGE.md` tabulates them by character and
+section, with each unresolved gap listed.
+
+**Coder errors found and fixed.** Reading every coded field cell beside its source snippet
+turned up systematic mis-codings, each now a named regression case in
+`pipeline/test_coders.py`:
+
+| error | taxa affected | fix |
+|---|---|---|
+| "nonsulcate" matched *sulcate* → coded long-striate/sulcate | cokeri, onusta, thiersii, vittadinii | negation guard; now nonstriate, flagged for review |
+| striation "(0.4R - 0.45R)" not parsed → coded short-striate | jacksonii (+3 flagged needlessly) | R-fractions parsed in every written form; extremes ignored |
+| "limb" of a saccate volva and "limbus internus" read as a limbate collar | caesarea, jacksonii, crocea, sagittaria, pseudovolvata, rubescens | a sac description stays saccate; "limbus" is not "limb" |
+| bulb shape taken by fixed priority, not by the source's first shape | muscaria, pantherina, onusta | first-stated shape wins (marginate still overrides) |
+| bulb "lacking" left uncoded and flagged | pseudovolvata, vittadinii, *L. glischra* | coded `none` |
+| a membranous skirt that "collapses" coded fragile | caesarea, muscaria, flavoconia, rubescens, porphyria, umbrinella | skirt/pendent/membranous checked before fragile words |
+| "exannulate" in the stipe-context clause missed | sagittaria | the whole stipe text is searched |
+| reddening by oxidation and slow browning missed | sagittaria, ravenelii | patterns added |
+
+**Effect on the Caesareae example.** With a distinct skirt, a loose basal sac and a deeply
+grooved margin, the reviewed build left only empty-description taxa (*A. hemibapha* among them):
+*A. caesarea* and *A. jacksonii* were excluded by coder errors. *A. jacksonii* now matches all
+three. *A. caesarea* is still excluded because its source page says "short-striate", which is
+what the source states, not a coding error.
+
+**Still unresolved** (listed in `FIELD_COVERAGE.md`):
+
+- **Generic warts on the cap** (pantherina, umbrinella, ceciliae, rubescens, flavoconia): the
+  locked vocabulary has no state for warts that are not conical/pyramidal. This is the §3
+  vocabulary decision below and needs you, not a coder change.
+- **Nonsulcate margins** (4 taxa) are coded nonstriate but flagged. Six draft proposals in
+  `data/reviews.json › proposals` suggest accepting these and two short-striate readings; they
+  change nothing until you accept them.
+- **No source text**: 73 field cells
+  belong to taxa whose source page has no macroscopic description. They need a better source,
+  not a reviewer.
+- **Not one cell has been reviewed by a person yet.** The format for recording decisions is in
+  README › Reviewing the data.
+
+**What has not been checked.** Characters outside the eight field characters, and whether
+the eight are the right ones, were out of scope. Nothing here measures identification
+accuracy.
+
+---
+
+# Historical: six-taxon pilot findings (July 2026)
+
+*Kept as written at the time. The pilot's six taxa were re-crawled in the 30-taxon dataset;
+statements below about coverage, truncated snippets and `med` confidence describe the pilot,
+not the current release.*
 
 What the pilot proved, what needs your eyes, and what resisted extraction. Everything below
 is source-derived; open `web/amanita_key.html` → **QA / coding** tab to see each cell beside

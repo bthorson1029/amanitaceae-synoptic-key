@@ -36,6 +36,7 @@ def assemble():
         "matrix": load("matrix.json"),
         "conflicts": load("conflicts.json", "conflicts"),
         "sections": load("sections.json"),   # editorial priors — see build_sections.py
+        "illustrations": load("illustrations.json"),   # drawn choices — see build_illustrations.py
     }
 
 

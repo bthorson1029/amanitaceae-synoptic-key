@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail if the committed build is out of sync with its sources.
 
-Regenerates data/sections.json and web/amanita_key.html into a temp directory
+Regenerates data/sections.json, data/illustrations.json and web/amanita_key.html into a temp directory
 and byte-compares them with the committed copies. Run before every commit that
 touches data/, pipeline/ or web/app.template.html:
 
@@ -22,6 +22,7 @@ def run(script, out):
 with tempfile.TemporaryDirectory() as tmp:
     checks = [
         ("build_sections.py", "data/sections.json"),
+        ("build_illustrations.py", "data/illustrations.json"),
         ("build_web.py", "web/amanita_key.html"),
     ]
     bad = []
@@ -33,6 +34,6 @@ with tempfile.TemporaryDirectory() as tmp:
         if not same:
             bad.append(rel)
     if bad:
-        print("\nRe-run: python3 pipeline/build_sections.py && python3 pipeline/build_web.py")
+        print("\nRe-run: python3 pipeline/build_sections.py && python3 pipeline/build_illustrations.py && python3 pipeline/build_web.py")
         sys.exit(1)
     print("build is in sync with its sources")

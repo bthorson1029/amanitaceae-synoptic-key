@@ -152,6 +152,37 @@
   .steps{display:flex;gap:4px;margin:2px 0 10px}
   .steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}
   .steps i.on{background:var(--accent)}
+
+  /* ---- illustrated choices + "what should I examine next?" (milestone 3) ---- */
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  button.state{font:inherit;font-size:12px;line-height:1.3;text-align:left}
+  .state:focus-visible,.btn:focus-visible,.nextq button:focus-visible,.switch input:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+  .state.on .pl::before{content:'✓ '}            /* chosen is not shown by colour alone */
+  .qrow .state{min-height:44px;display:inline-flex;align-items:center;padding:6px 12px}
+  .states.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+  .state.pic{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:6px;border-radius:10px}
+  .char .states.pics{grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:6px}
+  .state.pic .art{display:block;border-radius:7px;overflow:hidden;aspect-ratio:1/1}
+  .state.pic .art svg{display:block;width:100%;height:100%}
+  .state.pic .pl{color:inherit;font-size:12px}
+  .state.pic:not(.on) .pl{color:var(--ink)}
+  .state.pic .tt{font-size:10.5px;font-style:italic;opacity:.85}
+  .state.pic.on .art{box-shadow:0 0 0 2px #08110a}
+  .qrow.skipped .q{color:var(--muted)}
+  .qrow.flash{animation:flash 1.2s ease-out}
+  @keyframes flash{from{background:#4ea3ff33}to{background:transparent}}
+  @media (prefers-reduced-motion:reduce){.qrow.flash{animation:none}}
+  .nextq{border:1px solid var(--accent2);border-radius:10px;background:var(--panel2);padding:10px 12px;margin:8px 0 12px;font-size:13px}
+  .nextq h3{margin:0 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2)}
+  .nextq .nq{font-size:14px;font-weight:600}
+  .nextq .nw{color:var(--muted);font-size:12.5px;margin-top:3px}
+  .nextq ul{margin:6px 0 2px;padding-left:18px;font-size:12.5px;color:var(--muted)}
+  .nextq li b{color:var(--ink);font-weight:600}
+  .nextq .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .nextq .acts .btn{min-height:40px}
+  .nextq .acts .btn.go{background:var(--accent2);border-color:var(--accent2);color:#06101c;font-weight:600}
+  .nextq .note{font-size:11.5px;color:var(--muted);margin-top:7px}
+  .linkbtn{background:none;border:none;padding:0;color:var(--accent2);text-decoration:underline;cursor:pointer;font:inherit}
 </style>
 </head>
 <body>
@@ -217,9 +248,11 @@
     <div class="controls">
       <button class="btn" id="s-reset">Start over</button>
       <span class="badge" id="s-progress"></span>
+      <label class="switch"><input type="checkbox" id="s-pics" checked> Show pictures</label>
     </div>
     <div class="steps" id="s-steps"></div>
     <div class="prior-note" id="s-intro"></div>
+    <div id="s-next" class="nextq hidden" role="region" aria-label="What should I examine next?"></div>
     <div id="squestions"></div>
   </div>
   <div class="results">
@@ -237,8 +270,9 @@
     </div>
     <div class="controls" style="margin-bottom:4px">
       <label class="switch"><input type="checkbox" id="micro"> I have a microscope / reagents</label>
+      <label class="switch"><input type="checkbox" id="pics" checked> pictures</label>
     </div>
-    <div id="suggest" class="suggest hidden"></div>
+    <div id="suggest" class="nextq hidden" role="region" aria-label="What should I examine next?"></div>
     <div id="chars"></div>
   </div>
   <div class="results">
@@ -305,6 +339,8 @@ let openTiers = new Set(['field']);
 let openSecs = new Set();     // section ids whose "why" panel is expanded
 let openBodies = new Set();   // section ids whose species list is collapsed-open state
 let openWhy = new Set();      // section ids whose plain-language "why" is open in Simple mode
+let skipped = new Set();      // traits the user said they can't examine. NOT answers: never filter.
+let pics = true;              // illustrated choices on/off (off = the text-only condition in user tests)
 
 document.getElementById('datainfo').textContent =
   `${TAXA.length} taxa · ${CH.filter(c=>!c.display_only).length} characters · ${SECS.length} sections · pilot data`;
@@ -317,6 +353,8 @@ function saveURL(){
   const o={};
   for(const k in sel){ o[k] = sel[k] instanceof Set ? [...sel[k]] : sel[k]; }
   const payload = {m: mode, s: o};
+  if(skipped.size) payload.k = [...skipped];
+  if(!pics) payload.p = 0;
   const s = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
   history.replaceState(null,'', '#'+s);
 }
@@ -329,6 +367,8 @@ function loadURL(){
     if(o && typeof o.m==='string' && ['pick','simple','key','qa'].includes(o.m)) mode=o.m;
     else if(s!==o || Object.keys(s).length) mode='key';   // old link -> the key it was built for
     for(const k in s){ if(k==='m'||k==='s') continue; sel[k] = Array.isArray(s[k]) ? new Set(s[k]) : s[k]; }
+    if(s!==o && Array.isArray(o.k)) skipped = new Set(o.k.filter(k=>CHID[k]));
+    if(s!==o && o.p===0) pics = false;
   }catch(e){}
 }
 
@@ -585,27 +625,31 @@ function renderSimple({act, inc, bySec, limacella, unplaced, scored}){
   for(const q of SIMPLE){
     const cur = sel[q.char] instanceof Set ? sel[q.char] : new Set();
     if(cur.size) answered++;
+    const skip = skipped.has(q.char) && !cur.size;
     const row=document.createElement('div');
-    row.className='qrow'+(cur.size?' answered':'');
-    row.innerHTML=`<div class="q">${esc(q.prompt)}</div><div class="qh">${esc(q.hint||'')}</div>`;
-    const states=document.createElement('div'); states.className='states';
-    const unsure=document.createElement('span');
-    unsure.className='state unsure'+(cur.size?'':' on');
-    unsure.textContent="Not sure / can't tell";
-    unsure.onclick=()=>{ delete sel[q.char]; render(); };
-    states.appendChild(unsure);
+    row.className='qrow'+(cur.size?' answered':'')+(skip?' skipped':'');
+    row.id='q-'+q.char;
+    row.innerHTML=`<div class="q" id="qp-${esc(q.char)}">${esc(q.prompt)}${skip?' <span class="badge">skipped</span>':''}</div><div class="qh">${esc(q.hint||'')}</div>`;
+    const ill=ILL[q.char];
+    const states=document.createElement('div');
+    states.className='states'+(ill&&pics?' pics':'');
+    states.setAttribute('role','group');
+    states.setAttribute('aria-labelledby','qp-'+q.char);
+    // "Can't tell" is a first-class choice: a real button, first in the row, and
+    // for the base it has its own drawing (a base left in the ground is not a bare base).
+    states.appendChild(stateButton({charId:q.char, v:null, unsure:true, on:!cur.size,
+      label:"Not sure / can't tell", term: ill&&ill.unknown ? ill.unknown.plain : '',
+      onPick:()=>{ delete sel[q.char]; render(); }}));
     for(const st of q.states){
-      const b=document.createElement('span');
-      b.className='state'+(cur.has(st.v)?' on':'');
-      b.textContent=st.label;
-      b.title=st.v;                      // the controlled-vocabulary term, on hover
-      b.onclick=()=>{
-        const s = sel[q.char] instanceof Set ? sel[q.char] : new Set();
-        s.has(st.v)? s.delete(st.v) : s.add(st.v);
-        if(s.size) sel[q.char]=s; else delete sel[q.char];
-        render();
-      };
-      states.appendChild(b);
+      const il = ill && ill.states[st.v];
+      states.appendChild(stateButton({charId:q.char, v:st.v, on:cur.has(st.v), label:st.label,
+        term: il ? il.term : st.v,       // the controlled-vocabulary term, always available
+        onPick:()=>{
+          const s = sel[q.char] instanceof Set ? sel[q.char] : new Set();
+          s.has(st.v)? s.delete(st.v) : s.add(st.v);
+          if(s.size){ sel[q.char]=s; skipped.delete(q.char); } else delete sel[q.char];
+          render();
+        }}));
     }
     row.appendChild(states);
     qbox.appendChild(row);
@@ -619,6 +663,8 @@ function renderSimple({act, inc, bySec, limacella, unplaced, scored}){
     if(sel[q.char] instanceof Set && sel[q.char].size) i.className='on';
     steps.appendChild(i);
   }
+
+  renderNext('s-next', SIMPLE.map(q=>CHID[q.char]).filter(Boolean), inc.map(r=>r.t), act, scored, 'simple');
 
   // ---- the answer ----
   const out=document.getElementById('sanswer'); out.innerHTML='';
@@ -884,47 +930,182 @@ function tierFactor(c){
   if(c.tier==='derived')return 0.05;
   return 1;
 }
+// Both scores below are 1 minus the EXPECTED share of what is still in play that
+// would survive the answer, so a character with many states is not rewarded just
+// for having many states (cap colour used to beat the volva that way). A state's
+// likelihood is taken as how many live sections (or candidate taxa) record it.
 function sectionPower(c, live){
-  // how many distinct expectations do the live sections have for this character?
-  if(!live.length) return 0;
-  const sigs=new Set(); let covered=0;
-  for(const sc of live){
-    const tr=sc.s.traits.find(t=>t.char===c.id);
-    if(!tr){ sigs.add('~'); continue; }
-    covered++; sigs.add(tr.states.slice().sort().join('|'));
+  if(live.length<2 || c.type==='num') return 0;
+  const states = c.type==='bool' ? ['true','false'] : (c.states||[]);
+  const tr = live.map(sc=>sc.s.traits.find(t=>t.char===c.id));
+  if(tr.filter(Boolean).length<2) return 0;
+  let tot=0, exp=0;
+  for(const v of states){
+    const expect = tr.filter(t=>t && t.states.includes(v)).length;
+    if(!expect) continue;
+    const compat = tr.filter(t=>!t || t.states.includes(v)).length;   // silent = unaffected
+    tot+=expect; exp+=expect*compat/live.length;
   }
-  if(covered<2) return 0;
-  return (sigs.size-1)/Math.max(1,live.length-1);   // 0..1
+  return tot ? 1-exp/tot : 0;                         // 0..1
 }
-function suggestNext(cands, act, scored){
-  const box=document.getElementById('suggest');
+function taxonPower(c, cands){
+  if(c.type==='num') return 0;
+  const N=cands.length, seen=new Map(); let known=0;
+  for(const t of cands){ const cell=M[t.id][c.id]; if(!cell) continue; known++;
+    for(const v of (Array.isArray(cell.value)?cell.value:[cell.value])) seen.set(v,(seen.get(v)||0)+1); }
+  if(known<2) return 0;
+  let tot=0, exp=0;
+  for(const n of seen.values()){ tot+=n; exp+=n*(n+(N-known))/N; }  // undescribed taxa always survive
+  return tot ? 1-exp/tot : 0;                         // 0..1
+}
+// Equipment: a trait that needs kit the user hasn't got is never suggested.
+function needsKit(c){ return c.tier==='micro' ? 'a microscope' : c.tier==='chem' ? 'reagents' : null; }
+function haveKit(){ return document.getElementById('micro').checked; }
+
+// Candidate next traits, best first. Same scoring as the old "Try next" hint;
+// skipped traits and traits needing unavailable kit are left out (and counted).
+function rankNext(pool, cands, act, scored){
   const chosen=new Set(act.map(a=>a[0].id));
   const live = scored.filter(x=>x.status!=='atypical');
-  if(cands.length<=1){ box.classList.add('hidden'); return; }
-  let best=null,bestScore=-1,bestWhy='';
-  for(const c of CH){
-    if(c.display_only||chosen.has(c.id)) continue;
-    const seen=new Map(); let known=0;
-    for(const t of cands){ const cell=M[t.id][c.id]; if(!cell) continue; known++;
-      const vals=Array.isArray(cell.value)?cell.value:[cell.value];
-      for(const v of vals){ const key=c.type==='num'?'num':v; seen.set(key,(seen.get(key)||0)+1);} }
-    const groups=[...seen.values()]; const distinct=groups.length;
-    const balance = known? 1 - Math.max(...groups)/known : 0;
-    const cover = known/cands.length;
-    const taxonScore = known>=2 ? (distinct-1)*balance*cover : 0;
+  const list=[]; let needKit=0;
+  if(cands.length<=1) return {list, needKit, live};
+  for(const c of pool){
+    if(!c || c.display_only || chosen.has(c.id) || skipped.has(c.id)) continue;
+    const taxonScore = taxonPower(c, cands);
     const secScore = sectionPower(c, live);
-    const raw = (taxonScore + 2.2*secScore) * (c.primary?1.4:1) * (1+c.weight/12) * tierFactor(c);
-    if(raw>bestScore){ bestScore=raw; best=c;
-      bestWhy = secScore>0.15 && secScore*2.2>taxonScore
-        ? 'it separates the sections still in play'
-        : 'it splits the remaining candidates most evenly'; }
+    const raw = (taxonScore + 1.5*secScore) * (c.primary?1.4:1) * (1+c.weight/12) * tierFactor(c);
+    if(raw<=0) continue;
+    if(needsKit(c) && !haveKit()){ needKit++; continue; }
+    list.push({c, raw});
   }
-  if(!best||bestScore<=0){ box.classList.add('hidden'); return; }
-  box.classList.remove('hidden');
-  const tierTag = best.tier==='micro'? ' <span class="chip">microscope</span>'
-                : best.tier==='chem' ? ' <span class="chip">reagent</span>' : '';
-  box.innerHTML=`Try next: <b>${esc(best.label)}</b>${tierTag} — ${bestWhy}.
-    <span class="help" title="${esc(best.help||'')}">?</span>`;
+  list.sort((a,b)=>b.raw-a.raw || a.c.id.localeCompare(b.c.id));
+  return {list, needKit, live};
+}
+
+// Which of the groups still in play expect which answer. Built from the section
+// profiles, so it explains exactly what the ranking will do with the answer.
+function splitBy(c, live){
+  const groups=new Map(), silent=[];
+  for(const sc of live){
+    const tr=sc.s.traits.find(t=>t.char===c.id);
+    if(!tr){ silent.push(sc.s); continue; }
+    const key=tr.states.slice().sort().join('|');
+    if(!groups.has(key)) groups.set(key,{states:tr.states, secs:[]});
+    groups.get(key).secs.push(sc.s);
+  }
+  return {groups:[...groups.values()].sort((a,b)=>b.secs.length-a.secs.length), silent};
+}
+
+function renderNext(boxId, pool, cands, act, scored, route){
+  const box=document.getElementById(boxId);
+  const {list, needKit, live}=rankNext(pool, cands, act, scored);
+  const plain = route==='simple';
+  const kitNote = (!plain && needKit && !haveKit())
+    ? `<div class="note">${needKit} more useful trait${needKit>1?'s need':' needs'} a microscope or reagents, so ${needKit>1?'they are':'it is'} not suggested.
+        <button type="button" class="linkbtn" data-act="kit">I have them</button></div>` : '';
+  const skipNote = skipped.size
+    ? `<div class="note">${skipped.size} trait${skipped.size>1?'s':''} skipped as not checkable.
+        <button type="button" class="linkbtn" data-act="unskip">Suggest ${skipped.size>1?'them':'it'} again</button></div>` : '';
+  if(!list.length){
+    if(!skipNote && !kitNote){ box.className='nextq hidden'; box.innerHTML=''; return; }
+    box.className='nextq';
+    box.innerHTML=`<h3>What should I examine next?</h3><div class="nw">Nothing else you can check would
+      change the result now.</div>${skipNote}${kitNote}`;
+    wireNext(box, null, route); return;
+  }
+  const best=list[0].c;
+  const q = plain && SQ.get(best.id);
+  const name = q ? esc(q.prompt) : esc(best.label);
+  const kit = needsKit(best) ? ` <span class="chip">${needsKit(best)==='reagents'?'reagent':'microscope'}</span>` : '';
+  const stateText = st => plain && SQ.has(best.id) ? esc(plainAll(best.id, st)) : esc(st.join(' / '));
+  const {groups, silent} = splitBy(best, live);
+  let why;
+  if(groups.length>=2 || (groups.length===1 && silent.length && groups[0].secs.length<live.length)){
+    const shown=groups.slice(0,4);
+    why = `<div class="nw">Your answer could separate the ${live.length} group${live.length>1?'s':''} still in play:</div><ul>`+
+      shown.map(g=>`<li><b>${stateText(g.states)}</b> points to ${g.secs.map(secTitle).join(', ')}</li>`).join('')+
+      (groups.length>shown.length?`<li>and ${groups.length-shown.length} more answer${groups.length-shown.length>1?'s':''}</li>`:'')+
+      (silent.length?`<li>${silent.length===1?'One group says':silent.length+' groups say'} nothing about this, so ${silent.length===1?'it is':'they are'} unaffected</li>`:'')+
+      `</ul>`;
+  } else {
+    why = `<div class="nw">It splits the ${cands.length} species still possible most evenly.</div>`;
+  }
+  box.className='nextq';
+  box.innerHTML=`<h3>What should I examine next?</h3>
+    <div class="nq">${name}${kit}</div>${why}
+    <div class="acts">
+      <button type="button" class="btn go" data-act="go" id="${boxId}-go">${plain?'Answer this':'Go to this trait'}</button>
+      <button type="button" class="btn" data-act="skip">Skip — I can't check this</button>
+    </div>${skipNote}${kitNote}`;
+  wireNext(box, best, route);
+}
+
+function wireNext(box, c, route){
+  const boxId=box.id;
+  box.querySelectorAll('button[data-act]').forEach(btn=>btn.onclick=()=>{
+    const a=btn.dataset.act;
+    if(a==='skip'){ skipped.add(c.id); render(); focusNext(boxId); }
+    else if(a==='unskip'){ skipped.clear(); render(); focusNext(boxId); }
+    else if(a==='kit'){ const m=document.getElementById('micro'); m.checked=true; m.onchange(); focusNext(boxId); }
+    else if(a==='go'){
+      if(route==='simple'){
+        const row=document.getElementById('q-'+c.id); if(!row) return;
+        row.scrollIntoView({block:'center', behavior:'smooth'});
+        row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash');
+        const first=row.querySelector('button.state:not(.unsure)'); if(first) first.focus({preventScroll:true});
+      } else {
+        openTiers.add(c.tier); openGroups.add(c.group); render();
+        const el=document.getElementById('c-'+c.id); if(!el) return;
+        el.scrollIntoView({block:'center', behavior:'smooth'});
+        const first=el.querySelector('button.state, input'); if(first) first.focus({preventScroll:true});
+      }
+    }
+  });
+}
+function focusNext(boxId){
+  const el=document.getElementById(boxId+'-go') || document.querySelector('#'+boxId+' button');
+  if(el) el.focus();
+}
+
+// The full key's hint is the same component, over every character.
+function suggestNext(cands, act, scored){
+  renderNext('suggest', CH, cands, act, scored, 'key');
+}
+
+// ---------- illustrated, accessible choice buttons ----------
+// Every choice is a real <button> (keyboard and touch), with aria-pressed for
+// state. With pictures on, an illustrated character shows its drawing, the
+// plain-language label and the technical term; the drawing's description is
+// exposed to screen readers through aria-describedby.
+const ILL = (DATA.illustrations && DATA.illustrations.characters) || {};
+let _descId = 0;
+function illFor(charId, v){
+  const c=ILL[charId]; if(!pics || !c) return null;
+  return v===null ? (c.unknown||null) : (c.states[v]||null);
+}
+function stateButton({charId, v, label, term, on, unsure, onPick}){
+  const b=document.createElement('button'); b.type='button';
+  const ill=illFor(charId, unsure? null : v);
+  b.className='state'+(unsure?' unsure':'')+(on?' on':'')+(ill?' pic':'');
+  b.setAttribute('aria-pressed', on?'true':'false');
+  b.dataset.fk = charId+'|'+(unsure? '' : v);
+  const extra = term && term!==label;
+  if(ill){
+    const did='sd'+(++_descId);
+    b.innerHTML=`<span class="art">${ill.svg}</span><span class="pl">${esc(label)}</span>`+
+      (extra?`<span class="tt">${esc(term)}</span>`:'')+`<span id="${did}" hidden>${esc(ill.desc)}</span>`;
+    b.setAttribute('aria-describedby', did);
+  } else {
+    b.innerHTML=`<span class="pl">${esc(label)}</span>`+(extra?`<span class="sr"> (${esc(term)})</span>`:'');
+    if(extra) b.title=term;
+  }
+  b.onclick=()=>{ const k=b.dataset.fk; onPick(); refocus(k); };
+  return b;
+}
+// render() rebuilds the panel; put keyboard focus back on the same choice.
+function refocus(k){
+  const el=[...document.querySelectorAll('button.state')].find(x=>x.dataset.fk===k && x.offsetParent!==null);
+  if(el) el.focus({preventScroll:true});
 }
 
 // ---------- character panel ----------
@@ -968,10 +1149,10 @@ function isActive(c){
   return !!(s && (s instanceof Set ? s.size : (s.min||s.max)));
 }
 function charRow(c){
-  const d=document.createElement('div'); d.className='char';
+  const d=document.createElement('div'); d.className='char'; d.id='c-'+c.id;
   const star=c.primary?'<span class="star" title="primary diagnostic">★</span>':'';
   const secm=SECTION_CHARS.has(c.id)?'<span class="secmark" title="used to rank sections">§</span>':'';
-  d.innerHTML=`<div class="lab">${star}${secm}<span>${esc(c.label)}</span>${c.unit?`<span class="num"><span class="unit">(${esc(c.unit)})</span></span>`:''}<span class="help" title="${esc(c.help||'')}">?</span></div>`;
+  d.innerHTML=`<div class="lab">${star}${secm}<span id="cl-${esc(c.id)}">${esc(c.label)}</span>${c.unit?`<span class="num"><span class="unit">(${esc(c.unit)})</span></span>`:''}<span class="help" title="${esc(c.help||'')}">?</span></div>`;
   if(c.type==='num'){
     const s=sel[c.id]||{}; const box=document.createElement('div'); box.className='num';
     box.innerHTML=`<input type="number" step="any" placeholder="min" value="${s.min??''}"><span>–</span><input type="number" step="any" placeholder="max" value="${s.max??''}"><span class="unit">${esc(c.unit||'')}</span>`;
@@ -980,13 +1161,15 @@ function charRow(c){
     mn.onchange=upd; mx.onchange=upd;
     d.appendChild(box);
   } else {
-    const box=document.createElement('div'); box.className='states';
+    const box=document.createElement('div'); box.className='states'+(ILL[c.id]&&pics?' pics':'');
+    box.setAttribute('role','group'); box.setAttribute('aria-labelledby','cl-'+c.id);
     const cur=sel[c.id]||new Set();
     const states = c.type==='bool'? ['true','false'] : c.states;
     for(const st of states){
-      const b=document.createElement('span'); b.className='state'+(cur.has(st)?' on':''); b.textContent=st;
-      b.onclick=()=>{ let s=sel[c.id] instanceof Set?sel[c.id]:new Set(); s.has(st)?s.delete(st):s.add(st); if(s.size)sel[c.id]=s; else delete sel[c.id]; render(); };
-      box.appendChild(b);
+      const il = ILL[c.id] && ILL[c.id].states[st];
+      box.appendChild(stateButton({charId:c.id, v:st, on:cur.has(st), label:st, term: il? il.term : '',
+        onPick:()=>{ let s=sel[c.id] instanceof Set?sel[c.id]:new Set(); s.has(st)?s.delete(st):s.add(st);
+          if(s.size){ sel[c.id]=s; skipped.delete(c.id); } else delete sel[c.id]; render(); }}));
     }
     d.appendChild(box);
   }
@@ -1078,13 +1261,15 @@ document.getElementById('tab-qa').onclick=()=>switchTab('qa');
 document.getElementById('pick-simple').onclick=()=>switchTab('simple');
 document.getElementById('pick-advanced').onclick=()=>switchTab('key');
 document.getElementById('pick-nchar').textContent = CH.filter(c=>!c.display_only).length;
-document.getElementById('s-reset').onclick=()=>{ sel={}; openSecs.clear(); openWhy.clear(); render(); };
-document.getElementById('reset').onclick=()=>{ sel={}; openSecs.clear(); render(); };
+document.getElementById('s-reset').onclick=()=>{ sel={}; skipped.clear(); openSecs.clear(); openWhy.clear(); render(); };
+document.getElementById('reset').onclick=()=>{ sel={}; skipped.clear(); openSecs.clear(); render(); };
+for(const id of ['s-pics','pics']) document.getElementById(id).onchange=(e)=>{ pics=e.target.checked; syncPics(); render(); };
+function syncPics(){ for(const id of ['s-pics','pics']) document.getElementById(id).checked=pics; }
 document.getElementById('welldesc').onchange=render;
 document.getElementById('tol').onchange=render;
 document.getElementById('micro').onchange=()=>{ if(document.getElementById('micro').checked) openTiers.add('micro'); else openTiers.delete('micro'); render(); };
 
-loadURL(); buildQA(); render(); switchTab(mode);
+loadURL(); syncPics(); buildQA(); render(); switchTab(mode);
 </script>
 </body>
 </html>

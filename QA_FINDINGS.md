@@ -26,6 +26,7 @@ turned up systematic mis-codings, each now a named regression case in
 | a membranous skirt that "collapses" coded fragile | caesarea, muscaria, flavoconia, rubescens, porphyria, umbrinella | skirt/pendent/membranous checked before fragile words |
 | "exannulate" in the stipe-context clause missed | sagittaria | the whole stipe text is searched |
 | reddening by oxidation and slow browning missed | sagittaria, ravenelii | patterns added |
+| a membranous "limbate volva" coded limbate collar only, so answering "loose sac" excluded the death cap (found by the benchmark, fixed in 0.2.1) | phalloides | coded both saccate membranous and limbate collar, flagged for your vocabulary decision |
 
 **Effect on the Caesareae example.** With a distinct skirt, a loose basal sac and a deeply
 grooved margin, the reviewed build left only empty-description taxa (*A. hemibapha* among them):

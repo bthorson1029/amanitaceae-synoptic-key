@@ -23,7 +23,7 @@ and you can switch mid-identification without losing an answer.
 **This repository is a pilot release.** The current dataset version, its counts and its
 field-data coverage are generated from one file, `data/release.json`, which the landing page
 (`index.html`), the app header and `FIELD_COVERAGE.md` all read, so they cannot disagree.
-At the time of writing that is dataset 0.2.0: 30 taxa crawled from the source, chosen to span
+At the time of writing that is dataset 0.2.1: 30 taxa crawled from the source, chosen to span
 all eleven sections of Cui et al. 2018 (`data/taxa_seed.json`), coded against 33 characters.
 (An earlier six-taxon pilot is described, as history, in `QA_FINDINGS.md`.)
 

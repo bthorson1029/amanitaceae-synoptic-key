@@ -169,6 +169,7 @@ data/
   field_audit.json  # generated: every taxon × field character, machine status + review status
   release.json      # generated: dataset version, release date, data hash and every public count
   sections.json     # EDITORIAL section profiles + Simple-mode questions — priors, never filters
+  illustrations.json # drawn choices for volva, cap-margin striation and bulb form (generated, draft)
 scraper/
   scrape.py            # dikarya.us mirror -> cache/records.json  (index / sections / crawl)
 pipeline/
@@ -178,6 +179,7 @@ pipeline/
   test_coders.py       # regression tests for the parser and every coder (no network)
   build_characters.py  # emits characters.json + vocab.json   (edit the vocabulary + tiers here)
   build_sections.py    # emits sections.json                   (section priors + Simple questions)
+  build_illustrations.py # emits illustrations.json            (SVG drawings, terms, descriptions)
   build_web.py         # inlines data/*.json into the template -> one self-contained HTML file
 web/
   app.template.html    # the app (vanilla JS, no build step); data goes in at one placeholder
@@ -185,7 +187,7 @@ web/
   amanita_key.html     # BUILT prototype — open this in a browser
 tests/
   fixtures/            # trimmed real source pages used by test_coders.py
-  check_build.py       # fails if sections.json or amanita_key.html is stale vs its sources
+  check_build.py       # fails if sections.json, illustrations.json or amanita_key.html is stale
   verify_ui.py         # headless browser checks of both routes and all three rules (report)
   engine.test.js       # evaluator regression + release checks on a frozen dataset (Node)
   release_ui.test.js   # release checks on the built page in a browser (Node + Playwright)
@@ -194,10 +196,32 @@ tests/
 QA_FINDINGS.md         # audit findings for the current release, then the six-taxon pilot (history)
 FIELD_COVERAGE.md      # generated: field-data coverage by character and section, unresolved gaps
 index.html             # generated: the GitHub Pages landing page
+docs/
+  field-test-plan.md   # protocol for testing illustrated vs text-only choices with people
 ```
 
 `characters.json`, `taxa.json` and `conflicts.json` each wrap their array in a single key of
 the same name (`{"characters": [...]}`); `matrix.json` and `sections.json` are bare objects.
+
+## Illustrated choices and "What should I examine next?"
+
+Volva form, cap-margin striation and bulb form are drawn (`pipeline/build_illustrations.py`).
+The drawings are generated from geometry so every drawing of a character shares one view, one
+1 cm scale bar and one stroke weight. Each choice shows the drawing, the plain-language label
+(from the Simple question) and the technical term; a screen reader also gets a written
+description of the drawing. The base has its own drawing for *Can't tell*: a stem snapped off
+above the soil, so a base left in the ground is not confused with an observed bare base. Every
+drawing is marked `review: "draft"` until someone checks it.
+
+All choices are real buttons with `aria-pressed`, usable by keyboard and touch, and keyboard
+focus stays on the choice after the page updates. *Show pictures* switches to text-only
+choices; the setting is kept in the shared link, which is how the field test compares the two.
+
+*What should I examine next?* (both routes) picks the unanswered trait whose answer would
+leave the smallest expected share of the sections and species still in play, explains which
+sections each answer would point to, offers **Skip — I can't check this** (skips are kept in the
+link and never filter anything), and never suggests a microscope or reagent trait unless *I
+have a microscope / reagents* is ticked.
 
 ## Taxonomy
 
@@ -236,6 +260,7 @@ made before the two-mode split still open into the full key.
 ```bash
 python3 pipeline/build_characters.py   # vocabulary + tiers  -> characters.json, vocab.json
 python3 pipeline/build_sections.py     # section priors + Simple questions -> sections.json
+python3 pipeline/build_illustrations.py # drawn choices -> illustrations.json
 python3 pipeline/build_release.py      # release.json, field_audit.json, FIELD_COVERAGE.md, index.html
 python3 pipeline/build_web.py          # -> web/amanita_key.html
 python3 tests/check_build.py           # confirm the committed build matches its sources
@@ -263,7 +288,7 @@ python3 scraper/scrape.py sections     # adds each name's section from the 11 se
 python3 scraper/scrape.py crawl        # data/taxa_seed.json -> cache/records.json (5 s/page)
 python3 pipeline/extract.py            # cache -> matrix.json / taxa.json / conflicts.json
 python3 pipeline/test_coders.py        # run after any change to extract.py or scrape.py
-python3 pipeline/build_sections.py && python3 pipeline/build_release.py && python3 pipeline/build_web.py
+python3 pipeline/build_sections.py && python3 pipeline/build_illustrations.py && python3 pipeline/build_release.py && python3 pipeline/build_web.py
 python3 tests/check_build.py
 ```
 

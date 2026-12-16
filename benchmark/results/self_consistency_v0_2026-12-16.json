@@ -2,8 +2,8 @@
  "dataset_version": "self_consistency_v0",
  "kind": "engine-self-consistency",
  "run_date": "2026-12-16",
- "build_sha256_12": "172c0b342f8b",
- "git_commit": "f4763c5",
+ "build_sha256_12": "b74274c6cb0a",
+ "git_commit": "79a4291",
  "n_cases": 60,
  "conditions": [
   "field",
@@ -46,7 +46,7 @@
  "summary": {
   "field": {
    "n_section": 27,
-   "top1": 0.48148148148148145,
+   "top1": 0.5185185185185185,
    "top1_tie": 0.2962962962962963,
    "top3": 0.7037037037037037,
    "top3_tie": 0.2962962962962963,
@@ -59,7 +59,7 @@
   },
   "full": {
    "n_section": 27,
-   "top1": 0.48148148148148145,
+   "top1": 0.5185185185185185,
    "top1_tie": 0.14814814814814814,
    "top3": 0.7777777777777778,
    "top3_tie": 0.18518518518518517,
@@ -85,7 +85,7 @@
   },
   "field_annulus_masked": {
    "n_section": 27,
-   "top1": 0.4074074074074074,
+   "top1": 0.4444444444444444,
    "top1_tie": 0.25925925925925924,
    "top3": 0.7037037037037037,
    "top3_tie": 0.25925925925925924,
@@ -314,7 +314,7 @@
     "thin": true,
     "field": {
      "n_section": 3,
-     "top1": 0.0,
+     "top1": 0.3333333333333333,
      "top1_tie": 0.6666666666666666,
      "top3": 0.3333333333333333,
      "top3_tie": 0.6666666666666666,
@@ -327,7 +327,7 @@
     },
     "full": {
      "n_section": 3,
-     "top1": 0.0,
+     "top1": 0.3333333333333333,
      "top1_tie": 0.3333333333333333,
      "top3": 1.0,
      "top3_tie": 0.0,
@@ -466,7 +466,7 @@
     "thin": false,
     "field": {
      "n_section": 27,
-     "top1": 0.48148148148148145,
+     "top1": 0.5185185185185185,
      "top1_tie": 0.2962962962962963,
      "top3": 0.7037037037037037,
      "top3_tie": 0.2962962962962963,
@@ -479,7 +479,7 @@
     },
     "full": {
      "n_section": 27,
-     "top1": 0.48148148148148145,
+     "top1": 0.5185185185185185,
      "top1_tie": 0.14814814814814814,
      "top3": 0.7777777777777778,
      "top3_tie": 0.18518518518518517,
@@ -495,20 +495,11 @@
  },
  "robustness": {
   "field_base_masked": {
-   "delta_top1": -0.1111111111111111,
+   "delta_top1": -0.14814814814814814,
    "delta_top3": -0.03703703703703709,
    "delta_retained": 0.0,
    "cases_with_mask_applied": 21,
    "changed_top1": [
-    {
-     "case_id": "sc-amanita_phalloides",
-     "field_top1": false,
-     "masked_top1": true,
-     "masked_chars": [
-      "volva_form",
-      "bulb_form"
-     ]
-    },
     {
      "case_id": "sc-amanita_grauiana",
      "field_top1": true,
@@ -589,9 +580,8 @@
  },
  "efficiency": {
   "n": 27,
-  "median_answers": 3,
+  "median_answers": 3.0,
   "never_reached": [
-   "sc-amanita_phalloides",
    "sc-amanita_vaginata",
    "sc-amanita_gemmata",
    "sc-amanita_umbrinella",
@@ -606,27 +596,6 @@
   ]
  },
  "failures": [
-  {
-   "case_id": "sc-amanita_phalloides",
-   "input": "field",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: volva_form",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_phalloides",
-   "input": "full",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: volva_form",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_phalloides",
-   "input": "field_annulus_masked",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: volva_form",
-   "provisional": true
-  },
   {
    "case_id": "sc-amanita_cokeri",
    "input": "field",
@@ -1074,13 +1043,11 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 2,
+     "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "volva_form"
-     ],
-     "top1": false,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
      "top3": true,
      "top3_tie": false,
@@ -1092,28 +1059,21 @@
      "n_inputs": 20,
      "simulated_mask": [],
      "top_sections": [
+      "Phalloideae",
       "Amarrendiae",
-      "Validae",
-      "Phalloideae"
+      "Validae"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: volva_form"
-      ]
-     ]
+     "failures": []
     },
     "full": {
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 1,
+     "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "volva_form"
-     ],
-     "top1": false,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
      "top3": true,
      "top3_tie": false,
@@ -1125,16 +1085,11 @@
      "n_inputs": 30,
      "simulated_mask": [],
      "top_sections": [
-      "Validae",
       "Phalloideae",
+      "Validae",
       "Amidella"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: volva_form"
-      ]
-     ]
+     "failures": []
     },
     "field_base_masked": {
      "section_scored": true,
@@ -1169,13 +1124,11 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 2,
+     "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "volva_form"
-     ],
-     "top1": false,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
      "top3": true,
      "top3_tie": false,
@@ -1190,19 +1143,14 @@
       "annulus_position"
      ],
      "top_sections": [
+      "Phalloideae",
       "Amarrendiae",
-      "Validae",
-      "Phalloideae"
+      "Validae"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: volva_form"
-      ]
-     ]
+     "failures": []
     }
    },
-   "efficiency": "never"
+   "efficiency": 3
   },
   {
    "case_id": "loo-amanita_phalloides",
@@ -1227,9 +1175,9 @@
      "n_inputs": 20,
      "simulated_mask": [],
      "top_sections": [
+      "Phalloideae",
       "Amarrendiae",
-      "Validae",
-      "Phalloideae"
+      "Validae"
      ],
      "failures": []
     },
@@ -1243,8 +1191,8 @@
      "n_inputs": 30,
      "simulated_mask": [],
      "top_sections": [
-      "Validae",
       "Phalloideae",
+      "Validae",
       "Amidella"
      ],
      "failures": []
@@ -1281,9 +1229,9 @@
       "annulus_position"
      ],
      "top_sections": [
+      "Phalloideae",
       "Amarrendiae",
-      "Validae",
-      "Phalloideae"
+      "Validae"
      ],
      "failures": []
     }

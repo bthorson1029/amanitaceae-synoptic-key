@@ -662,7 +662,7 @@ def main(argv=None):
     matrix, taxa, conflicts = code_all(records, chars)
 
     def dump(obj, name):
-        with open(os.path.join(a.out, name), "w", encoding="utf-8") as f:
+        with open(os.path.join(a.out, name), "w", encoding="utf-8", newline="\n") as f:
             json.dump(obj, f, ensure_ascii=False, indent=2)
             f.write("\n")
     dump(matrix, "matrix.json")

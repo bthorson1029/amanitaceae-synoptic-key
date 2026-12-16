@@ -109,7 +109,7 @@ class Fetcher:
                 html = r.read().decode(r.headers.get_content_charset() or "utf-8", "replace")
         finally:
             self._last = time.monotonic()
-        with open(path, "w", encoding="utf-8") as f:
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(html)
         return html
 
@@ -257,7 +257,7 @@ def parse_species(html, slug):
 # --------------------------------------------------------------------------- commands
 def dump(obj, path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(obj, f, ensure_ascii=False, indent=1)
         f.write("\n")
 

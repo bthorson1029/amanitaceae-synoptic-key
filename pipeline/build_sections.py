@@ -486,7 +486,7 @@ def main(out_path=None):
         "simple": {"intro": SIMPLE_INTRO, "questions": simple},
     }
     out_path = out_path or os.path.join(DATA, "sections.json")
-    with open(out_path, "w", encoding="utf-8") as f:
+    with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
         f.write("\n")
 

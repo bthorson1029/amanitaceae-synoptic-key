@@ -80,13 +80,96 @@
       ],
       "status": "prior",
       "observed": {
-        "n_taxa": 1,
+        "n_taxa": 3,
         "states": {
           "subgenus": [
             "Amanita"
           ],
           "section": [
             "Vaginatae"
+          ],
+          "spore_amyloid": [
+            "inamyloid"
+          ],
+          "clamps": [
+            "absent"
+          ],
+          "spore_shape": [
+            "broadly ellipsoid",
+            "globose",
+            "subglobose"
+          ],
+          "volva_form": [
+            "limbate collar",
+            "saccate membranous"
+          ],
+          "uv_remnants_pileus": [
+            "absent",
+            "patches"
+          ],
+          "uv_tissue": [
+            "mixed"
+          ],
+          "pileus_color": [
+            "brown",
+            "orange",
+            "pink",
+            "yellow"
+          ],
+          "pileus_striation": [
+            "long-striate/sulcate"
+          ],
+          "margin_appendiculate": [
+            "False"
+          ],
+          "pileus_surface": [
+            "viscid"
+          ],
+          "context_color_change": [
+            "unchanging"
+          ],
+          "pileipellis_gelatinized": [
+            "True"
+          ],
+          "lamellae_attachment": [
+            "free"
+          ],
+          "lamellae_color": [
+            "cream/ivory",
+            "pink",
+            "white"
+          ],
+          "lamellae_spacing": [
+            "crowded"
+          ],
+          "stipe_surface": [
+            "squamose",
+            "striate"
+          ],
+          "annulus_type": [
+            "absent"
+          ],
+          "odor": [
+            "none",
+            "sweet/nauseous"
+          ],
+          "spot_tests_other": [
+            "laccase +",
+            "other",
+            "tyrosinase +"
+          ],
+          "basidia_spore_number": [
+            "2-spored",
+            "4-spored"
+          ],
+          "host_family": [
+            "Betulaceae",
+            "Fagaceae",
+            "Pinaceae",
+            "Salicaceae"
+          ],
+          "region": [
+            "Europe"
           ]
         }
       },
@@ -180,7 +263,7 @@
       ],
       "status": "prior",
       "observed": {
-        "n_taxa": 1,
+        "n_taxa": 3,
         "states": {
           "subgenus": [
             "Amanita"
@@ -191,25 +274,108 @@
           "spore_amyloid": [
             "inamyloid"
           ],
+          "clamps": [
+            "absent",
+            "present"
+          ],
+          "spore_shape": [
+            "broadly ellipsoid",
+            "cylindric",
+            "ellipsoid",
+            "elongate",
+            "subglobose"
+          ],
+          "volva_form": [
+            "circumscissile ring-zones",
+            "limbate collar"
+          ],
+          "uv_remnants_pileus": [
+            "conical/pyramidal warts",
+            "floccose",
+            "patches",
+            "powdery"
+          ],
           "uv_tissue": [
-            "filamentous-dominated"
+            "mixed"
           ],
           "pileus_color": [
+            "brown",
+            "cream/ivory",
             "orange",
-            "red"
+            "red",
+            "tan",
+            "yellow"
+          ],
+          "pileus_striation": [
+            "short-striate"
+          ],
+          "margin_appendiculate": [
+            "False"
+          ],
+          "pileus_surface": [
+            "shiny",
+            "viscid"
+          ],
+          "pileipellis_gelatinized": [
+            "False",
+            "True"
           ],
           "lamellae_attachment": [
-            "adnate ± decurrent line"
+            "free"
           ],
-          "odor": [
-            "none"
+          "lamellae_color": [
+            "white",
+            "yellow"
+          ],
+          "lamellae_spacing": [
+            "close",
+            "crowded"
+          ],
+          "stipe_surface": [
+            "fibrillose",
+            "floccose",
+            "squamose",
+            "striate"
+          ],
+          "bulb_form": [
+            "fusiform-rooting",
+            "napiform"
+          ],
+          "annulus_type": [
+            "double",
+            "fragile/floccose"
+          ],
+          "annulus_position": [
+            "superior"
           ],
           "spot_tests_other": [
-            "laccase -"
+            "laccase -",
+            "tyrosinase +"
+          ],
+          "basidia_spore_number": [
+            "4-spored"
           ],
           "host_family": [
             "Betulaceae",
-            "Pinaceae"
+            "Fagaceae",
+            "Myrtaceae",
+            "Pinaceae",
+            "Salicaceae",
+            "other"
+          ],
+          "region": [
+            "Africa",
+            "Asia",
+            "Australasia",
+            "Central/South America",
+            "Europe",
+            "North America"
+          ],
+          "context_color_change": [
+            "unchanging"
+          ],
+          "odor": [
+            "none"
           ]
         }
       },
@@ -294,7 +460,7 @@
       ],
       "status": "prior",
       "observed": {
-        "n_taxa": 1,
+        "n_taxa": 3,
         "states": {
           "subgenus": [
             "Amanita"
@@ -308,28 +474,86 @@
           "clamps": [
             "present"
           ],
+          "spore_shape": [
+            "broadly ellipsoid",
+            "ellipsoid",
+            "elongate",
+            "subglobose"
+          ],
+          "volva_form": [
+            "circumscissile ring-zones",
+            "friable-floccose patches/warts",
+            "limbate collar"
+          ],
+          "uv_remnants_pileus": [
+            "absent",
+            "floccose",
+            "patches"
+          ],
+          "uv_tissue": [
+            "mixed"
+          ],
           "pileus_color": [
             "cream/ivory",
             "orange",
             "red",
-            "white"
+            "white",
+            "yellow"
+          ],
+          "pileus_striation": [
+            "short-striate"
+          ],
+          "margin_appendiculate": [
+            "False"
+          ],
+          "pileipellis_gelatinized": [
+            "True"
           ],
           "lamellae_attachment": [
             "free"
           ],
           "lamellae_color": [
+            "orange",
             "white",
             "yellow"
           ],
           "lamellae_spacing": [
             "crowded"
           ],
+          "annulus_type": [
+            "fragile/floccose",
+            "membranous skirt"
+          ],
+          "annulus_position": [
+            "superior"
+          ],
+          "basidia_spore_number": [
+            "4-spored"
+          ],
           "host_family": [
+            "Betulaceae",
             "Fagaceae",
-            "Pinaceae"
+            "Pinaceae",
+            "other"
           ],
           "region": [
-            "Europe"
+            "Asia",
+            "Europe",
+            "North America"
+          ],
+          "pileus_surface": [
+            "shiny",
+            "viscid"
+          ],
+          "context_color_change": [
+            "unchanging"
+          ],
+          "stipe_surface": [
+            "fibrillose"
+          ],
+          "spot_tests_other": [
+            "laccase -",
+            "tyrosinase +"
           ]
         }
       },
@@ -381,8 +605,87 @@
       ],
       "status": "prior",
       "observed": {
-        "n_taxa": 0,
-        "states": {}
+        "n_taxa": 2,
+        "states": {
+          "subgenus": [
+            "Amanita"
+          ],
+          "section": [
+            "Amarrendiae"
+          ],
+          "spore_amyloid": [
+            "inamyloid"
+          ],
+          "spore_shape": [
+            "broadly ellipsoid",
+            "ellipsoid",
+            "elongate"
+          ],
+          "volva_form": [
+            "friable-floccose patches/warts",
+            "limbate collar"
+          ],
+          "pileus_color": [
+            "brown",
+            "gray",
+            "olive/green"
+          ],
+          "pileus_striation": [
+            "short-striate"
+          ],
+          "margin_appendiculate": [
+            "True"
+          ],
+          "lamellae_attachment": [
+            "adnate ± decurrent line",
+            "free"
+          ],
+          "lamellae_color": [
+            "brown",
+            "cream/ivory",
+            "gray",
+            "pink",
+            "white"
+          ],
+          "stipe_surface": [
+            "fibrillose",
+            "striate"
+          ],
+          "annulus_type": [
+            "fragile/floccose"
+          ],
+          "koh_pileus": [
+            "none"
+          ],
+          "host_family": [
+            "other"
+          ],
+          "region": [
+            "Australasia",
+            "Central/South America",
+            "Europe"
+          ],
+          "clamps": [
+            "absent"
+          ],
+          "uv_remnants_pileus": [
+            "patches"
+          ],
+          "pileus_surface": [
+            "dry",
+            "shiny",
+            "viscid"
+          ],
+          "lamellae_spacing": [
+            "crowded"
+          ],
+          "annulus_position": [
+            "median"
+          ],
+          "basidia_spore_number": [
+            "4-spored"
+          ]
+        }
       },
       "max_support": 6
     },
@@ -486,7 +789,7 @@
       ],
       "status": "prior",
       "observed": {
-        "n_taxa": 1,
+        "n_taxa": 3,
         "states": {
           "subgenus": [
             "Amanitina"
@@ -497,29 +800,108 @@
           "spore_amyloid": [
             "amyloid"
           ],
+          "clamps": [
+            "absent"
+          ],
+          "spore_shape": [
+            "broadly ellipsoid",
+            "ellipsoid",
+            "elongate",
+            "globose",
+            "subglobose"
+          ],
+          "volva_form": [
+            "limbate collar"
+          ],
+          "uv_remnants_pileus": [
+            "absent",
+            "patches"
+          ],
+          "uv_tissue": [
+            "filamentous-dominated"
+          ],
           "pileus_color": [
+            "brown",
+            "gray",
             "olive/green",
+            "tan",
             "yellow"
           ],
+          "pileus_striation": [
+            "nonstriate"
+          ],
+          "margin_appendiculate": [
+            "False"
+          ],
+          "pileus_surface": [
+            "pruinose",
+            "shiny",
+            "viscid"
+          ],
+          "context_color_change": [
+            "unchanging"
+          ],
           "lamellae_attachment": [
-            "adnate ± decurrent line"
+            "free"
+          ],
+          "lamellae_color": [
+            "cream/ivory",
+            "pink",
+            "white",
+            "yellow"
           ],
           "lamellae_spacing": [
             "crowded"
           ],
+          "stipe_surface": [
+            "fibrillose"
+          ],
+          "bulb_form": [
+            "globose/subglobose"
+          ],
+          "annulus_type": [
+            "membranous skirt"
+          ],
+          "annulus_position": [
+            "superior"
+          ],
           "odor": [
             "none",
+            "of decay/carrion",
             "sweet/nauseous"
           ],
+          "koh_pileus": [
+            "none"
+          ],
           "spot_tests_other": [
+            "laccase -",
+            "other",
             "tyrosinase -"
           ],
+          "basidia_spore_number": [
+            "4-spored",
+            "mixed"
+          ],
           "host_family": [
+            "Betulaceae",
+            "Fabaceae",
             "Fagaceae",
-            "Pinaceae"
+            "Myrtaceae",
+            "Pinaceae",
+            "Salicaceae",
+            "other"
           ],
           "region": [
-            "Central/South America"
+            "Africa",
+            "Asia",
+            "Australasia",
+            "Central/South America",
+            "Europe",
+            "North America"
+          ],
+          "toxicity": [
+            "deadly (amatoxins)",
+            "toxic"
           ]
         }
       },
@@ -611,8 +993,123 @@
       ],
       "status": "prior",
       "observed": {
-        "n_taxa": 0,
-        "states": {}
+        "n_taxa": 3,
+        "states": {
+          "subgenus": [
+            "Amanitina"
+          ],
+          "section": [
+            "Validae"
+          ],
+          "spore_amyloid": [
+            "amyloid"
+          ],
+          "clamps": [
+            "absent",
+            "present"
+          ],
+          "spore_shape": [
+            "broadly ellipsoid",
+            "ellipsoid",
+            "elongate",
+            "globose",
+            "subglobose"
+          ],
+          "volva_form": [
+            "absent",
+            "circumscissile ring-zones",
+            "friable-floccose patches/warts",
+            "limbate collar"
+          ],
+          "uv_tissue": [
+            "mixed"
+          ],
+          "pileus_color": [
+            "brown",
+            "cream/ivory",
+            "gray",
+            "orange",
+            "pink",
+            "red",
+            "yellow"
+          ],
+          "pileus_striation": [
+            "nonstriate"
+          ],
+          "margin_appendiculate": [
+            "False"
+          ],
+          "pileus_surface": [
+            "shiny",
+            "viscid"
+          ],
+          "context_color_change": [
+            "reddening",
+            "unchanging"
+          ],
+          "pileipellis_gelatinized": [
+            "True"
+          ],
+          "lamellae_attachment": [
+            "free",
+            "narrowly adnate"
+          ],
+          "lamellae_color": [
+            "brown",
+            "cream/ivory",
+            "white",
+            "yellow"
+          ],
+          "stipe_surface": [
+            "fibrillose",
+            "squamose"
+          ],
+          "bulb_form": [
+            "marginate",
+            "napiform"
+          ],
+          "annulus_type": [
+            "fragile/floccose"
+          ],
+          "annulus_position": [
+            "superior"
+          ],
+          "odor": [
+            "other",
+            "raphanoid",
+            "sweet/nauseous"
+          ],
+          "spot_tests_other": [
+            "laccase +",
+            "laccase -",
+            "other",
+            "tyrosinase +"
+          ],
+          "basidia_spore_number": [
+            "4-spored"
+          ],
+          "host_family": [
+            "Betulaceae",
+            "Fagaceae",
+            "Pinaceae"
+          ],
+          "region": [
+            "Africa",
+            "Asia",
+            "Australasia",
+            "Central/South America",
+            "Europe",
+            "North America"
+          ],
+          "uv_remnants_pileus": [
+            "absent",
+            "patches"
+          ],
+          "lamellae_spacing": [
+            "close",
+            "crowded"
+          ]
+        }
       },
       "max_support": 20
     },
@@ -709,8 +1206,100 @@
       ],
       "status": "prior",
       "observed": {
-        "n_taxa": 0,
-        "states": {}
+        "n_taxa": 2,
+        "states": {
+          "subgenus": [
+            "Amanitina"
+          ],
+          "section": [
+            "Amidella"
+          ],
+          "spore_amyloid": [
+            "amyloid"
+          ],
+          "clamps": [
+            "present"
+          ],
+          "spore_shape": [
+            "cylindric",
+            "ellipsoid",
+            "elongate"
+          ],
+          "volva_form": [
+            "limbate collar"
+          ],
+          "uv_remnants_pileus": [
+            "floccose",
+            "patches"
+          ],
+          "uv_tissue": [
+            "abundant inflated cells",
+            "mixed"
+          ],
+          "pileus_color": [
+            "brown",
+            "cream/ivory",
+            "pink",
+            "red",
+            "white",
+            "yellow"
+          ],
+          "pileus_striation": [
+            "nonstriate",
+            "short-striate"
+          ],
+          "margin_appendiculate": [
+            "True"
+          ],
+          "pileus_surface": [
+            "dry",
+            "shiny",
+            "viscid"
+          ],
+          "context_color_change": [
+            "reddening"
+          ],
+          "pileipellis_gelatinized": [
+            "True"
+          ],
+          "lamellae_attachment": [
+            "free"
+          ],
+          "lamellae_color": [
+            "brown",
+            "cream/ivory",
+            "white"
+          ],
+          "lamellae_spacing": [
+            "close"
+          ],
+          "stipe_surface": [
+            "fibrillose",
+            "floccose"
+          ],
+          "annulus_type": [
+            "absent"
+          ],
+          "spot_tests_other": [
+            "laccase +",
+            "other",
+            "tyrosinase +"
+          ],
+          "basidia_spore_number": [
+            "4-spored"
+          ],
+          "host_family": [
+            "Betulaceae",
+            "Fagaceae",
+            "Pinaceae"
+          ],
+          "region": [
+            "North America"
+          ],
+          "koh_pileus": [
+            "other"
+          ]
+        }
       },
       "max_support": 17
     },
@@ -799,7 +1388,7 @@
       ],
       "status": "prior",
       "observed": {
-        "n_taxa": 1,
+        "n_taxa": 3,
         "states": {
           "subgenus": [
             "Amanitina"
@@ -810,52 +1399,106 @@
           "spore_amyloid": [
             "amyloid"
           ],
-          "spore_shape": [
-            "ellipsoid",
-            "elongate"
-          ],
           "clamps": [
             "present"
           ],
+          "spore_shape": [
+            "broadly ellipsoid",
+            "ellipsoid",
+            "elongate",
+            "globose",
+            "subglobose"
+          ],
           "volva_form": [
+            "circumscissile ring-zones",
+            "conical/pyramidal warts",
             "friable-floccose patches/warts"
           ],
+          "uv_remnants_pileus": [
+            "conical/pyramidal warts",
+            "floccose",
+            "powdery"
+          ],
           "uv_tissue": [
+            "filamentous-dominated",
             "mixed"
           ],
           "pileus_color": [
             "cream/ivory",
+            "gray",
             "white"
           ],
+          "pileus_striation": [
+            "long-striate/sulcate",
+            "nonstriate"
+          ],
+          "margin_appendiculate": [
+            "True"
+          ],
           "pileus_surface": [
+            "dry",
             "shiny",
             "viscid"
           ],
           "context_color_change": [
-            "unchanging"
+            "unchanging",
+            "yellowing"
+          ],
+          "pileipellis_gelatinized": [
+            "True"
           ],
           "lamellae_attachment": [
+            "free",
             "narrowly adnate"
           ],
           "lamellae_color": [
+            "cream/ivory",
+            "orange",
+            "pink",
             "white",
             "yellow"
           ],
           "lamellae_spacing": [
+            "close",
             "crowded"
           ],
-          "stipe_surface": [
-            "smooth"
+          "bulb_form": [
+            "fusiform-rooting",
+            "napiform"
+          ],
+          "annulus_type": [
+            "double",
+            "fragile/floccose",
+            "membranous skirt"
+          ],
+          "annulus_position": [
+            "superior"
           ],
           "odor": [
+            "chlorine",
             "none"
           ],
+          "basidia_spore_number": [
+            "4-spored"
+          ],
           "host_family": [
+            "Betulaceae",
             "Fagaceae",
-            "Pinaceae"
+            "Pinaceae",
+            "Salicaceae"
           ],
           "region": [
+            "Asia",
             "North America"
+          ],
+          "stipe_surface": [
+            "fibrillose",
+            "floccose"
+          ],
+          "spot_tests_other": [
+            "laccase +",
+            "laccase -",
+            "tyrosinase +"
           ]
         }
       },
@@ -947,8 +1590,88 @@
       ],
       "status": "prior",
       "observed": {
-        "n_taxa": 0,
-        "states": {}
+        "n_taxa": 2,
+        "states": {
+          "subgenus": [
+            "Amanitina"
+          ],
+          "section": [
+            "Strobiliformes"
+          ],
+          "spore_amyloid": [
+            "amyloid"
+          ],
+          "spore_shape": [
+            "ellipsoid",
+            "elongate"
+          ],
+          "host_family": [
+            "Betulaceae",
+            "Fagaceae",
+            "Pinaceae"
+          ],
+          "region": [
+            "Europe",
+            "North America"
+          ],
+          "clamps": [
+            "present"
+          ],
+          "volva_form": [
+            "circumscissile ring-zones",
+            "friable-floccose patches/warts"
+          ],
+          "uv_remnants_pileus": [
+            "conical/pyramidal warts",
+            "floccose"
+          ],
+          "pileus_color": [
+            "cream/ivory",
+            "white"
+          ],
+          "pileus_striation": [
+            "nonstriate"
+          ],
+          "margin_appendiculate": [
+            "True"
+          ],
+          "pileus_surface": [
+            "shiny",
+            "viscid"
+          ],
+          "lamellae_attachment": [
+            "narrowly adnate"
+          ],
+          "lamellae_color": [
+            "cream/ivory",
+            "white",
+            "yellow"
+          ],
+          "lamellae_spacing": [
+            "crowded"
+          ],
+          "stipe_surface": [
+            "fibrillose",
+            "floccose",
+            "striate"
+          ],
+          "bulb_form": [
+            "fusiform-rooting"
+          ],
+          "annulus_type": [
+            "membranous skirt"
+          ],
+          "odor": [
+            "chlorine",
+            "other"
+          ],
+          "spot_tests_other": [
+            "tyrosinase +"
+          ],
+          "basidia_spore_number": [
+            "4-spored"
+          ]
+        }
       },
       "max_support": 16
     },
@@ -1034,8 +1757,102 @@
       ],
       "status": "prior",
       "observed": {
-        "n_taxa": 0,
-        "states": {}
+        "n_taxa": 2,
+        "states": {
+          "subgenus": [
+            "Lepidella"
+          ],
+          "section": [
+            "Lepidella"
+          ],
+          "spore_amyloid": [
+            "amyloid"
+          ],
+          "spore_shape": [
+            "broadly ellipsoid",
+            "ellipsoid",
+            "globose",
+            "subglobose"
+          ],
+          "volva_form": [
+            "circumscissile ring-zones",
+            "friable-floccose patches/warts"
+          ],
+          "pileus_color": [
+            "brown",
+            "white",
+            "yellow"
+          ],
+          "pileus_striation": [
+            "long-striate/sulcate"
+          ],
+          "margin_appendiculate": [
+            "True"
+          ],
+          "pileus_surface": [
+            "dry",
+            "viscid"
+          ],
+          "context_color_change": [
+            "unchanging",
+            "yellowing"
+          ],
+          "lamellae_attachment": [
+            "free"
+          ],
+          "lamellae_color": [
+            "cream/ivory",
+            "white",
+            "yellow"
+          ],
+          "lamellae_spacing": [
+            "crowded"
+          ],
+          "annulus_type": [
+            "double",
+            "fragile/floccose"
+          ],
+          "annulus_position": [
+            "superior"
+          ],
+          "odor": [
+            "none",
+            "of decay/carrion",
+            "other",
+            "sweet/nauseous"
+          ],
+          "spot_tests_other": [
+            "laccase -",
+            "tyrosinase -"
+          ],
+          "region": [
+            "Europe",
+            "North America"
+          ],
+          "clamps": [
+            "present"
+          ],
+          "uv_remnants_pileus": [
+            "conical/pyramidal warts",
+            "patches"
+          ],
+          "uv_tissue": [
+            "abundant inflated cells"
+          ],
+          "pileipellis_gelatinized": [
+            "True"
+          ],
+          "stipe_surface": [
+            "fibrillose",
+            "squamose"
+          ],
+          "basidia_spore_number": [
+            "4-spored"
+          ],
+          "toxicity": [
+            "reportedly edible"
+          ]
+        }
       },
       "max_support": 13
     },
@@ -1094,8 +1911,30 @@
       ],
       "status": "prior",
       "observed": {
-        "n_taxa": 0,
-        "states": {}
+        "n_taxa": 1,
+        "states": {
+          "subgenus": [
+            "Amanitina"
+          ],
+          "section": [
+            "Arenariae"
+          ],
+          "spore_amyloid": [
+            "inamyloid"
+          ],
+          "spore_shape": [
+            "broadly ellipsoid",
+            "ellipsoid",
+            "elongate"
+          ],
+          "host_family": [
+            "Myrtaceae",
+            "other"
+          ],
+          "region": [
+            "Australasia"
+          ]
+        }
       },
       "max_support": 8
     },

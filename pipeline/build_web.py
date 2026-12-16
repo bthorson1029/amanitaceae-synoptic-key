@@ -48,6 +48,7 @@ def assemble():
         "sections": load("sections.json"),   # editorial priors — see build_sections.py
         "release": load("release.json"),     # version + counts — see build_release.py
         "illustrations": load("illustrations.json"),   # drawn choices — see build_illustrations.py
+        "concepts": load("taxon_concepts.json"),  # editorial — see pipeline/concepts.py
     }
 
 

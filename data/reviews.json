@@ -61,6 +61,19 @@
       },
       "by": "Claude (draft, unreviewed)",
       "note": "Source: 'becoming striate (up to 3 mm)' on a 20–40 mm cap, i.e. well under 0.3R."
+    },
+    {
+      "taxon": "amanita_phalloides",
+      "character": "volva_form",
+      "decision": "accept",
+      "basis": {
+        "value": [
+          "saccate membranous",
+          "limbate collar"
+        ]
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "Source: 'as limbate volva ... membranous, persistent ... top of limb up 26 - 65 mm from base of bulb'. A field observer sees this as a sac on the bulb; keeping both states means neither answer excludes A. phalloides. Alternative: decide that 'limbate collar' is reserved for low rims and correct to saccate only."
     }
   ]
 }

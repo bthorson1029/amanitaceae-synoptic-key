@@ -30,7 +30,7 @@ import review  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 
-DATASET_VERSION = "0.2.0"
+DATASET_VERSION = "0.2.1"
 RELEASED = "2026-12-16"
 SOURCE = "https://dikarya.us/amanitaceae/"
 # A taxon has usable field data when at least this many of the eight field characters hold a

@@ -1,6 +1,11 @@
 {
   "conflicts": [
     {
+      "taxon": "amanita_phalloides",
+      "character": "volva_form",
+      "detail": "membranous 'limbate volva' coded as both saccate membranous and limbate collar; confirm how the vocabulary should map it"
+    },
+    {
       "taxon": "amanita_cokeri",
       "character": "pileus_striation",
       "detail": "margin 'nonsulcate' read as nonstriate; confirm"

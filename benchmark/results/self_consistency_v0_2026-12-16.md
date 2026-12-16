@@ -9,7 +9,7 @@ Where a description codes several states for one character, the case selects all
 | | |
 |---|---|
 | Dataset version | `self_consistency_v0` |
-| App build | `web/amanita_key.html` sha256 `172c0b342f8b`, commit `f4763c5` |
+| App build | `web/amanita_key.html` sha256 `b74274c6cb0a`, commit `79a4291` |
 | Run date | 2026-12-16 |
 | Cases | 60 (30 in-key, 30 simulated out-of-scope by leave-one-out) |
 | Filtering | strict (no mismatch tolerance), all taxa (no completeness filter) |
@@ -29,21 +29,21 @@ Where a description codes several states for one character, the case selects all
 
 | Input | n section | Top-1 | Top-1 tied | Top-3 | Top-3 tied | n species | Retained | False elim. | Zero-support survivors | n out-of-scope | Definitive ID |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| field | 27 | 48% | 30% | 70% | 30% | 30 | 100% | 0% | 7% | 30 | 0% |
-| full | 27 | 48% | 15% | 78% | 19% | 30 | 100% | 0% | 3% | 30 | 10% |
+| field | 27 | 52% | 30% | 70% | 30% | 30 | 100% | 0% | 7% | 30 | 0% |
+| full | 27 | 52% | 15% | 78% | 19% | 30 | 100% | 0% | 3% | 30 | 10% |
 | field_base_masked | 27 | 37% | 37% | 67% | 26% | 30 | 100% | 0% | 7% | 30 | 0% |
-| field_annulus_masked | 27 | 41% | 26% | 70% | 26% | 30 | 100% | 0% | 7% | 30 | 0% |
+| field_annulus_masked | 27 | 44% | 26% | 70% | 26% | 30 | 100% | 0% | 7% | 30 | 0% |
 
 ## Missing-data robustness (vs. field input)
 
 | Mask | cases with a masked trait | Δ top-1 | Δ top-3 | Δ retention | top-1 changed |
 |---|---|---|---|---|---|
-| field_base_masked | 21 | -11 pts | -4 pts | +0 pts | sc-amanita_phalloides, sc-amanita_grauiana, sc-amanita_sagittaria, sc-amanita_onusta, sc-amanita_flavoconia |
+| field_base_masked | 21 | -15 pts | -4 pts | +0 pts | sc-amanita_grauiana, sc-amanita_sagittaria, sc-amanita_onusta, sc-amanita_flavoconia |
 | field_annulus_masked | 22 | -7 pts | +0 pts | +0 pts | sc-amanita_cokeri, sc-amanita_crocea, sc-amanita_ceciliae, sc-amanita_onusta |
 
 ## Efficiency
 
-Median answers to a sole correct section lead: **3**, over the 15 of 27 cases that reach one. Never reached (12): sc-amanita_phalloides, sc-amanita_vaginata, sc-amanita_gemmata, sc-amanita_umbrinella, sc-amanita_hemibapha, sc-amanita_arenaria, sc-amanita_bisporigera, sc-amanita_virosa, sc-amanita_abrupta, sc-amanita_strobiliformis, sc-amanita_ravenelii, sc-amanita_thiersii.
+Median answers to a sole correct section lead: **3.0**, over the 16 of 27 cases that reach one. Never reached (11): sc-amanita_vaginata, sc-amanita_gemmata, sc-amanita_umbrinella, sc-amanita_hemibapha, sc-amanita_arenaria, sc-amanita_bisporigera, sc-amanita_virosa, sc-amanita_abrupta, sc-amanita_strobiliformis, sc-amanita_ravenelii, sc-amanita_thiersii.
 
 ## By reference section
 
@@ -56,7 +56,7 @@ Median answers to a sole correct section lead: **3**, over the 15 of 27 cases th
 | Arenariae | 1 | **thin** | 0% | 0% | 0% | 100% |
 | Caesareae | 3 | **thin** | 67% | 67% | 67% | 100% |
 | Lepidella | 2 | **thin** | 0% | 100% | 0% | 100% |
-| Phalloideae | 3 | **thin** | 0% | 33% | 0% | 100% |
+| Phalloideae | 3 | **thin** | 33% | 33% | 33% | 100% |
 | Roanokenses | 3 | **thin** | 33% | 67% | 33% | 100% |
 | Strobiliformes | 2 | **thin** | 0% | 50% | 0% | 100% |
 | Vaginatae | 3 | **thin** | 67% | 67% | 67% | 100% |
@@ -66,7 +66,7 @@ Median answers to a sole correct section lead: **3**, over the 15 of 27 cases th
 
 | Group | n | thin | Field top-1 | Field top-3 | Full top-1 | Field retained |
 |---|---|---|---|---|---|---|
-| description-derived | 30 |  | 48% | 70% | 48% | 100% |
+| description-derived | 30 |  | 52% | 70% | 52% | 100% |
 
 Thinly sampled (n < 5): (none), Amanita, Amarrendiae, Amidella, Arenariae, Caesareae, Lepidella, Phalloideae, Roanokenses, Strobiliformes, Vaginatae, Validae.
 
@@ -74,9 +74,6 @@ Thinly sampled (n < 5): (none), Amanita, Amarrendiae, Amidella, Arenariae, Caesa
 
 | Case | Input | Class | Detail |
 |---|---|---|---|
-| sc-amanita_phalloides | field | source data or section profile | the reference taxon's own coded value contradicts its section's profile on: volva_form |
-| sc-amanita_phalloides | full | source data or section profile | the reference taxon's own coded value contradicts its section's profile on: volva_form |
-| sc-amanita_phalloides | field_annulus_masked | source data or section profile | the reference taxon's own coded value contradicts its section's profile on: volva_form |
 | sc-amanita_cokeri | field | source data or section profile | the reference taxon's own coded value contradicts its section's profile on: annulus_type |
 | sc-amanita_cokeri | full | source data or section profile | the reference taxon's own coded value contradicts its section's profile on: annulus_type |
 | sc-amanita_cokeri | field_base_masked | source data or section profile | the reference taxon's own coded value contradicts its section's profile on: annulus_type |

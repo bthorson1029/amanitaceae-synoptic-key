@@ -77,12 +77,14 @@
     },
     "volva_form": {
       "value": [
+        "saccate membranous",
         "limbate collar"
       ],
       "conf": "high",
       "src": "as limbate volva, white on exterior, white to yellow to concolorous with pileus (and then soemtimes similarly unevenly pigmented) on inner surface, me",
       "by": "keyword",
-      "loc": "stipe › universal veil"
+      "loc": "stipe › universal veil",
+      "flag": "vocab-review"
     },
     "uv_remnants_pileus": {
       "value": [

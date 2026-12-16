@@ -1,0 +1,137 @@
+{
+ "source": "https://dikarya.us/amanitaceae/",
+ "status": "PROPOSED — awaiting Bryce's approval (2026-12-16)",
+ "note": "30-taxon test crawl. Covers all eleven sections of Cui et al. 2018 plus Limacelloideae. Section = membership listed on the source's section page; the crawl reads the real placement from each page's breadcrumb.",
+ "taxa": [
+  {
+   "slug": "amanita-phalloides",
+   "section": "Phalloideae",
+   "note": "pilot"
+  },
+  {
+   "slug": "amanita-muscaria",
+   "section": "Amanita",
+   "note": "pilot"
+  },
+  {
+   "slug": "amanita-caesarea",
+   "section": "Caesareae",
+   "note": "pilot"
+  },
+  {
+   "slug": "amanita-cokeri",
+   "section": "Roanokenses",
+   "note": "pilot"
+  },
+  {
+   "slug": "amanita-vaginata",
+   "section": "Vaginatae",
+   "note": "pilot (stub on source; kept to test unknown-kept)"
+  },
+  {
+   "slug": "limacella-glioderma",
+   "section": null,
+   "note": "pilot (stub on source; kept to test unknown-kept)"
+  },
+  {
+   "slug": "amanita-pantherina",
+   "section": "Amanita"
+  },
+  {
+   "slug": "amanita-gemmata",
+   "section": "Amanita"
+  },
+  {
+   "slug": "amanita-grauiana",
+   "section": "Amarrendiae"
+  },
+  {
+   "slug": "amanita-umbrinella",
+   "section": "Amarrendiae"
+  },
+  {
+   "slug": "amanita-jacksonii",
+   "section": "Caesareae"
+  },
+  {
+   "slug": "amanita-hemibapha",
+   "section": "Caesareae"
+  },
+  {
+   "slug": "amanita-crocea",
+   "section": "Vaginatae"
+  },
+  {
+   "slug": "amanita-ceciliae",
+   "section": "Vaginatae"
+  },
+  {
+   "slug": "amanita-pseudovolvata",
+   "section": "Amidella"
+  },
+  {
+   "slug": "amanita-sagittaria",
+   "section": "Amidella"
+  },
+  {
+   "slug": "amanita-arenaria",
+   "section": "Arenariae",
+   "note": "no species in this section is 'detailed' on the source; best available"
+  },
+  {
+   "slug": "amanita-bisporigera",
+   "section": "Phalloideae"
+  },
+  {
+   "slug": "amanita-virosa",
+   "section": "Phalloideae"
+  },
+  {
+   "slug": "amanita-abrupta",
+   "section": "Roanokenses"
+  },
+  {
+   "slug": "amanita-onusta",
+   "section": "Roanokenses"
+  },
+  {
+   "slug": "amanita-strobiliformis",
+   "section": "Strobiliformes"
+  },
+  {
+   "slug": "amanita-ravenelii",
+   "section": "Strobiliformes"
+  },
+  {
+   "slug": "amanita-rubescens",
+   "section": "Validae"
+  },
+  {
+   "slug": "amanita-flavoconia",
+   "section": "Validae"
+  },
+  {
+   "slug": "amanita-thiersii",
+   "section": "Lepidella"
+  },
+  {
+   "slug": "amanita-vittadinii",
+   "section": "Lepidella"
+  },
+  {
+   "slug": "limacella-glischra",
+   "section": null,
+   "note": "Limacelloideae"
+  },
+  {
+   "slug": "zhuliangomyces-subillinitus",
+   "section": null,
+   "note": "Limacelloideae"
+  },
+  {
+   "slug": "amanita-porphyria",
+   "section": "Validae",
+   "note": "adds a third Validae taxon with a different veil"
+  }
+ ]
+}

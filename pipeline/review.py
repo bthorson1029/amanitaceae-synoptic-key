@@ -15,11 +15,15 @@ A decision (one entry of ``reviews`` in data/reviews.json):
     {
       "taxon": "amanita_caesarea",          # taxon id, as in taxa.json
       "character": "volva_form",            # character id, as in characters.json
-      "decision": "accept" | "correct" | "reject" | "confirm-missing",
+      "decision": "accept" | "correct" | "reject" | "confirm-missing" | "defer",
       "value": ["saccate membranous"],      # required for "correct"; must fit the vocabulary
-      "basis": {"value": [...]},            # the machine value you looked at (null if no cell)
+      "basis": {"value": [...],             # the machine value you looked at (null if no cell)
+                "source_sha": "1f2e…"},     # hash of the source passage you read (optional;
+                                            # the review queue fills it in, see source_sha())
       "reviewer": "Bryce", "date": "2026-12-16",
-      "note": "why — quote the source if it helps"
+      "note": "why — quote the source if it helps",   # required for correct/reject/defer
+      "refs": ["https://…", "Bas 1969: 412"],         # optional supporting references
+      "second_review": {"reviewer": "…", "date": "…", "note": "…"}   # optional, see below
     }
 
 What each decision does to the released matrix:
@@ -28,6 +32,18 @@ What each decision does to the released matrix:
     correct          value replaced; the machine value is kept under "machine" for audit
     reject           cell removed, so the taxon is *unknown* for it (never a false negative)
     confirm-missing  no cell; records that the source really is silent
+    defer            nothing changes; records why the cell cannot be decided yet (the note
+                     is required), so a deferral is documented rather than silently skipped
+
+A decision goes back to **needs-re-review** when what it was made against has changed:
+the machine now reads a different value than ``basis.value``, or the source passage now
+hashes differently from ``basis.source_sha``. A correction or rejection keeps its effect
+while it waits (a human value is safer than an unreviewed machine one); an accept, a
+confirm-missing or a deferral has no effect to keep.
+
+A correction that can newly exclude the taxon (it removes a machine state, flips a yes/no,
+or codes a cell the machine left empty) is marked as needing a second reviewer until
+``second_review`` is filled in. It is applied either way; the audit lists it separately.
 
 Proposals (``proposals`` in the same file) are suggestions that have NOT been reviewed. They
 are listed in the audit and the QA view but never change the released data.
@@ -38,7 +54,8 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
-DECISIONS = ("accept", "correct", "reject", "confirm-missing")
+DECISIONS = ("accept", "correct", "reject", "confirm-missing", "defer")
+NOTE_REQUIRED = ("correct", "reject", "defer")
 
 # States that are a *documented absence* — the source says the structure is not there.
 # They are real values (rule 2: we never write value:false for silence), but a coverage table
@@ -81,6 +98,44 @@ def load_reviews():
     return load("reviews.json", default={"reviews": [], "proposals": []})
 
 
+def load_passages():
+    return load("source_passages.json", "passages", default={"passages": {}})
+
+
+def cell_locs(cid, cell=None):
+    """The source locations a reviewer reads for one cell: where the character is normally
+    read from, plus wherever the machine actually found its value."""
+    locs = list(READ_FROM.get(cid, ()))
+    if cell and cell.get("loc") and cell["loc"] not in locs:
+        locs.append(cell["loc"])
+    return locs
+
+
+def cell_passages(taxon_passages, cid, cell=None):
+    """[(loc, text)] for one cell, in reading order; empty when the source says nothing."""
+    return [(loc, taxon_passages[loc]) for loc in cell_locs(cid, cell) if loc in taxon_passages]
+
+
+def source_sha(taxon_passages, cid, cell=None):
+    """Short hash of the passages behind a cell. Recorded with a decision; a different hash at
+    build time means the source changed under the reviewer, so the decision is re-opened."""
+    import hashlib
+    h = hashlib.sha256()
+    for loc, text in cell_passages(taxon_passages, cid, cell):
+        h.update(loc.encode() + b"\n" + text.encode() + b"\n")
+    return h.hexdigest()[:12]
+
+
+def can_newly_exclude(machine, value):
+    """True when replacing ``machine`` with ``value`` can exclude the taxon on some answer that
+    the machine value kept it for: a state removed, a yes/no flipped, or a cell created."""
+    if machine is None:
+        return True
+    if isinstance(machine, list):
+        return bool(set(machine) - set(value if isinstance(value, list) else [value]))
+    return machine != value
+
+
 def _norm(v):
     return sorted(v) if isinstance(v, list) else v
 
@@ -101,6 +156,15 @@ def validate(reviews, vocab, taxa_ids):
         for k in ("reviewer", "date"):
             if not r.get(k):
                 errs.append(f"{where}: '{k}' is required")
+        if r.get("decision") in NOTE_REQUIRED and not str(r.get("note", "")).strip():
+            errs.append(f"{where}: '{r['decision']}' needs a note giving the reason")
+        if "refs" in r and not (isinstance(r["refs"], list) and all(isinstance(x, str) for x in r["refs"])):
+            errs.append(f"{where}: 'refs' must be a list of strings")
+        sr = r.get("second_review")
+        if sr is not None and not (isinstance(sr, dict) and sr.get("reviewer") and sr.get("date")):
+            errs.append(f"{where}: 'second_review' needs a reviewer and a date")
+        if sr and sr.get("reviewer") == r.get("reviewer"):
+            errs.append(f"{where}: the second reviewer must be someone other than the first")
         key = (r.get("taxon"), r.get("character"))
         if key in seen:
             errs.append(f"{where}: more than one decision for this cell")
@@ -124,21 +188,33 @@ def validate(reviews, vocab, taxa_ids):
         raise SystemExit("data/reviews.json is invalid:\n  " + "\n  ".join(errs))
 
 
-def apply(matrix, reviews):
-    """Return (released matrix, {(taxon, char): review record}). Does not modify ``matrix``."""
+def apply(matrix, reviews, passages=None):
+    """Return (released matrix, {(taxon, char): review record}). Does not modify ``matrix``.
+
+    ``passages`` (data/source_passages.json › passages) enables the source-change check; a
+    decision without ``basis.source_sha`` is only checked against the machine value.
+    """
     out = copy.deepcopy(matrix)
     status = {}
     for r in reviews.get("reviews", []):
         tid, cid = r["taxon"], r["character"]
         cell = out.get(tid, {}).get(cid)
         machine = cell["value"] if cell else None
-        basis = (r.get("basis") or {}).get("value")
+        basis = r.get("basis") or {}
         rec = {"status": None, "decision": r["decision"], "reviewer": r["reviewer"],
                "date": r["date"], "note": r.get("note", "")}
-        changed = _norm(machine) != _norm(basis)
+        for k in ("value", "refs", "second_review"):
+            if k in r:
+                rec[k] = r[k]
+        stale = []
+        if _norm(machine) != _norm(basis.get("value")):
+            stale.append("machine value changed")
+        if basis.get("source_sha") and passages is not None \
+                and source_sha(passages.get(tid, {}), cid, matrix.get(tid, {}).get(cid)) != basis["source_sha"]:
+            stale.append("source passage changed")
         d = r["decision"]
         if d == "accept":
-            rec["status"] = "needs-re-review" if changed else "accepted"
+            rec["status"] = "accepted"
         elif d == "correct":
             new = dict(cell) if cell else {"conf": "high", "src": "", "by": "reviewer"}
             new["value"] = r["value"]
@@ -146,15 +222,21 @@ def apply(matrix, reviews):
             new["machine"] = {"value": machine, "by": cell["by"], "flag": cell.get("flag")} if cell else None
             out.setdefault(tid, {})[cid] = new
             rec["status"] = "corrected"
-            if changed:
-                rec["stale_basis"] = True   # the machine now reads something else; re-check
+            if can_newly_exclude(machine, r["value"]):
+                rec["second_review"] = r.get("second_review") or "needed"
         elif d == "reject":
             out.get(tid, {}).pop(cid, None)
             rec["status"] = "rejected"
-            if changed:
-                rec["stale_basis"] = True
         elif d == "confirm-missing":
-            rec["status"] = "needs-re-review" if cell else "confirmed-missing"
+            rec["status"] = "confirmed-missing"
+            if cell:
+                stale.append("the machine now codes a value")
+        elif d == "defer":
+            rec["status"] = "deferred"
+        if stale:
+            rec["status"] = "needs-re-review"
+            rec["stale"] = stale
+            rec["stale_basis"] = True
         if cid in out.get(tid, {}):
             out[tid][cid]["review"] = {k: rec[k] for k in ("status", "reviewer", "date", "note")
                                        if rec.get(k)}
@@ -212,7 +294,7 @@ def audit(matrix, released, review_status, taxa, conflicts, chars, proposals=())
                 row["review"] = rv
             if (t["id"], cid) in props:
                 p = props[(t["id"], cid)]
-                row["proposal"] = {k: p[k] for k in ("decision", "value", "note", "by") if k in p}
+                row["proposal"] = {k: p[k] for k in ("decision", "value", "note", "by", "depends_on") if k in p}
             rows.append(row)
     return rows
 
@@ -223,4 +305,5 @@ def usable(row):
         return True
     if row["review_status"] in ("rejected", "needs-re-review"):
         return False
+    # unreviewed, deferred or confirmed-missing: the machine reading decides
     return row["machine_status"] in ("documented", "documented-absent")

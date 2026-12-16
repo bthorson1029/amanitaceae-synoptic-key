@@ -185,9 +185,11 @@ data/
 scraper/
   scrape.py            # dikarya.us mirror -> cache/records.json  (index / sections / crawl)
 pipeline/
-  extract.py           # cache/records.json -> matrix.json, taxa.json, conflicts.json  (machine coding)
+  extract.py           # cache/records.json -> matrix.json, taxa.json, conflicts.json, source_passages.json
   review.py            # applies data/reviews.json on top of the machine coding; audit rules
   build_release.py     # release.json, field_audit.json, FIELD_COVERAGE.md, index.html
+  build_review_queue.py # review_queue.json, web/review_queue.html, REVIEW_QUEUE.md (pilot audit)
+  merge_reviews.py     # records an export from the review queue into data/reviews.json
   test_coders.py       # regression tests for the parser and every coder (no network)
   build_characters.py  # emits characters.json + vocab.json   (edit the vocabulary + tiers here)
   build_sections.py    # emits sections.json                   (section priors + Simple questions)
@@ -198,6 +200,8 @@ web/
   app.template.html    # the app (vanilla JS, no build step); data goes in at one placeholder
   index.template.html  # the landing page; counts filled in from release.json
   amanita_key.html     # BUILT prototype — open this in a browser
+  review.template.html # the reviewer's queue page; the queue goes in at one placeholder
+  review_queue.html    # BUILT review queue — open this to review the field cells
 tests/
   fixtures/            # trimmed real source pages used by test_coders.py
   check_build.py       # fails if sections.json, illustrations.json or amanita_key.html is stale
@@ -275,6 +279,7 @@ python3 pipeline/build_characters.py   # vocabulary + tiers  -> characters.json,
 python3 pipeline/build_sections.py     # section priors + Simple questions -> sections.json
 python3 pipeline/build_illustrations.py # drawn choices -> illustrations.json
 python3 pipeline/build_release.py      # release.json, field_audit.json, FIELD_COVERAGE.md, index.html
+python3 pipeline/build_review_queue.py # review_queue.json, web/review_queue.html, REVIEW_QUEUE.md
 python3 pipeline/build_web.py          # -> web/amanita_key.html
 python3 tests/check_build.py           # confirm the committed build matches its sources
 python3 tests/verify_ui.py             # headless checks (pip install playwright; playwright install chromium)
@@ -301,7 +306,7 @@ python3 scraper/scrape.py sections     # adds each name's section from the 11 se
 python3 scraper/scrape.py crawl        # data/taxa_seed.json -> cache/records.json (5 s/page)
 python3 pipeline/extract.py            # cache -> matrix.json / taxa.json / conflicts.json
 python3 pipeline/test_coders.py        # run after any change to extract.py or scrape.py
-python3 pipeline/build_sections.py && python3 pipeline/build_illustrations.py && python3 pipeline/build_release.py && python3 pipeline/build_web.py
+python3 pipeline/build_sections.py && python3 pipeline/build_illustrations.py && python3 pipeline/build_release.py && python3 pipeline/build_review_queue.py && python3 pipeline/build_web.py
 python3 tests/check_build.py
 ```
 
@@ -382,22 +387,55 @@ Reviewer decisions live in `data/reviews.json`, separate from the machine coding
 reviews, and the build applies them on top, so **a clean rebuild reproduces every
 correction**. `pipeline/test_coders.py` checks that (`corrections_survive_a_clean_rebuild`).
 
-To review a cell, open `FIELD_COVERAGE.md` or the app's *QA / coding* tab, read the source
-snippet, and add one entry to `reviews`:
+**The review queue (pilot audit).** Open `web/review_queue.html` (on the live site:
+`/web/review_queue.html`). It lists all 240 field cells in the order to take them:
+
+1. conflicting cells, 2. cells whose source has text but nothing was coded,
+3. high-impact exclusions (a coded value that would exclude the taxon on its own section's
+   typical answer, a flagged value, or one a hand-written draft questions),
+4. the remaining coded values, 5. gaps where the source page has no text at all.
+
+Each cell shows the taxon, the character, the full source passage and where it sits in the
+description, the machine value with its confidence and coder, any flag or conflict, earlier
+decisions, and a **draft**. Drafts are suggestions and change nothing: some are written by
+hand with a rationale, the quoted source words and references (in `proposals` in
+`reviews.json`); the rest come from rules (accept a clean reading, confirm an empty source).
+Pick *accept*, *correct* (with a value from the vocabulary), *reject*, *confirm missing* or
+*defer* (with the reason), add a rationale and references, and save. Choices stay in the
+browser until you **Export decisions**, then record them:
+
+```bash
+python3 pipeline/merge_reviews.py ~/Downloads/reviews-0.2.1-2026-12-20.json
+python3 pipeline/build_release.py && python3 pipeline/build_review_queue.py && python3 pipeline/build_web.py
+```
+
+`merge_reviews.py` validates everything before writing, replaces a changed decision (the old
+one moves to `history`) and drops the answered drafts. `REVIEW_QUEUE.md` then shows coverage
+by character and section before and after review, with confirmed values, confirmed gaps,
+rejections and deferrals counted separately.
+
+A decision can also be written by hand, as one entry of `reviews`:
 
 ```jsonc
 { "taxon": "amanita_jacksonii", "character": "volva_form",
-  "decision": "accept",                      // accept | correct | reject | confirm-missing
-  "basis": {"value": ["saccate membranous"]},   // the machine value you looked at
-  "reviewer": "Bryce", "date": "2026-12-20", "note": "matches the source" }
+  "decision": "accept",              // accept | correct | reject | confirm-missing | defer
+  "basis": {"value": ["saccate membranous"],   // the machine value you looked at
+            "source_sha": "…"},                // the passage hash (the queue fills this in)
+  "reviewer": "Bryce", "date": "2026-12-20", "note": "matches the source",
+  "refs": ["https://dikarya.us/amanitaceae/pages/amanita-jacksonii/"] }
 ```
 
 `correct` also needs a `value` from the vocabulary; `reject` removes the value (the taxon
-becomes *unknown* for that character, never a false negative). If a later crawl reads a
-different value from the one in `basis`, an `accept` is shown as **needs-re-review** rather
-than applied blindly. Entries under `proposals` are suggestions that have not been reviewed;
-they are listed in the coverage report and change nothing. Then run `build_release.py` and
-`build_web.py`; the build fails with a clear message on an unknown taxon, character or state.
+becomes *unknown* for that character, never a false negative); `correct`, `reject` and
+`defer` need a note. **Source changes reopen decisions:** if a later crawl reads a different
+value from the one in `basis`, or the source passage no longer hashes to `basis.source_sha`,
+the decision shows as **needs-re-review** (a correction or rejection keeps its effect while it
+waits). A correction that can newly exclude a taxon (it removes a state, flips a yes/no or
+codes an empty cell) is listed as needing a second reviewer until `second_review` names one;
+the first reviewer cannot be their own second. The build fails with a clear message on an
+unknown taxon, character or state. `python3 tests/test_review_queue.py` checks the whole loop
+on a copy of the data: two rebuilds are byte-identical, an edited source passage flags exactly
+the decisions read from it, and re-merging an export changes nothing.
 
 ---
 

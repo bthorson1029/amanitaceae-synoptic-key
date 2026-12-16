@@ -39,8 +39,9 @@
       ],
       "proposal": {
         "decision": "accept",
-        "note": "Source: 'as limbate volva ... membranous, persistent ... top of limb up 26 - 65 mm from base of bulb'. A field observer sees this as a sac on the bulb; keeping both states means neither answer excludes A. phalloides. Alternative: decide that 'limbate collar' is reserved for low rims and correct to saccate only.",
-        "by": "Claude (draft, unreviewed)"
+        "note": "Source: a membranous, persistent limbate volva whose limb reaches 26–65 mm up from the bulb base. In the field that reads as a sac on the bulb. Keeping both states means neither answer excludes the death cap (the 0.2.1 benchmark fix).",
+        "by": "Claude (draft, unreviewed)",
+        "depends_on": "collar-type volva vocabulary (open question: how 'limbate' and collar-like volvas map)"
       }
     },
     {
@@ -226,7 +227,12 @@
       "section": "Amanita",
       "machine_status": "missing-not-coded",
       "review_status": "unreviewed",
-      "value": null
+      "value": null,
+      "proposal": {
+        "decision": "confirm-missing",
+        "note": "The context passages give colour but not a cut/bruise reaction. Browning in larva tunnels is insect damage, not a bruising reaction. The source is silent on this character.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_muscaria",
@@ -338,7 +344,12 @@
       "section": "Caesareae",
       "machine_status": "missing-not-coded",
       "review_status": "unreviewed",
-      "value": null
+      "value": null,
+      "proposal": {
+        "decision": "confirm-missing",
+        "note": "Colour of the flesh only; nothing about change on cutting or bruising. Confirm missing.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_caesarea",
@@ -424,7 +435,7 @@
       ],
       "proposal": {
         "decision": "accept",
-        "note": "Source margin reads 'nonsulcate'/'non-sulcate'; for this section that is the usual way of saying the margin is not striate. Accept nonstriate unless you know of striate material.",
+        "note": "Source margin reads 'nonsulcate'. In this section that is the usual way of saying the margin is not striate. Accept nonstriate unless you know of striate material.",
         "by": "Claude (draft, unreviewed)"
       }
     },
@@ -695,7 +706,17 @@
       "flag": "vocab-review",
       "conflicts": [
         "generic 'warts' with no conical/pyramidal qualifier; no generic-warts state in vocab"
-      ]
+      ],
+      "proposal": {
+        "decision": "correct",
+        "value": [
+          "patches",
+          "floccose"
+        ],
+        "note": "The cap carries many small warts (floccose, verruculose). Under the current vocabulary the help text treats fly-agaric spots as 'warts/patches', so the closest field answer is 'patches'. The machine coded only 'floccose', which would exclude A. pantherina for anyone who answers 'patches'. Correction only widens the cell, so no exclusion is added.",
+        "by": "Claude (draft, unreviewed)",
+        "depends_on": "cap-warts vocabulary (open question: add a generic 'warts' state?)"
+      }
     },
     {
       "taxon": "amanita_pantherina",
@@ -708,7 +729,12 @@
       "conf": "high",
       "by": "keyword",
       "loc": "stipe › bulb",
-      "src": "up to 21± mm long, ovoid to subfusiform;"
+      "src": "up to 21± mm long, ovoid to subfusiform;",
+      "proposal": {
+        "decision": "accept",
+        "note": "'Ovoid to subfusiform' was coded globose/subglobose. Ovoid is close to subglobose; subfusiform is not, so this is a weak match. Accept, or reject if you think observers would call it fusiform.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_pantherina",
@@ -849,7 +875,17 @@
       "conf": "type",
       "by": "keyword",
       "loc": "stipe › universal veil",
-      "src": "as scattered warts near stipe base, “poorly developed,” as warts (Garrido 1988: fig. 77) or as brief weak limb (Garrido 1988: fig. 78)."
+      "src": "as scattered warts near stipe base, “poorly developed,” as warts (Garrido 1988: fig. 77) or as brief weak limb (Garrido 1988: fig. 78).",
+      "proposal": {
+        "decision": "correct",
+        "value": [
+          "friable-floccose patches/warts",
+          "limbate collar"
+        ],
+        "note": "The source says 'warts … or brief weak limb'. The machine kept only the limb. Add the warts so the taxon is not excluded for 'patches/warts'. This only widens the cell.",
+        "by": "Claude (draft, unreviewed)",
+        "depends_on": "collar-type volva vocabulary (open question: how 'limbate' and collar-like volvas map)"
+      }
     },
     {
       "taxon": "amanita_grauiana",
@@ -869,7 +905,7 @@
       ],
       "proposal": {
         "decision": "accept",
-        "note": "Source: 'short striate, extending slightly beyond ends of lamellae' — short, though no R-fraction is given.",
+        "note": "'Short striate' is stated outright; only the R-fraction is missing. Accept short-striate.",
         "by": "Claude (draft, unreviewed)"
       }
     },
@@ -899,7 +935,12 @@
       "value": null,
       "conflicts": [
         "a basal bulb is described but no shape word was found"
-      ]
+      ],
+      "proposal": {
+        "decision": "reject",
+        "note": "The base is 'only slightly broader than stipe'. That is not a bulb shape, and calling it 'none' would exclude the taxon for observers who call it a slight swelling. Leave unknown.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_grauiana",
@@ -907,7 +948,12 @@
       "section": "Amarrendiae",
       "machine_status": "missing-not-coded",
       "review_status": "unreviewed",
-      "value": null
+      "value": null,
+      "proposal": {
+        "decision": "confirm-missing",
+        "note": "Colour only ('white'); no cut/bruise reaction stated. Confirm missing.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_grauiana",
@@ -920,7 +966,12 @@
       "conf": "type",
       "by": "keyword",
       "loc": "pileus › margin",
-      "src": "short striate, extending slightly beyond ends of lamellae (Garrido 1988: fig. 77), not truly appendiculate, but sometimes bearing parts of partial and"
+      "src": "short striate, extending slightly beyond ends of lamellae (Garrido 1988: fig. 77), not truly appendiculate, but sometimes bearing parts of partial and",
+      "proposal": {
+        "decision": "reject",
+        "note": "'Not truly appendiculate, but sometimes bearing parts of veils' supports neither yes nor no firmly. Rejecting leaves it unknown.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_grauiana",
@@ -952,7 +1003,12 @@
       "conf": "type",
       "by": "keyword (stipe › partial veil)",
       "loc": "stipe › partial veil",
-      "src": "membranous, ample, white or rather sordid, lightly striate, persistent; \"median to distant, slight to ample\", striate above, \"soon disappearing\";"
+      "src": "membranous, ample, white or rather sordid, lightly striate, persistent; \"median to distant, slight to ample\", striate above, \"soon disappearing\";",
+      "proposal": {
+        "decision": "accept",
+        "note": "Membranous and persistent in the main description. The protolog quote adds 'soon disappearing', so a missing ring on old material is possible. Accept the skirt; note the conflict.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_umbrinella",
@@ -1005,7 +1061,13 @@
       "flag": "vocab-review",
       "conflicts": [
         "generic 'warts' with no conical/pyramidal qualifier; no generic-warts state in vocab"
-      ]
+      ],
+      "proposal": {
+        "decision": "accept",
+        "note": "'Warts or patches'; the machine kept 'patches', which is the closest current state. Accept.",
+        "by": "Claude (draft, unreviewed)",
+        "depends_on": "cap-warts vocabulary (open question: add a generic 'warts' state?)"
+      }
     },
     {
       "taxon": "amanita_umbrinella",
@@ -1016,7 +1078,12 @@
       "value": null,
       "conflicts": [
         "a basal bulb is described but no shape word was found"
-      ]
+      ],
+      "proposal": {
+        "decision": "reject",
+        "note": "Only a width and 'occasionally pointed below', with no shape word. Pointed below could be napiform or fusiform. Leave unknown.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_umbrinella",
@@ -1024,7 +1091,12 @@
       "section": "Amarrendiae",
       "machine_status": "missing-not-coded",
       "review_status": "unreviewed",
-      "value": null
+      "value": null,
+      "proposal": {
+        "decision": "confirm-missing",
+        "note": "Context 'not described'. Confirm missing.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_umbrinella",
@@ -1032,7 +1104,12 @@
       "section": "Amarrendiae",
       "machine_status": "missing-not-coded",
       "review_status": "unreviewed",
-      "value": null
+      "value": null,
+      "proposal": {
+        "decision": "confirm-missing",
+        "note": "The margin passage says only 'briefly striate' and 'not described'; nothing about hanging veil fragments. Confirm missing.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_umbrinella",
@@ -1085,7 +1162,15 @@
       "conf": "high",
       "by": "keyword",
       "loc": "stipe › universal veil",
-      "src": "as saccate volva, often with two lobes, white, soft, cottony on exterior, rather tough, top of limb reaching 43 - 70 mm from stipe base, 26- - 30+ mm "
+      "src": "as saccate volva, often with two lobes, white, soft, cottony on exterior, rather tough, top of limb reaching 43 - 70 mm from stipe base, 26- - 30+ mm ",
+      "proposal": {
+        "decision": "correct",
+        "value": [
+          "saccate membranous"
+        ],
+        "note": "A thick saccate volva. 'Cottony on exterior' describes the sac's surface, not friable patches, so drop 'friable-floccose patches/warts'. This removes a state, so it can newly exclude A. jacksonii (for 'patches/warts') and needs a second reviewer.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_jacksonii",
@@ -1279,7 +1364,12 @@
       "conf": "high",
       "by": "keyword",
       "loc": "pileus › margin",
-      "src": "striate (0.15 - 0.3R), nonappendiculate;"
+      "src": "striate (0.15 - 0.3R), nonappendiculate;",
+      "proposal": {
+        "decision": "accept",
+        "note": "0.15–0.3R sits on the 0.3R boundary between short and long. Grisettes are normally described as long-striate, and the coder's rule (upper value ≥ 0.3R) gives long. Accept, but this is a borderline cell.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_crocea",
@@ -1383,7 +1473,12 @@
       "conf": "type",
       "by": "keyword",
       "loc": "stipe › universal veil",
-      "src": "thick, mouse-colored, at length splitting irregularly \"from slight prominence\" at base of stem [i.e., leaving cupulate volva—ed.], \"by no means vagina"
+      "src": "thick, mouse-colored, at length splitting irregularly \"from slight prominence\" at base of stem [i.e., leaving cupulate volva—ed.], \"by no means vagina",
+      "proposal": {
+        "decision": "reject",
+        "note": "The machine coded a sac, but the passage says the volva is 'by no means vaginate [i.e., not saccate]': thick, splitting irregularly, leaving a cupulate base. No single state fits. Rejecting leaves the cell unknown, which removes exclusions and so needs no second reviewer. If you know the friable gray rings on the stipe base from your own material, correct to 'friable-floccose patches/warts' instead.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_ceciliae",
@@ -1419,7 +1514,18 @@
       "flag": "vocab-review",
       "conflicts": [
         "generic 'warts' with no conical/pyramidal qualifier; no generic-warts state in vocab"
-      ]
+      ],
+      "proposal": {
+        "decision": "correct",
+        "value": [
+          "patches",
+          "conical/pyramidal warts",
+          "absent"
+        ],
+        "note": "The source names three forms: absent, flat patches or warts, and warts with an acute peak. Add 'conical/pyramidal warts' for the pointed warts. This widens the cell, so no exclusion is added.",
+        "by": "Claude (draft, unreviewed)",
+        "depends_on": "cap-warts vocabulary (open question: add a generic 'warts' state?)"
+      }
     },
     {
       "taxon": "amanita_ceciliae",
@@ -1465,7 +1571,12 @@
       "conf": "high",
       "by": "keyword",
       "loc": "pileus",
-      "src": "from protolog: 76 - 102 mm wide, dingy yellow [at first —ed.], at first semiellipsoid, then campanulate and obtuse;"
+      "src": "from protolog: 76 - 102 mm wide, dingy yellow [at first —ed.], at first semiellipsoid, then campanulate and obtuse;",
+      "proposal": {
+        "decision": "reject",
+        "note": "The only cap colour in the source is the protolog's young colour ('dingy yellow [at first]'). Coding 'yellow' alone would exclude A. ceciliae for anyone describing a mature cap. Leave unknown until a mature colour is sourced.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_pseudovolvata",
@@ -1604,7 +1715,12 @@
       "conf": "high",
       "by": "keyword",
       "loc": "stipe › context",
-      "src": "…der, no data on color in larva tunnels; exannulate, but in early development with fugacious zone of compressed flocculose material or with deciduous s"
+      "src": "…der, no data on color in larva tunnels; exannulate, but in early development with fugacious zone of compressed flocculose material or with deciduous s",
+      "proposal": {
+        "decision": "accept",
+        "note": "'Not found in material examined' is weaker than 'absent', but the stipe context adds 'exannulate, but in early development with fugacious zone'. Mature material has no ring. Accept absent.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_sagittaria",
@@ -1634,7 +1750,12 @@
       "conf": "high",
       "by": "keyword",
       "loc": "pileus › margin",
-      "src": "nonstriate at first, becoming short striate in age, decurved, appendiculate with small, concolorous, fibrillose to submembranous flakes;"
+      "src": "nonstriate at first, becoming short striate in age, decurved, appendiculate with small, concolorous, fibrillose to submembranous flakes;",
+      "proposal": {
+        "decision": "reject",
+        "note": "The source gives two states joined by 'or' / 'becoming', and this character takes only one state. Coding either one would exclude the taxon for observers who see the other, so the draft rejects the machine value and leaves the cell unknown (missing data never excludes). A. sagittaria is one of the three leave-one-out regression cases, so this cell matters to the item-1 work.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_sagittaria",
@@ -1820,7 +1941,12 @@
       "section": "Phalloideae",
       "machine_status": "missing-not-coded",
       "review_status": "unreviewed",
-      "value": null
+      "value": null,
+      "proposal": {
+        "decision": "confirm-missing",
+        "note": "The only context text is microscopic. The page has no macroscopic description (it covers a mixture of taxa). Confirm missing; this gap needs a better source, not review.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_bisporigera",
@@ -1991,7 +2117,12 @@
       "by": "keyword",
       "loc": "stipe › context",
       "src": "…hite, unchanging when cut or bruised or yellowing in tissue of central cylinder, solid or firmly stuffed, occasionally with lacuna in upper part, with",
-      "flag": "review"
+      "flag": "review",
+      "proposal": {
+        "decision": "reject",
+        "note": "The source gives two states joined by 'or' / 'becoming', and this character takes only one state. Coding either one would exclude the taxon for observers who see the other, so the draft rejects the machine value and leaves the cell unknown (missing data never excludes). The pileus is 'unchanging'; the stipe is 'unchanging … or yellowing' in the central cylinder.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_abrupta",
@@ -2045,7 +2176,17 @@
       "value": null,
       "conflicts": [
         "generic 'warts' on stipe base; no generic-warts state in vocab"
-      ]
+      ],
+      "proposal": {
+        "decision": "correct",
+        "value": [
+          "friable-floccose patches/warts",
+          "circumscissile ring-zones"
+        ],
+        "note": "Warts or recurved scales on the lower stipe and bulb top, 'in circles or scattered'. Scattered warts fit 'friable-floccose patches/warts' (the volva vocabulary already includes generic warts), and 'in circles' fits ring-zones. This creates a cell, so it needs a second reviewer.",
+        "by": "Claude (draft, unreviewed)",
+        "depends_on": "cap-warts vocabulary (open question: add a generic 'warts' state?)"
+      }
     },
     {
       "taxon": "amanita_onusta",
@@ -2065,7 +2206,7 @@
       ],
       "proposal": {
         "decision": "accept",
-        "note": "Source margin reads 'nonsulcate'/'non-sulcate'; for this section that is the usual way of saying the margin is not striate. Accept nonstriate unless you know of striate material.",
+        "note": "Source margin reads 'nonsulcate'. In this section that is the usual way of saying the margin is not striate. Accept nonstriate unless you know of striate material.",
         "by": "Claude (draft, unreviewed)"
       }
     },
@@ -2107,7 +2248,12 @@
       "section": "Roanokenses",
       "machine_status": "missing-not-coded",
       "review_status": "unreviewed",
-      "value": null
+      "value": null,
+      "proposal": {
+        "decision": "confirm-missing",
+        "note": "Pileus context 'not described'; stipe context gives colour only. Confirm missing.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_onusta",
@@ -2381,7 +2527,16 @@
       "value": null,
       "conflicts": [
         "generic 'warts' with no conical/pyramidal qualifier; no generic-warts state in vocab"
-      ]
+      ],
+      "proposal": {
+        "decision": "correct",
+        "value": [
+          "patches"
+        ],
+        "note": "Small irregular warts with no pointed form. The machine coded nothing, so the cell is unknown today. 'patches' is the closest current state. This creates a cell, so it can newly exclude A. rubescens (for 'pyramidal warts', 'powdery' or 'absent'), and it needs a second reviewer.",
+        "by": "Claude (draft, unreviewed)",
+        "depends_on": "cap-warts vocabulary (open question: add a generic 'warts' state?)"
+      }
     },
     {
       "taxon": "amanita_rubescens",
@@ -2501,7 +2656,17 @@
       "flag": "vocab-review",
       "conflicts": [
         "generic 'warts' with no conical/pyramidal qualifier; no generic-warts state in vocab"
-      ]
+      ],
+      "proposal": {
+        "decision": "correct",
+        "value": [
+          "patches",
+          "absent"
+        ],
+        "note": "Patches and warts, 'often absent or nearly so'. Add 'absent' so a bald cap (common in this species) does not exclude it. This only widens the cell.",
+        "by": "Claude (draft, unreviewed)",
+        "depends_on": "cap-warts vocabulary (open question: add a generic 'warts' state?)"
+      }
     },
     {
       "taxon": "amanita_flavoconia",
@@ -2611,7 +2776,7 @@
       ],
       "proposal": {
         "decision": "accept",
-        "note": "Source margin reads 'nonsulcate'/'non-sulcate'; for this section that is the usual way of saying the margin is not striate. Accept nonstriate unless you know of striate material.",
+        "note": "Source margin reads 'nonsulcate'. For a white Lepidella-type cap this means a smooth, unlined margin. Accept nonstriate unless you know of striate material.",
         "by": "Claude (draft, unreviewed)"
       }
     },
@@ -2643,7 +2808,12 @@
       "by": "keyword",
       "loc": "stipe › context",
       "src": "…ite, unchanging when cut or bruised (or yellowing except in central cylinder when reaction seen elsewhere in basidiome), stuffed to hollow, with centr",
-      "flag": "review"
+      "flag": "review",
+      "proposal": {
+        "decision": "reject",
+        "note": "The source gives two states joined by 'or' / 'becoming', and this character takes only one state. Coding either one would exclude the taxon for observers who see the other, so the draft rejects the machine value and leaves the cell unknown (missing data never excludes). The stipe flesh is 'unchanging … (or yellowing …)', and the cap surface bruises yellowish.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_thiersii",
@@ -2696,7 +2866,15 @@
       "section": "Lepidella",
       "machine_status": "missing-not-coded",
       "review_status": "unreviewed",
-      "value": null
+      "value": null,
+      "proposal": {
+        "decision": "correct",
+        "value": [
+          "friable-floccose patches/warts"
+        ],
+        "note": "The universal veil survives only as small bits on the tips of the stipe's recurved scales: friable remnants, no sac and no bulb (the bulb is 'lacking'). This creates a cell, so it needs a second reviewer.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_vittadinii",
@@ -2716,7 +2894,7 @@
       ],
       "proposal": {
         "decision": "accept",
-        "note": "Source margin reads 'nonsulcate'/'non-sulcate'; for this section that is the usual way of saying the margin is not striate. Accept nonstriate unless you know of striate material.",
+        "note": "Source margin reads 'non-sulcate'. Accept nonstriate unless you know of striate material.",
         "by": "Claude (draft, unreviewed)"
       }
     },
@@ -2763,7 +2941,12 @@
       "conf": "high",
       "by": "keyword",
       "loc": "stipe › context",
-      "src": "solid, white, unchanging or turning slightly yellowish [sometimes turning yellow-greenish accordin to Gilbert (see above)];"
+      "src": "solid, white, unchanging or turning slightly yellowish [sometimes turning yellow-greenish accordin to Gilbert (see above)];",
+      "proposal": {
+        "decision": "reject",
+        "note": "The source gives two states joined by 'or' / 'becoming', and this character takes only one state. Coding either one would exclude the taxon for observers who see the other, so the draft rejects the machine value and leaves the cell unknown (missing data never excludes).",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "amanita_vittadinii",
@@ -2873,7 +3056,12 @@
       "section": "Limacella",
       "machine_status": "missing-not-coded",
       "review_status": "unreviewed",
-      "value": null
+      "value": null,
+      "proposal": {
+        "decision": "confirm-missing",
+        "note": "The margin passage covers gluten, a 'marginal veil' continuous with the stipe gluten, and striation. Nothing says that fragments hang from the margin. Confirm missing rather than guess.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "limacella_glischra",
@@ -2898,7 +3086,12 @@
       "section": "Zhuliangomyces",
       "machine_status": "missing-not-coded",
       "review_status": "unreviewed",
-      "value": null
+      "value": null,
+      "proposal": {
+        "decision": "reject",
+        "note": "The stipe clause describes a 'hardly evident' glutinous collar, and the separate partial-veil field says 'absent'. No ring state fits a slime collar, and an observer could answer either 'absent' or 'fragile'. Leave unknown so neither answer excludes it.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "zhuliangomyces_subillinitus",
@@ -2906,7 +3099,12 @@
       "section": "Zhuliangomyces",
       "machine_status": "missing-not-coded",
       "review_status": "unreviewed",
-      "value": null
+      "value": null,
+      "proposal": {
+        "decision": "reject",
+        "note": "The universal veil is a gluten layer on the stipe, which no volva state describes. Leave unknown. If limacelloid taxa grow in the key, a 'glutinous' state may be worth adding.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "zhuliangomyces_subillinitus",
@@ -2926,7 +3124,7 @@
       ],
       "proposal": {
         "decision": "accept",
-        "note": "Source: 'becoming striate (up to 3 mm)' on a 20–40 mm cap, i.e. well under 0.3R.",
+        "note": "Striae up to 3 mm on a 20–40 mm cap is well under 0.3R, so short-striate. The same passage also says 'profusely striate', which describes density, not length.",
         "by": "Claude (draft, unreviewed)"
       }
     },
@@ -2936,7 +3134,12 @@
       "section": "Zhuliangomyces",
       "machine_status": "missing-not-coded",
       "review_status": "unreviewed",
-      "value": null
+      "value": null,
+      "proposal": {
+        "decision": "reject",
+        "note": "A colourless gluten layer. A field observer would probably call the cap bald and slimy, but 'absent' would be a guess. Leave unknown.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "zhuliangomyces_subillinitus",
@@ -2947,7 +3150,12 @@
       "value": null,
       "conflicts": [
         "a basal bulb is described but no shape word was found"
-      ]
+      ],
+      "proposal": {
+        "decision": "confirm-missing",
+        "note": "The bulb clause holds only the source's own unknown marker '??'. The source is silent; confirm missing.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "zhuliangomyces_subillinitus",
@@ -2955,7 +3163,12 @@
       "section": "Zhuliangomyces",
       "machine_status": "missing-not-coded",
       "review_status": "unreviewed",
-      "value": null
+      "value": null,
+      "proposal": {
+        "decision": "confirm-missing",
+        "note": "Colour only, plus the unknown marker '??'. Confirm missing.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "zhuliangomyces_subillinitus",
@@ -2963,7 +3176,12 @@
       "section": "Zhuliangomyces",
       "machine_status": "missing-not-coded",
       "review_status": "unreviewed",
-      "value": null
+      "value": null,
+      "proposal": {
+        "decision": "confirm-missing",
+        "note": "The margin passage covers striation only. Confirm missing.",
+        "by": "Claude (draft, unreviewed)"
+      }
     },
     {
       "taxon": "zhuliangomyces_subillinitus",

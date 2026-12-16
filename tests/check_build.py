@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fail if the committed build is out of sync with its sources.
 
-Regenerates data/sections.json, data/illustrations.json and web/amanita_key.html into a temp directory
+Regenerates data/sections.json, data/illustrations.json, web/amanita_key.html, the release files and
+the review queue into a temp directory
 and byte-compares them with the committed copies. Run before every commit that
 touches data/, pipeline/ or web/app.template.html:
 
@@ -43,8 +44,19 @@ with tempfile.TemporaryDirectory() as tmp:
         print(f"  {'ok  ' if same else 'STALE'} {rel}  <- pipeline/build_release.py")
         if not same:
             bad.append(rel)
+    # build_review_queue.py writes three files into a directory
+    q_dir = os.path.join(tmp, "queue")
+    os.mkdir(q_dir)
+    run("build_review_queue.py", q_dir)
+    for name, rel in (("review_queue.json", "data/review_queue.json"), ("review_queue.html", "web/review_queue.html"),
+                      ("REVIEW_QUEUE.md", "REVIEW_QUEUE.md")):
+        same = filecmp.cmp(os.path.join(q_dir, name), os.path.join(ROOT, rel), shallow=False)
+        print(f"  {'ok  ' if same else 'STALE'} {rel}  <- pipeline/build_review_queue.py")
+        if not same:
+            bad.append(rel)
     if bad:
         print("\nRe-run: python3 pipeline/build_sections.py && python3 pipeline/build_illustrations.py"
-              " && python3 pipeline/build_release.py && python3 pipeline/build_web.py")
+              " && python3 pipeline/build_release.py && python3 pipeline/build_review_queue.py"
+              " && python3 pipeline/build_web.py")
         sys.exit(1)
     print("build is in sync with its sources")

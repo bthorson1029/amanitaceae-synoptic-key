@@ -391,7 +391,8 @@ def rejected_cell_becomes_unknown():
     rec = synth({"stipe": "white; <i>universal veil</i> as limbate volva, white."})
     tid = extract.taxon_id(rec["slug"])
     rv = {"reviews": [{"taxon": tid, "character": "volva_form", "decision": "reject",
-                       "basis": {"value": ["limbate collar"]}, "reviewer": "t", "date": "2026-12-16"}]}
+                       "basis": {"value": ["limbate collar"]}, "reviewer": "t", "date": "2026-12-16",
+                       "note": "not supported by the source"}]}
     out, st = _rebuild(rec, rv)
     assert "volva_form" not in out[tid] and st[(tid, "volva_form")]["status"] == "rejected"
 
@@ -409,6 +410,68 @@ def invalid_review_fails_loudly():
         except SystemExit:
             continue
         raise AssertionError(f"accepted an invalid review: {bad}")
+
+
+def _rebuild_with_source(rec, reviews):
+    m, t, c = extract.code_all([rec], CHARS)
+    review.validate(reviews, VOCAB, {x["id"] for x in t})
+    passages = {extract.taxon_id(rec["slug"]): extract.passages(rec)}
+    return m, passages, review.apply(m, reviews, passages)
+
+
+@case
+def a_changed_source_passage_reopens_the_decision():
+    rec = synth({"stipe": "white; <i>universal veil</i> as saccate volva, membranous, white."})
+    tid = extract.taxon_id(rec["slug"])
+    m, passages, _ = _rebuild_with_source(rec, {"reviews": []})
+    sha = review.source_sha(passages[tid], "volva_form", m[tid]["volva_form"])
+    rv = {"reviews": [{"taxon": tid, "character": "volva_form", "decision": "accept",
+                       "basis": {"value": ["saccate membranous"], "source_sha": sha},
+                       "reviewer": "t", "date": "2026-12-16"}]}
+    _, _, (out, st) = _rebuild_with_source(rec, rv)
+    assert st[(tid, "volva_form")]["status"] == "accepted"
+    # same coded value, but the source wording under the decision has changed
+    edited = synth({"stipe": "white; <i>universal veil</i> as saccate volva, membranous, white to gray."})
+    _, _, (out, st) = _rebuild_with_source(edited, rv)
+    rec2 = st[(tid, "volva_form")]
+    assert rec2["status"] == "needs-re-review" and rec2["stale"] == ["source passage changed"], rec2
+
+
+@case
+def deferral_is_recorded_with_a_reason_and_changes_nothing():
+    rec = synth({"stipe": "white; <i>universal veil</i> as saccate volva, membranous, white."})
+    tid = extract.taxon_id(rec["slug"])
+    d = {"taxon": tid, "character": "volva_form", "decision": "defer", "reviewer": "t", "date": "2026-12-16",
+         "basis": {"value": ["saccate membranous"]}}
+    try:
+        _rebuild_with_source(rec, {"reviews": [d]})
+        raise AssertionError("a deferral without a reason was accepted")
+    except SystemExit:
+        pass
+    m, _, (out, st) = _rebuild_with_source(rec, {"reviews": [dict(d, note="waiting on vocabulary")]})
+    assert out[tid]["volva_form"]["value"] == m[tid]["volva_form"]["value"]
+    assert st[(tid, "volva_form")]["status"] == "deferred"
+
+
+@case
+def a_correction_that_can_exclude_needs_a_second_reviewer():
+    rec = synth({"stipe": "white; <i>universal veil</i> as limbate volva, white."})
+    tid = extract.taxon_id(rec["slug"])
+    base = {"taxon": tid, "character": "volva_form", "decision": "correct", "basis": {"value": ["limbate collar"]},
+            "reviewer": "t", "date": "2026-12-16", "note": "n"}
+    _, _, (_, st) = _rebuild_with_source(rec, {"reviews": [dict(base, value=["limbate collar", "saccate membranous"])]})
+    assert "second_review" not in st[(tid, "volva_form")]          # only widens: cannot exclude
+    _, _, (_, st) = _rebuild_with_source(rec, {"reviews": [dict(base, value=["saccate membranous"])]})
+    assert st[(tid, "volva_form")]["second_review"] == "needed"
+    sr = {"reviewer": "u", "date": "2026-12-17", "note": "agree"}
+    _, _, (_, st) = _rebuild_with_source(rec, {"reviews": [dict(base, value=["saccate membranous"], second_review=sr)]})
+    assert st[(tid, "volva_form")]["second_review"] == sr
+    try:
+        _rebuild_with_source(rec, {"reviews": [dict(base, value=["saccate membranous"],
+                                                    second_review=dict(sr, reviewer="t"))]})
+        raise AssertionError("the first reviewer was accepted as their own second reviewer")
+    except SystemExit:
+        pass
 
 
 def main():

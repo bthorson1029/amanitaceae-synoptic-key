@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<script type="application/json" id="cowork-artifact-meta">
+{
+  "name": "Amanita Synoptic Key",
+  "schemaVersion": 1,
+  "description": "Interactive synoptic (multi-access) key for Amanitaceae. Opens on a mode picker: a plain-English eight-question route that answers with the section and every candidate species in it, or the full 33-character key with microscopy, numeric ranges and per-cell provenance. Both routes share one engine — order-independent filtering, and missing data never eliminates.",
+  "mcpTools": [],
+  "mcpServerNames": []
+}
+</script>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amanitaceae — Interactive Synoptic Key (pilot)</title>
+<style>
+  :root{
+    --bg:#0f1210; --panel:#161b17; --panel2:#1d241e; --ink:#e8efe8; --muted:#9fb0a2;
+    --line:#2a332c; --accent:#7bd88f; --accent2:#4ea3ff; --warn:#e8b64a; --bad:#e8705a;
+    --type:#b79dff; --low:#7bbf5a; --high:#cfe0d0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header{padding:12px 18px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--panel)}
+  header h1{font-size:16px;margin:0;font-weight:600;letter-spacing:.2px}
+  header .sub{color:var(--muted);font-size:12.5px}
+  .tabs{margin-left:auto;display:flex;gap:6px}
+  .tabs button,.btn{background:var(--panel2);color:var(--ink);border:1px solid var(--line);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+  .tabs button.active{background:var(--accent);color:#08110a;border-color:var(--accent);font-weight:600}
+  .disclaimer{background:#2a1e14;color:#f0d9b8;border-bottom:1px solid #4a3a22;padding:7px 18px;font-size:12.5px}
+  .disclaimer b{color:#ffd591}
+  main{display:grid;grid-template-columns:360px 1fr;gap:0;height:calc(100vh - 96px)}
+  @media(max-width:820px){main{grid-template-columns:1fr;height:auto}}
+  .panel{overflow:auto;padding:14px 16px;border-right:1px solid var(--line)}
+  .results{overflow:auto;padding:14px 18px;background:#0c0f0d}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .count{font-size:22px;font-weight:700}
+  .count small{font-size:12px;color:var(--muted);font-weight:400}
+  .suggest{background:var(--panel2);border:1px dashed var(--accent2);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:13px;color:var(--ink)}
+  .suggest b{color:var(--accent2)}
+  .tierband{margin:0 0 10px}
+  .tierband>.th{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px;cursor:pointer;user-select:none}
+  .tierband>.th .rule{flex:1;height:1px;background:var(--line)}
+  .grp{margin-bottom:6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .grp>h3{margin:0;padding:9px 11px;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;background:var(--panel);user-select:none}
+  .grp>h3 .n{color:var(--muted);font-weight:400}
+  .grp .body{padding:4px 11px 10px}
+  .char{margin:9px 0}
+  .char .lab{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:4px}
+  .star{color:var(--warn)}
+  .secmark{color:var(--accent2);font-size:11px;cursor:help}
+  .help{color:var(--muted);cursor:help;border:1px solid var(--line);border-radius:50%;width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;font-size:10px}
+  .states{display:flex;flex-wrap:wrap;gap:5px}
+  .state{font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:var(--panel2);color:var(--muted)}
+  .state.on{background:var(--accent);color:#08110a;border-color:var(--accent);font-weight:600}
+  .num{display:flex;gap:6px;align-items:center}
+  .num input{width:64px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:4px 6px;font-size:13px}
+  .num .unit{color:var(--muted);font-size:12px}
+
+  /* ---- section-first results ---- */
+  .sec{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--panel);overflow:hidden}
+  .sec.fits{border-color:var(--accent);box-shadow:0 0 0 1px #7bd88f22}
+  .sec.partial{border-color:#4e6a55}
+  .sec.atypical{opacity:.62}
+  .sec.lead{box-shadow:0 0 0 1px #7bd88f55, 0 6px 22px #0006}
+  .sec>.hd{padding:11px 13px;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+  .sec .rank{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-top:2px}
+  .sec h3{margin:0;font-size:15px}
+  .sec h3 i{font-style:italic}
+  .sec .common{color:var(--muted);font-weight:400;font-size:12.5px}
+  .sec .gloss{color:var(--muted);font-size:12.5px;margin-top:3px;max-width:62ch}
+  .sec .right{margin-left:auto;text-align:right;min-width:120px}
+  .fitbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;display:flex;margin-top:6px}
+  .fitbar i{display:block;height:100%}
+  .fitbar i.s{background:var(--accent)} .fitbar i.c{background:var(--bad)}
+  .sec .body{padding:0 13px 12px;border-top:1px solid var(--line)}
+  .why-sec{font-size:12px;color:var(--muted);margin:8px 0 4px}
+  .why-sec .ok{color:var(--accent)} .why-sec .no{color:var(--bad)}
+  .danger{background:#2a1414;border:1px solid #6a3030;color:#ffc9c0;border-radius:8px;padding:7px 9px;font-size:12px;margin:8px 0}
+  .cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:8px}
+  .card{border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:var(--panel2);cursor:pointer;position:relative}
+  .card.kept{border-color:var(--warn)}
+  .card h4{margin:0 0 3px;font-size:14px;font-style:italic}
+  .card .meta{font-size:11.5px;color:var(--muted)}
+  .badge{display:inline-block;font-size:10px;padding:1px 6px;border-radius:10px;border:1px solid var(--line);color:var(--muted);margin-right:4px}
+  .badge.kept{color:var(--warn);border-color:var(--warn)}
+  .badge.ok{color:var(--accent);border-color:var(--accent)}
+  .meter{height:5px;background:var(--line);border-radius:3px;margin-top:7px;overflow:hidden}
+  .meter>i{display:block;height:100%;background:var(--accent)}
+  .excluded{opacity:.5}
+  .empty{font-size:12.5px;color:var(--muted);padding:8px 0}
+  .chip{display:inline-block;font-size:11px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:2px 8px;margin:2px 3px 2px 0;color:var(--muted)}
+  .chip b{color:var(--ink)}
+  .conf-type{color:var(--type)} .conf-high{color:var(--high)} .conf-low{color:var(--low)} .conf-med{color:var(--muted)}
+  .drawer{position:fixed;top:0;right:0;width:min(520px,92vw);height:100vh;background:var(--panel);border-left:1px solid var(--line);box-shadow:-8px 0 30px #0008;overflow:auto;padding:18px 20px;transform:translateX(100%);transition:.18s;z-index:20}
+  .drawer.open{transform:none}
+  .drawer h2{font-style:italic;margin:.2em 0}
+  .drawer .close{position:absolute;top:12px;right:14px}
+  .cellrow{border-top:1px solid var(--line);padding:8px 0;font-size:13px}
+  .cellrow .k{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+  .cellrow .src{color:var(--muted);font-size:11.5px;font-style:italic;margin-top:2px}
+  a{color:var(--accent2)}
+  table.qa{border-collapse:collapse;width:100%;font-size:12px}
+  table.qa th,table.qa td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+  table.qa th{position:sticky;top:0;background:var(--panel2)}
+  .flag{color:var(--bad);font-weight:700}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  select,input[type=text]{background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:4px 6px;font-size:13px}
+  .switch{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}
+  .hidden{display:none}
+  .why{font-size:11.5px;color:var(--bad);margin-top:5px}
+  .prior-note{font-size:11.5px;color:var(--muted);border-left:2px solid var(--line);padding-left:8px;margin:2px 0 12px}
+
+  /* ---- mode picker ---- */
+  .pickwrap{max-width:820px;margin:6vh auto 0;padding:0 16px}
+  .pickwrap h2{font-size:22px;margin:0 0 4px;font-weight:600}
+  .pickwrap .lede{color:var(--muted);font-size:14px;margin:0 0 22px;max-width:60ch}
+  .pickgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.pickgrid{grid-template-columns:1fr}}
+  .pick{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+        padding:18px 18px 16px;cursor:pointer;color:var(--ink);font:inherit;transition:.14s}
+  .pick:hover{border-color:var(--accent);background:var(--panel2);transform:translateY(-1px)}
+  .pick .kicker{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .pick h3{margin:6px 0 6px;font-size:18px;font-weight:600}
+  .pick p{margin:0 0 10px;color:var(--muted);font-size:13px;line-height:1.55}
+  .pick ul{margin:0;padding-left:17px;color:var(--muted);font-size:12.5px}
+  .pick li{margin:3px 0}
+  .pick .go{margin-top:12px;color:var(--accent);font-size:13px;font-weight:600}
+  .pick.alt .kicker{color:var(--accent2)} .pick.alt:hover{border-color:var(--accent2)}
+  .pick.alt .go{color:var(--accent2)}
+
+  /* ---- simple mode ---- */
+  .qrow{border-bottom:1px solid var(--line);padding:11px 0}
+  .qrow:last-child{border-bottom:none}
+  .qrow .q{font-size:13.5px;font-weight:600;margin-bottom:2px}
+  .qrow .qh{font-size:11.5px;color:var(--muted);margin-bottom:6px;max-width:52ch}
+  .qrow.answered .q{color:var(--accent)}
+  .state.unsure{border-style:dashed}
+  .state.unsure.on{background:transparent;color:var(--muted);border-color:var(--muted);font-weight:400}
+  .bigsec{border:1px solid var(--accent);border-radius:14px;background:var(--panel);
+          box-shadow:0 0 0 1px #7bd88f33,0 8px 26px #0006;padding:16px 18px;margin-bottom:14px}
+  .bigsec .kicker{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .bigsec h2{margin:3px 0 1px;font-size:24px;font-weight:600}
+  .bigsec .sci{color:var(--muted);font-size:14px}
+  .bigsec .gloss{margin-top:9px;font-size:13.5px;color:var(--ink);opacity:.92;max-width:64ch}
+  .runner{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px;margin-bottom:10px}
+  .runner h3{margin:0;font-size:15px;font-weight:600}
+  .runner h3 .sci{font-style:italic;color:var(--muted);font-size:12.5px;font-weight:400}
+  .plainwhy{font-size:12.5px;margin-top:10px}
+  .plainwhy div{margin:3px 0}
+  .plainwhy .ok{color:var(--accent)} .plainwhy .no{color:var(--bad)}
+  .steps{display:flex;gap:4px;margin:2px 0 10px}
+  .steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+  .steps i.on{background:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Amanitaceae — Synoptic Key</h1>
+  <span class="sub" id="datainfo"></span>
+  <div class="tabs hidden" id="tabs">
+    <button id="tab-simple">Simple</button>
+    <button id="tab-key">Advanced</button>
+    <button id="tab-qa">QA / coding</button>
+  </div>
+</header>
+<div class="disclaimer">
+  <b>Not an edibility guide.</b> This is a research identification aid built from a
+  data pilot. Several Amanitaceae are deadly poisonous and lookalikes are easily confused.
+  Never eat a wild mushroom based on this tool. Toxicity fields are reference-only.
+</div>
+
+<!-- ================= MODE PICKER ================= -->
+<main id="view-pick" style="grid-template-columns:1fr">
+  <div class="results" style="border:none">
+    <div class="pickwrap">
+      <h2>What would you like to do?</h2>
+      <p class="lede">Both routes use the same data and the same rules. The difference is how much
+        the tool asks of you.</p>
+      <div class="pickgrid">
+        <button class="pick" id="pick-simple">
+          <div class="kicker">Start here</div>
+          <h3>Just tell me the group</h3>
+          <p>Eight questions you can answer holding the mushroom — ring, base, cap edge, warts.
+             The answer is the <b>section</b> it belongs to, with every possible species listed
+             underneath.</p>
+          <ul>
+            <li>No microscope, no chemicals</li>
+            <li>Skip anything you're unsure about</li>
+            <li>Everything visible on one screen</li>
+          </ul>
+          <div class="go">Identify the section →</div>
+        </button>
+        <button class="pick alt" id="pick-advanced">
+          <div class="kicker">For specialists</div>
+          <h3>Full character key</h3>
+          <p>All <span id="pick-nchar">—</span> characters across every tier, including spore
+             measurements, amyloidity, clamps and chemical spot tests, with per-cell provenance
+             and the QA grid.</p>
+          <ul>
+            <li>Microscopy and reagents available</li>
+            <li>Source snippet and confidence on every value</li>
+            <li>Filter by numeric ranges</li>
+          </ul>
+          <div class="go">Open the full key →</div>
+        </button>
+      </div>
+      <p class="prior-note" style="margin-top:20px">You can switch between the two at any time —
+        your answers carry across. Neither route ever eliminates a taxon for missing data.</p>
+    </div>
+  </div>
+</main>
+
+<!-- ================= SIMPLE VIEW ================= -->
+<main id="view-simple" class="hidden">
+  <div class="panel">
+    <div class="controls">
+      <button class="btn" id="s-reset">Start over</button>
+      <span class="badge" id="s-progress"></span>
+    </div>
+    <div class="steps" id="s-steps"></div>
+    <div class="prior-note" id="s-intro"></div>
+    <div id="squestions"></div>
+  </div>
+  <div class="results">
+    <div id="sanswer"></div>
+  </div>
+</main>
+
+<!-- ================= IDENTIFY VIEW ================= -->
+<main id="view-key" class="hidden">
+  <div class="panel">
+    <div class="controls">
+      <button class="btn" id="reset">Reset</button>
+      <label class="switch"><input type="checkbox" id="welldesc"> well-described only</label>
+      <label class="switch"><input type="checkbox" id="tol"> allow 1 mismatch</label>
+    </div>
+    <div class="controls" style="margin-bottom:4px">
+      <label class="switch"><input type="checkbox" id="micro"> I have a microscope / reagents</label>
+    </div>
+    <div id="suggest" class="suggest hidden"></div>
+    <div id="chars"></div>
+  </div>
+  <div class="results">
+    <div class="controls">
+      <div class="count"><span id="ncount">0</span> <small>candidate taxa</small></div>
+      <span id="keptnote" class="badge kept hidden"></span>
+      <span id="secnote" class="badge hidden"></span>
+    </div>
+    <div id="lead"></div>
+    <div id="sections"></div>
+    <h3 style="color:var(--muted);font-size:13px;margin-top:20px">Excluded by your selections</h3>
+    <div id="excluded" class="cardgrid"></div>
+  </div>
+</main>
+
+<!-- ================= QA VIEW ================= -->
+<main id="view-qa" class="hidden" style="grid-template-columns:1fr">
+  <div class="results" style="border:none">
+    <div class="toolbar">
+      <span class="switch"><input type="checkbox" id="qa-lowonly"> low-confidence / flagged only</span>
+      <select id="qa-char"><option value="">all characters</option></select>
+      <select id="qa-taxon"><option value="">all taxa</option></select>
+      <span class="sub" id="qa-summary" style="color:var(--muted)"></span>
+    </div>
+    <div id="conflicts"></div>
+    <div style="overflow:auto;max-height:70vh"><table class="qa" id="qatable"></table></div>
+  </div>
+</main>
+
+<div class="drawer" id="drawer"><button class="btn close" onclick="closeDrawer()">close</button><div id="drawerbody"></div></div>
+
+<script>
+const DATA = {"characters": [{"id": "subgenus", "group": "Taxonomic", "label": "Subgenus", "type": "cat1", "states": ["Amanita", "Amanitina"], "appliesTo": "Amanita", "primary": true, "weight": 9, "help": "High-level group. Amanita = inamyloid spores (no annulus in many); Amanitina = amyloid spores. Not applicable to Limacella.", "display_only": false, "tier": "derived"}, {"id": "section", "group": "Taxonomic", "label": "Section", "type": "cat1", "states": ["Vaginatae", "Amanita", "Caesareae", "Phalloideae", "Validae", "Amidella", "Roanokenses", "Lepidella", "Arenariae"], "appliesTo": "Amanita", "primary": true, "weight": 8, "help": "Infrageneric section (per Cui et al. 2018). Usually inferred from a combination of characters rather than observed directly.", "display_only": false, "tier": "derived"}, {"id": "spore_amyloid", "group": "Spores", "label": "Spore amyloidity", "type": "cat1", "states": ["amyloid", "inamyloid"], "appliesTo": "all", "primary": true, "weight": 10, "help": "Reaction of spores in Melzer's reagent. Amyloid = turns blue-black; inamyloid = no reaction. Requires a microscope and Melzer's. 'Not tested' should be left blank (unknown), not guessed.", "display_only": false, "tier": "micro"}, {"id": "clamps", "group": "Spores", "label": "Clamps at basidia base", "type": "cat1", "states": ["present", "absent"], "appliesTo": "all", "primary": true, "weight": 7, "help": "Clamp connections at the base of basidia. 'Not observed' is treated as unknown, not as absent.", "display_only": false, "tier": "micro"}, {"id": "spore_length", "group": "Spores", "label": "Spore length", "type": "num", "unit": "µm", "appliesTo": "all", "primary": true, "weight": 8, "help": "Typical length range in micrometres. Enter a value you measured or observed; the filter keeps any taxon whose recorded range overlaps.", "display_only": false, "states": [], "tier": "micro"}, {"id": "spore_width", "group": "Spores", "label": "Spore width", "type": "num", "unit": "µm", "appliesTo": "all", "primary": true, "weight": 8, "help": "Typical width range in micrometres (range-overlap filter).", "display_only": false, "states": [], "tier": "micro"}, {"id": "spore_q", "group": "Spores", "label": "Spore Q (length/width)", "type": "num", "appliesTo": "all", "primary": true, "weight": 7, "help": "Length divided by width. ~1.0 = round; >2 = elongate. Range-overlap filter.", "display_only": false, "states": [], "tier": "micro"}, {"id": "spore_shape", "group": "Spores", "label": "Spore shape", "type": "catN", "states": ["globose", "subglobose", "broadly ellipsoid", "ellipsoid", "elongate", "cylindric"], "appliesTo": "all", "primary": true, "weight": 7, "help": "Overall spore outline. Often correlates with Q.", "display_only": false, "tier": "micro"}, {"id": "volva_form", "group": "Veil", "label": "Volva / universal-veil form", "type": "catN", "states": ["saccate membranous", "limbate collar", "friable-floccose patches/warts", "conical/pyramidal warts", "powdery-mealy", "circumscissile ring-zones", "marginate-bulb rim", "absent"], "appliesTo": "all", "primary": true, "weight": 9, "help": "Form of the universal veil at the stipe base. Saccate = a loose sac (e.g. grisettes, Death Cap); warty/floccose = crumbly patches; powdery = mealy dust.", "display_only": false, "tier": "field"}, {"id": "uv_remnants_pileus", "group": "Veil", "label": "Veil remnants on pileus", "type": "catN", "states": ["conical/pyramidal warts", "patches", "floccose", "powdery", "absent"], "appliesTo": "all", "primary": true, "weight": 7, "help": "What the universal veil leaves on the cap surface (the 'spots' on a fly agaric are warts/patches). 'Absent' = a bald cap.", "display_only": false, "tier": "field"}, {"id": "uv_tissue", "group": "Microscopic", "label": "Universal-veil tissue", "type": "cat1", "states": ["filamentous-dominated", "abundant inflated cells", "mixed"], "appliesTo": "all", "primary": false, "weight": 4, "help": "Microscopic makeup of veil tissue: mostly thread-like hyphae vs. many swollen cells. Requires a microscope.", "display_only": false, "tier": "micro"}, {"id": "pileus_diameter", "group": "Pileus", "label": "Cap diameter", "type": "num", "unit": "mm", "appliesTo": "all", "primary": true, "weight": 6, "help": "Width of the cap in millimetres (range-overlap filter).", "display_only": false, "states": [], "tier": "field"}, {"id": "pileus_color", "group": "Pileus", "label": "Cap colour", "type": "catN", "states": ["white", "cream/ivory", "yellow", "orange", "red", "pink", "brown", "tan", "olive/green", "gray", "blackish"], "appliesTo": "all", "primary": true, "weight": 7, "help": "Dominant cap colour(s). Pick every bucket that applies — many species vary. Source colour codes (e.g. 1C3) are shown in the expert detail view.", "display_only": false, "tier": "field"}, {"id": "pileus_striation", "group": "Pileus", "label": "Cap margin striation", "type": "cat1", "states": ["nonstriate", "short-striate", "long-striate/sulcate"], "appliesTo": "all", "primary": true, "weight": 8, "help": "Grooving at the cap edge. Long/sulcate lines usually mean an inamyloid grisette; a smooth (nonstriate) margin points toward the annulate, amyloid groups.", "display_only": false, "tier": "field"}, {"id": "margin_appendiculate", "group": "Pileus", "label": "Margin appendiculate", "type": "bool", "appliesTo": "all", "primary": false, "weight": 3, "help": "Are there veil fragments hanging from the cap edge? Yes / No.", "display_only": false, "states": [], "tier": "field"}, {"id": "pileus_surface", "group": "Pileus", "label": "Cap surface", "type": "catN", "states": ["viscid", "dry", "shiny", "pruinose"], "appliesTo": "all", "primary": false, "weight": 3, "help": "Texture of the cap skin: sticky (viscid), dry, glossy, or finely powdered.", "display_only": false, "tier": "field"}, {"id": "context_color_change", "group": "Pileus", "label": "Flesh colour change", "type": "cat1", "states": ["unchanging", "reddening", "yellowing", "other"], "appliesTo": "all", "primary": true, "weight": 6, "help": "Does cut/bruised flesh change colour? Reddening (e.g. A. rubescens) and yellowing are diagnostic for some sections.", "display_only": false, "tier": "field"}, {"id": "pileipellis_gelatinized", "group": "Microscopic", "label": "Pileipellis gelatinized", "type": "bool", "appliesTo": "all", "primary": false, "weight": 3, "help": "Is the cap-skin tissue gelatinized (slimy layer under the microscope)? Yes / No.", "display_only": false, "states": [], "tier": "micro"}, {"id": "lamellae_attachment", "group": "Lamellae", "label": "Gill attachment", "type": "cat1", "states": ["free", "narrowly adnate", "adnexed", "adnate ± decurrent line"], "appliesTo": "all", "primary": false, "weight": 4, "help": "How the gills meet the stem. 'Free' = not touching the stem (typical of Amanita).", "display_only": false, "tier": "field"}, {"id": "lamellae_color", "group": "Lamellae", "label": "Gill colour", "type": "catN", "states": ["white", "cream/ivory", "yellow", "orange", "pink", "gray", "brown"], "appliesTo": "all", "primary": false, "weight": 3, "help": "Colour of the gills in mass.", "display_only": false, "tier": "field"}, {"id": "lamellae_spacing", "group": "Lamellae", "label": "Gill spacing", "type": "cat1", "states": ["crowded", "close", "subdistant", "distant"], "appliesTo": "all", "primary": false, "weight": 3, "help": "How tightly packed the gills are.", "display_only": false, "tier": "field"}, {"id": "stipe_length", "group": "Stipe", "label": "Stem length", "type": "num", "unit": "mm", "appliesTo": "all", "primary": false, "weight": 4, "help": "Length of the stem in millimetres (range-overlap filter).", "display_only": false, "states": [], "tier": "field"}, {"id": "stipe_width", "group": "Stipe", "label": "Stem width", "type": "num", "unit": "mm", "appliesTo": "all", "primary": false, "weight": 4, "help": "Width/thickness of the stem in millimetres (range-overlap filter).", "display_only": false, "states": [], "tier": "field"}, {"id": "stipe_surface", "group": "Stipe", "label": "Stem surface", "type": "catN", "states": ["smooth", "fibrillose", "floccose", "squamose", "striate", "reticulate"], "appliesTo": "all", "primary": false, "weight": 3, "help": "Texture/ornament of the stem surface.", "display_only": false, "tier": "field"}, {"id": "bulb_form", "group": "Stipe", "label": "Basal bulb form", "type": "cat1", "states": ["none", "globose/subglobose", "napiform", "marginate", "fusiform-rooting", "abrupt"], "appliesTo": "all", "primary": true, "weight": 6, "help": "Shape of the stem base. Marginate = a rimmed bulb; napiform = turnip-shaped; fusiform-rooting = tapering into the soil.", "display_only": false, "tier": "field"}, {"id": "annulus_type", "group": "Stipe", "label": "Ring (annulus) type", "type": "cat1", "states": ["absent", "membranous skirt", "fragile/floccose", "double"], "appliesTo": "all", "primary": true, "weight": 8, "help": "The ring on the stem. A persistent membranous skirt vs. a fragile powdery zone vs. none. A missing ring points toward the grisette groups.", "display_only": false, "tier": "field"}, {"id": "annulus_position", "group": "Stipe", "label": "Ring position", "type": "cat1", "states": ["superior", "median", "inferior"], "appliesTo": "all", "primary": false, "weight": 2, "help": "Where the ring sits on the stem: near the top, middle, or low.", "display_only": false, "tier": "field"}, {"id": "odor", "group": "Odor", "label": "Odour", "type": "catN", "states": ["none", "sweet/nauseous", "raphanoid", "chlorine", "of decay/carrion", "other"], "appliesTo": "all", "primary": true, "weight": 5, "help": "Smell of fresh tissue. Raphanoid = like radish; sweet/nauseous is typical of some Phalloideae. 'Not recorded' = leave blank (unknown).", "display_only": false, "tier": "field"}, {"id": "koh_pileus", "group": "Chemical", "label": "KOH on cap", "type": "cat1", "states": ["none", "yellow", "other"], "appliesTo": "all", "primary": true, "weight": 5, "help": "Colour reaction of a drop of KOH (potassium hydroxide) on the cap. A yellow reaction is diagnostic for parts of section Amanita.", "display_only": false, "tier": "chem"}, {"id": "spot_tests_other", "group": "Chemical", "label": "Other spot tests", "type": "catN", "states": ["tyrosinase +", "tyrosinase -", "laccase +", "laccase -", "other"], "appliesTo": "all", "primary": false, "weight": 2, "help": "Recorded results of other macrochemical spot tests. A recorded 'negative' is a real value, not unknown.", "display_only": false, "tier": "chem"}, {"id": "basidia_spore_number", "group": "Microscopic", "label": "Basidia spore number", "type": "cat1", "states": ["4-spored", "2-spored", "mixed"], "appliesTo": "all", "primary": true, "weight": 5, "help": "How many spores each basidium bears. Predominantly 2-spored basidia are diagnostic for a few white Phalloideae (e.g. A. bisporigera).", "display_only": false, "tier": "micro"}, {"id": "host_family", "group": "Ecology", "label": "Mycorrhizal host family", "type": "catN", "states": ["Pinaceae", "Fagaceae", "Betulaceae", "Myrtaceae", "Dipterocarpaceae", "Salicaceae", "Fabaceae", "other"], "appliesTo": "all", "primary": true, "weight": 6, "help": "Tree family the fungus partners with. Pinaceae = pines/spruce/fir; Fagaceae = oak/beech/chestnut; Myrtaceae = eucalyptus.", "display_only": false, "tier": "field"}, {"id": "region", "group": "Ecology", "label": "Continent / region", "type": "catN", "states": ["North America", "Central/South America", "Europe", "Africa", "Asia", "Australasia"], "appliesTo": "all", "primary": false, "weight": 4, "help": "Where the taxon is recorded. Many Amanita are introduced outside their native range with planted trees, so treat region as a weak filter.", "display_only": false, "tier": "field"}, {"id": "toxicity", "group": "Toxicity", "label": "Toxicity (reference only)", "type": "cat1", "states": ["deadly (amatoxins)", "toxic", "unknown", "reportedly edible"], "appliesTo": "all", "primary": false, "weight": 0, "display_only": true, "help": "REFERENCE ONLY behind a safety disclaimer. This tool is NOT an edibility guide and must never be used to decide whether a mushroom is safe to eat.", "tier": "field"}], "taxa": [{"id": "amanita_cokeri", "name": "Amanita cokeri", "authorship": "", "rank": "species", "genus": "Amanita", "subgenus": "Amanitina", "section": "Roanokenses", "sourceUrl": "https://amanitaceae.mushroomobserver.org/?Amanita+cokeri", "thumbnail": "", "completeness": 0.697, "coded_characters": 23, "is_stub": false}, {"id": "amanita_caesarea", "name": "Amanita caesarea", "authorship": "", "rank": "species", "genus": "Amanita", "subgenus": "Amanita", "section": "Caesareae", "sourceUrl": "https://amanitaceae.mushroomobserver.org/?Amanita+caesarea", "thumbnail": "", "completeness": 0.455, "coded_characters": 15, "is_stub": false}, {"id": "amanita_muscaria", "name": "Amanita muscaria", "authorship": "", "rank": "species", "genus": "Amanita", "subgenus": "Amanita", "section": "Amanita", "sourceUrl": "https://amanitaceae.mushroomobserver.org/?Amanita+muscaria", "thumbnail": "", "completeness": 0.424, "coded_characters": 14, "is_stub": false}, {"id": "amanita_phalloides", "name": "Amanita phalloides", "authorship": "", "rank": "species", "genus": "Amanita", "subgenus": "Amanitina", "section": "Phalloideae", "sourceUrl": "https://amanitaceae.mushroomobserver.org/?Amanita+phalloides", "thumbnail": "", "completeness": 0.424, "coded_characters": 14, "is_stub": false}, {"id": "amanita_vaginata", "name": "Amanita vaginata", "authorship": "", "rank": "species", "genus": "Amanita", "subgenus": "Amanita", "section": "Vaginatae", "sourceUrl": "https://amanitaceae.mushroomobserver.org/?Amanita+vaginata", "thumbnail": "", "completeness": 0.061, "coded_characters": 2, "is_stub": true}, {"id": "limacella_glioderma", "name": "Limacella glioderma", "authorship": "", "rank": "species", "genus": "Limacella", "subgenus": "", "section": "", "sourceUrl": "https://amanitaceae.mushroomobserver.org/?Limacella+glioderma", "thumbnail": "", "completeness": 0.0, "coded_characters": 0, "is_stub": true}], "matrix": {"amanita_caesarea": {"subgenus": {"value": "Amanita", "conf": "high", "src": "breadcrumb: subgenus Amanita", "by": "breadcrumb"}, "section": {"value": "Caesareae", "conf": "high", "src": "breadcrumb: section Caesareae", "by": "breadcrumb"}, "spore_amyloid": {"value": "inamyloid", "conf": "med", "src": "amyloidity stated in full basidiospores text", "by": "regex-fulltext"}, "spore_length": {"value": {"min": 8.9, "max": 12.9, "ext_min": 8.0, "ext_max": 17.8}, "conf": "med", "src": "[180/7/6] (8.0-) 8.9 - 12.9 (-17.8) × (5.3-) 6.0 - 8.5 (-14.3) µm, (L = 9.7 - 11.0 (-11.4) µm; L’ = 10.6 µm; W = (6.3-) 6.7 - 7.6 µm; W’ = 7", "by": "regex"}, "spore_width": {"value": {"min": 6.0, "max": 8.5, "ext_min": 5.3, "ext_max": 14.3}, "conf": "med", "src": "[180/7/6] (8.0-) 8.9 - 12.9 (-17.8) × (5.3-) 6.0 - 8.5 (-14.3) µm, (L = 9.7 - 11.0 (-11.4) µm; L’ = 10.6 µm; W = (6.3-) 6.7 - 7.6 µm; W’ = 7", "by": "regex"}, "clamps": {"value": "present", "conf": "med", "src": "clamp state stated in full basidia text", "by": "regex-fulltext"}, "pileus_diameter": {"value": {"min": 109.0, "max": 170.0}, "conf": "med", "src": "109 - 170 mm wide, reddish orange over disc, paler toward margin, occasionally completely white to cream (albino form), convex, sometimes wi", "by": "regex"}, "pileus_color": {"value": ["white", "cream/ivory", "orange", "red"], "conf": "med", "src": "109 - 170 mm wide, reddish orange over disc, paler toward margin, occasionally completely white to cream (albino form), convex, sometimes wi", "by": "keyword"}, "lamellae_attachment": {"value": "free", "conf": "med", "src": "free, crowded, yellow in mass, pale yellowish white in side view or (albino form", "by": "keyword"}, "lamellae_color": {"value": ["white", "yellow"], "conf": "med", "src": "free, crowded, yellow in mass, pale yellowish white in side view or (albino form", "by": "keyword"}, "lamellae_spacing": {"value": "crowded", "conf": "med", "src": "free, crowded, yellow in mass, pale yellowish white in side view or (albino form", "by": "keyword"}, "stipe_length": {"value": {"min": 71.0, "max": 227.0}, "conf": "med", "src": "71 - 227 × 24?? - 28 mm, with yellow ground, becoming whitish in lower portion or (in albi", "by": "regex", "flag": "uncertain-number"}, "stipe_width": {"value": {"min": 24.0, "max": 28.0}, "conf": "med", "src": "71 - 227 × 24?? - 28 mm, with yellow ground, becoming whitish in lower portion or (in albi", "by": "regex", "flag": "uncertain-number"}, "host_family": {"value": ["Pinaceae", "Fagaceae"], "conf": "med", "src": "Italy: Solitary to gregarious. At 200 - 800 m elev. Under Castanea and Quercus or with Pinus and Arbutus or with P. pina", "by": "keyword"}, "region": {"value": ["Europe"], "conf": "med", "src": "Italy: Solitary to gregarious. At 200 - 800 m elev. Under Castanea and Quercus or with Pinus and Arbutus or with P. pina", "by": "keyword"}}, "amanita_cokeri": {"subgenus": {"value": "Amanitina", "conf": "high", "src": "breadcrumb: subgenus Amanitina", "by": "breadcrumb"}, "section": {"value": "Roanokenses", "conf": "high", "src": "breadcrumb: section Roanokenses", "by": "breadcrumb"}, "spore_amyloid": {"value": "amyloid", "conf": "med", "src": "Bas (1969): [57/5/5] 11.0 - 13.5 × 7.0 - 9.0 μm, (Q = 1.40 - 1.80; Q = 1.60 - 1.70), thin-walled, amyloid, ellipsoid to elongate; apiculus s", "by": "regex"}, "spore_length": {"value": {"min": 11.0, "max": 13.5}, "conf": "med", "src": "Bas (1969): [57/5/5] 11.0 - 13.5 × 7.0 - 9.0 μm, (Q = 1.40 - 1.80; Q = 1.60 - 1.70), thin-walled, amyloid, ellipsoid to elongate; apiculus s", "by": "regex"}, "spore_width": {"value": {"min": 7.0, "max": 9.0}, "conf": "med", "src": "Bas (1969): [57/5/5] 11.0 - 13.5 × 7.0 - 9.0 μm, (Q = 1.40 - 1.80; Q = 1.60 - 1.70), thin-walled, amyloid, ellipsoid to elongate; apiculus s", "by": "regex"}, "spore_q": {"value": {"min": 1.4, "max": 1.8}, "conf": "med", "src": "Bas (1969): [57/5/5] 11.0 - 13.5 × 7.0 - 9.0 μm, (Q = 1.40 - 1.80; Q = 1.60 - 1.70), thin-walled, amyloid, ellipsoid to elongate; apiculus s", "by": "regex"}, "spore_shape": {"value": ["ellipsoid", "elongate"], "conf": "med", "src": "Bas (1969): [57/5/5] 11.0 - 13.5 × 7.0 - 9.0 μm, (Q = 1.40 - 1.80; Q = 1.60 - 1.70), thin-walled, amyloid, ellipsoid to elongate; apiculus s", "by": "keyword"}, "clamps": {"value": "present", "conf": "med", "src": "clamp state stated in full basidia text", "by": "regex-fulltext"}, "volva_form": {"value": ["friable-floccose patches/warts"], "conf": "med", "src": "Bas (1969): On pileus: filamentous hyphae 3 - 10 μm wide, rather abundant in upper part of warts, very abundant in lower part; inflated cell", "by": "keyword"}, "uv_tissue": {"value": "mixed", "conf": "med", "src": "Bas (1969): On pileus: filamentous hyphae 3 - 10 μm wide, rather abundant in upper part of warts, very abundant in lower part; inflated cell", "by": "keyword"}, "pileus_diameter": {"value": {"min": 80.0, "max": 150.0}, "conf": "med", "src": "Bas (1969): 80 - 150 mm wide, white to ivory, at first hemipheric, later convex to plano-convex, shiny, viscid when moist; context white, un", "by": "regex"}, "pileus_color": {"value": ["white", "cream/ivory"], "conf": "med", "src": "Bas (1969): 80 - 150 mm wide, white to ivory, at first hemipheric, later convex to plano-convex, shiny, viscid when moist; context white, un", "by": "keyword"}, "pileus_surface": {"value": ["viscid", "shiny"], "conf": "med", "src": "Bas (1969): 80 - 150 mm wide, white to ivory, at first hemipheric, later convex to plano-convex, shiny, viscid when moist; context white, un", "by": "keyword"}, "context_color_change": {"value": "unchanging", "conf": "med", "src": "Bas (1969): 80 - 150 mm wide, white to ivory, at first hemipheric, later convex to plano-convex, shiny, viscid when moist; context white, un", "by": "keyword"}, "lamellae_attachment": {"value": "narrowly adnate", "conf": "med", "src": "Bas (1969): free to narrowly adnate, crowded, white with slight yellowish or pin", "by": "keyword"}, "lamellae_color": {"value": ["white", "yellow"], "conf": "med", "src": "Bas (1969): free to narrowly adnate, crowded, white with slight yellowish or pin", "by": "keyword"}, "lamellae_spacing": {"value": "crowded", "conf": "med", "src": "Bas (1969): free to narrowly adnate, crowded, white with slight yellowish or pin", "by": "keyword"}, "stipe_length": {"value": {"min": 120.0, "max": 200.0}, "conf": "med", "src": "Bas (1969): 120 - 200 × 12 - 20 mm, white, cylindric or narrowing upward, silky; bulb larg", "by": "regex"}, "stipe_width": {"value": {"min": 12.0, "max": 20.0}, "conf": "med", "src": "Bas (1969): 120 - 200 × 12 - 20 mm, white, cylindric or narrowing upward, silky; bulb larg", "by": "regex"}, "stipe_surface": {"value": ["smooth"], "conf": "med", "src": "Bas (1969): 120 - 200 × 12 - 20 mm, white, cylindric or narrowing upward, silky; bulb larg", "by": "keyword"}, "odor": {"value": ["none"], "conf": "med", "src": "Odor none until basidiome over mature. Taste not recorded.", "by": "keyword"}, "host_family": {"value": ["Pinaceae", "Fagaceae"], "conf": "med", "src": "Solitary. New Jersey: In sandy soil of Pinus rigida-Quercus barrens.", "by": "keyword"}, "region": {"value": ["North America"], "conf": "med", "src": "Solitary. New Jersey: In sandy soil of Pinus rigida-Quercus barrens.", "by": "keyword"}}, "limacella_glioderma": {}, "amanita_muscaria": {"subgenus": {"value": "Amanita", "conf": "high", "src": "breadcrumb: subgenus Amanita", "by": "breadcrumb"}, "section": {"value": "Amanita", "conf": "high", "src": "breadcrumb: section Amanita", "by": "breadcrumb"}, "spore_amyloid": {"value": "inamyloid", "conf": "med", "src": "amyloidity stated in full basidiospores text", "by": "regex-fulltext"}, "spore_length": {"value": {"min": 8.5, "max": 11.5, "ext_min": 7.4, "ext_max": 13.1}, "conf": "med", "src": "[615/31/26] (7.4-) 8.5 - 11.5 (-13.1) × (5.6-) 6.5 - 8.5 (-9.8) µm, (L = (8.7-) 9.1 - 11.2 (-11.4) µm; L’ = 10.0 µm; W = (6.5-) 6.8 - 8.1 (-", "by": "regex"}, "spore_width": {"value": {"min": 6.5, "max": 8.5, "ext_min": 5.6, "ext_max": 9.8}, "conf": "med", "src": "[615/31/26] (7.4-) 8.5 - 11.5 (-13.1) × (5.6-) 6.5 - 8.5 (-9.8) µm, (L = (8.7-) 9.1 - 11.2 (-11.4) µm; L’ = 10.0 µm; W = (6.5-) 6.8 - 8.1 (-", "by": "regex"}, "uv_tissue": {"value": "filamentous-dominated", "conf": "med", "src": "On pileus: with elements generally erect, with gelatinized surface elements strongly yellow in 3% KOH; filamentous, undifferentiated hyphae", "by": "keyword"}, "pileus_diameter": {"value": {"min": 78.0, "max": 143.0}, "conf": "med", "src": "78 - 143 mm wide, red-orange (redder than 8A8) to brilliant red to somewhat pale tomato red to Scarlet-Red (5R 4.4/16.0) to Grenadine Red (8", "by": "regex"}, "pileus_color": {"value": ["orange", "red"], "conf": "med", "src": "78 - 143 mm wide, red-orange (redder than 8A8) to brilliant red to somewhat pale tomato red to Scarlet-Red (5R 4.4/16.0) to Grenadine Red (8", "by": "keyword", "source_color_codes": ["8A8", "5R 4.4/16.0", "8.5R 5.4/13.0"]}, "lamellae_attachment": {"value": "adnate ± decurrent line", "conf": "med", "src": "free and remote to narrowly adnate without or with very faint decurrent line on", "by": "keyword"}, "stipe_length": {"value": {"min": 60.0, "max": 210.0}, "conf": "med", "src": "60 - 210 × 8 - 22 mm, sometimes entirely white, often white or pale ochraceous white to cr", "by": "regex"}, "stipe_width": {"value": {"min": 8.0, "max": 22.0}, "conf": "med", "src": "60 - 210 × 8 - 22 mm, sometimes entirely white, often white or pale ochraceous white to cr", "by": "regex"}, "odor": {"value": ["none"], "conf": "med", "src": "Odor lacking to faintly fungoid. Taste not recorded.", "by": "keyword"}, "spot_tests_other": {"value": ["laccase -"], "conf": "med", "src": "Spot test for laccase (syringaldazine) - negative throughout fruiting", "by": "keyword"}, "host_family": {"value": ["Pinaceae", "Betulaceae"], "conf": "med", "src": "Jenkins & Petersen (1976) description of neotype: \"Beneath mixed Sorbus, Alnus, Picea, and Betula; all fruit bodies foun", "by": "keyword"}}, "amanita_phalloides": {"subgenus": {"value": "Amanitina", "conf": "high", "src": "breadcrumb: subgenus Amanitina", "by": "breadcrumb"}, "section": {"value": "Phalloideae", "conf": "high", "src": "breadcrumb: section Phalloideae", "by": "breadcrumb"}, "spore_amyloid": {"value": "amyloid", "conf": "med", "src": "amyloidity stated in full basidiospores text", "by": "regex-fulltext"}, "spore_length": {"value": {"min": 7.5, "max": 10.1, "ext_min": 6.8, "ext_max": 13.5}, "conf": "med", "src": "composite of data from all material revised by RET: [316/16/15] (6.8-) 7.5 - 10.1 (-13.5) × (5.5-) 6.0 - 8.0 (-10.5) µm, (L = (7.7-) 8.3 - 9", "by": "regex"}, "spore_width": {"value": {"min": 6.0, "max": 8.0, "ext_min": 5.5, "ext_max": 10.5}, "conf": "med", "src": "composite of data from all material revised by RET: [316/16/15] (6.8-) 7.5 - 10.1 (-13.5) × (5.5-) 6.0 - 8.0 (-10.5) µm, (L = (7.7-) 8.3 - 9", "by": "regex"}, "pileus_diameter": {"value": {"min": 65.0, "max": 152.0}, "conf": "med", "src": "(40±) 65 - 152 (-300+) mm wide, with ground color pale olive-green to yellowish green to yellow, usually appearing rather densely virgate wi", "by": "regex"}, "pileus_color": {"value": ["yellow", "olive/green"], "conf": "med", "src": "(40±) 65 - 152 (-300+) mm wide, with ground color pale olive-green to yellowish green to yellow, usually appearing rather densely virgate wi", "by": "keyword"}, "lamellae_attachment": {"value": "adnate ± decurrent line", "conf": "med", "src": "free to narrowly adnate, with or without decurrent line on stipe apex, crowded;", "by": "keyword"}, "lamellae_spacing": {"value": "crowded", "conf": "med", "src": "free to narrowly adnate, with or without decurrent line on stipe apex, crowded;", "by": "keyword"}, "stipe_length": {"value": {"min": 8.0, "max": 17.5}, "conf": "med", "src": "(35±-) 54+ - 135 (-300±) × 8 - 17.5 (-20+) mm, largely white to pale yellow below partial", "by": "regex"}, "odor": {"value": ["sweet/nauseous", "none"], "conf": "med", "src": "Odor none or sickeningly sweet or with the nauseating sweetn", "by": "keyword"}, "spot_tests_other": {"value": ["tyrosinase -"], "conf": "med", "src": "Spot test for tyrosinase (L-tyrosine) - negative throughout basidiocar", "by": "keyword"}, "host_family": {"value": ["Pinaceae", "Fagaceae"], "conf": "med", "src": "Solitary to scattered to subgregarious to gregarious to very abundant. Argentina: Under Quercus suber L. or under Pinus", "by": "keyword"}, "region": {"value": ["Central/South America"], "conf": "med", "src": "Solitary to scattered to subgregarious to gregarious to very abundant. Argentina: Under Quercus suber L. or under Pinus", "by": "keyword"}}, "amanita_vaginata": {"subgenus": {"value": "Amanita", "conf": "high", "src": "breadcrumb: subgenus Amanita", "by": "breadcrumb"}, "section": {"value": "Vaginatae", "conf": "high", "src": "breadcrumb: section Vaginatae", "by": "breadcrumb"}}}, "conflicts": [{"taxon": "amanita_cokeri", "character": "uv_remnants_pileus", "detail": "generic 'warts' present but form (conical vs floccose) not stated; no generic-warts state in vocab"}, {"taxon": "amanita_cokeri", "character": "bulb_form", "detail": "a basal bulb is mentioned but its shape is not stated in the captured text (needs full-text scrape)"}], "sections": {"version": 1, "status": "prior", "disclaimer": "Section trait profiles are editorial priors (Bas 1969; Tulloss, Studies in the Amanitaceae; Cui et al. 2018) used only to RANK sections. They are not derived from the source descriptions and never eliminate a taxon. Per-taxon values in matrix.json remain the only source-derived data.", "sections": [{"id": "Vaginatae", "subgenus": "Amanita", "label": "sect. Vaginatae", "common": "the grisettes", "gloss": "Ringless, with a tall loose sac at the base and a strongly grooved cap margin. If there is no ring and the margin is deeply lined, start here.", "review": "stable — the most field-recognisable section", "traits": [{"char": "annulus_type", "states": ["absent"], "w": 3, "note": "grisettes are ringless; this is the single strongest field cue"}, {"char": "pileus_striation", "states": ["long-striate/sulcate"], "w": 3, "note": "margin deeply grooved for a quarter of the radius or more"}, {"char": "volva_form", "states": ["saccate membranous"], "w": 3, "note": "a tall, free, membranous sac (a true volva)"}, {"char": "bulb_form", "states": ["none"], "w": 2, "note": "stipe base tapers into the sac, no distinct bulb"}, {"char": "uv_remnants_pileus", "states": ["absent", "patches"], "w": 2, "note": "cap usually bald, occasionally with one big sheet of volva"}, {"char": "context_color_change", "states": ["unchanging"], "w": 1, "note": "flesh does not redden"}, {"char": "spore_amyloid", "states": ["inamyloid"], "w": 3, "note": "subgenus Amanita — confirmatory, not required"}, {"char": "spore_shape", "states": ["globose", "subglobose"], "w": 1, "note": "spores usually round"}], "status": "prior", "observed": {"n_taxa": 1, "states": {"subgenus": ["Amanita"], "section": ["Vaginatae"]}}, "max_support": 18}, {"id": "Amanita", "subgenus": "Amanita", "label": "sect. Amanita", "common": "fly agarics and panthers", "gloss": "Ringed, with the universal veil left as warts or patches on the cap and as concentric rings or a rim on a rounded bulb — never a tall free sac.", "review": "stable", "traits": [{"char": "annulus_type", "states": ["membranous skirt", "fragile/floccose"], "w": 2, "note": "a ring is present, usually a skirt"}, {"char": "uv_remnants_pileus", "states": ["patches", "floccose", "powdery"], "w": 3, "note": "the classic spots on a fly agaric"}, {"char": "volva_form", "states": ["circumscissile ring-zones", "friable-floccose patches/warts", "marginate-bulb rim", "powdery-mealy"], "w": 3, "note": "veil breaks up into rings/scales on the bulb rather than forming a sac"}, {"char": "pileus_striation", "states": ["short-striate"], "w": 2, "note": "margin lined only near the edge"}, {"char": "bulb_form", "states": ["globose/subglobose", "abrupt", "marginate"], "w": 2, "note": "a rounded or abruptly enlarged base"}, {"char": "pileus_color", "states": ["red", "orange", "yellow", "brown", "tan", "white"], "w": 1, "note": "bright caps are common but not required"}, {"char": "koh_pileus", "states": ["none"], "w": 1, "note": "no strong KOH reaction in most of the section"}, {"char": "spore_amyloid", "states": ["inamyloid"], "w": 3, "note": "subgenus Amanita — confirmatory"}], "status": "prior", "observed": {"n_taxa": 1, "states": {"subgenus": ["Amanita"], "section": ["Amanita"], "spore_amyloid": ["inamyloid"], "uv_tissue": ["filamentous-dominated"], "pileus_color": ["orange", "red"], "lamellae_attachment": ["adnate ± decurrent line"], "odor": ["none"], "spot_tests_other": ["laccase -"], "host_family": ["Betulaceae", "Pinaceae"]}}, "max_support": 17}, {"id": "Caesareae", "subgenus": "Amanita", "label": "sect. Caesareae", "common": "Caesar's mushrooms and allies", "gloss": "Ringed AND with a tall white sac, cap usually warm-coloured and bald, margin lined. The combination of a skirt plus a free sac plus a striate margin is the giveaway.", "review": "stable", "traits": [{"char": "annulus_type", "states": ["membranous skirt"], "w": 3, "note": "persistent skirt — this separates it from Vaginatae"}, {"char": "volva_form", "states": ["saccate membranous"], "w": 3, "note": "tall white free sac — this separates it from sect. Amanita"}, {"char": "pileus_striation", "states": ["short-striate", "long-striate/sulcate"], "w": 2, "note": "margin lined"}, {"char": "uv_remnants_pileus", "states": ["absent"], "w": 2, "note": "cap bald — the volva stays at the base"}, {"char": "pileus_color", "states": ["orange", "red", "yellow"], "w": 2, "note": "warm caps in the classic species"}, {"char": "lamellae_color", "states": ["yellow", "cream/ivory"], "w": 1, "note": "gills often yellow"}, {"char": "bulb_form", "states": ["none"], "w": 1, "note": "base cylindric inside the sac"}, {"char": "spore_amyloid", "states": ["inamyloid"], "w": 3, "note": "subgenus Amanita — confirmatory"}], "status": "prior", "observed": {"n_taxa": 1, "states": {"subgenus": ["Amanita"], "section": ["Caesareae"], "spore_amyloid": ["inamyloid"], "clamps": ["present"], "pileus_color": ["cream/ivory", "orange", "red", "white"], "lamellae_attachment": ["free"], "lamellae_color": ["white", "yellow"], "lamellae_spacing": ["crowded"], "host_family": ["Fagaceae", "Pinaceae"], "region": ["Europe"]}}, "max_support": 17}, {"id": "Phalloideae", "subgenus": "Amanitina", "label": "sect. Phalloideae", "common": "death caps and destroying angels", "gloss": "Ringed, with a sac at the base, and a SMOOTH (unlined) cap margin. The deadly amatoxin species live here.", "review": "stable — and the section where a wrong call is lethal", "danger": "Contains the amatoxin-producing species. Nothing in this tool may be used to decide edibility.", "traits": [{"char": "annulus_type", "states": ["membranous skirt"], "w": 3, "note": "persistent membranous skirt"}, {"char": "volva_form", "states": ["saccate membranous"], "w": 3, "note": "a true sac at the base"}, {"char": "pileus_striation", "states": ["nonstriate"], "w": 3, "note": "smooth margin — this is what separates it from Caesareae"}, {"char": "uv_remnants_pileus", "states": ["absent", "patches"], "w": 2, "note": "cap normally bald"}, {"char": "bulb_form", "states": ["globose/subglobose", "none"], "w": 1, "note": "rounded base inside the sac"}, {"char": "pileus_color", "states": ["olive/green", "white", "yellow", "brown", "gray"], "w": 1, "note": "green-capped or plain white"}, {"char": "odor", "states": ["sweet/nauseous", "none"], "w": 1, "note": "sickly-sweet with age in several species"}, {"char": "context_color_change", "states": ["unchanging"], "w": 1, "note": "flesh unchanging"}, {"char": "spore_amyloid", "states": ["amyloid"], "w": 3, "note": "subgenus Amanitina — confirmatory"}, {"char": "spore_shape", "states": ["globose", "subglobose"], "w": 1, "note": "spores round to nearly round"}], "status": "prior", "observed": {"n_taxa": 1, "states": {"subgenus": ["Amanitina"], "section": ["Phalloideae"], "spore_amyloid": ["amyloid"], "pileus_color": ["olive/green", "yellow"], "lamellae_attachment": ["adnate ± decurrent line"], "lamellae_spacing": ["crowded"], "odor": ["none", "sweet/nauseous"], "spot_tests_other": ["tyrosinase -"], "host_family": ["Fagaceae", "Pinaceae"], "region": ["Central/South America"]}}, "max_support": 19}, {"id": "Validae", "subgenus": "Amanitina", "label": "sect. Validae", "common": "blushers and their relatives", "gloss": "Ringed, smooth margin, and NO sac — the base is a firm bulb, often rimmed, with the veil left as crumbly patches. Flesh frequently reddens.", "review": "stable", "traits": [{"char": "annulus_type", "states": ["membranous skirt"], "w": 3, "note": "a well-formed ring"}, {"char": "volva_form", "states": ["friable-floccose patches/warts", "marginate-bulb rim", "circumscissile ring-zones", "powdery-mealy"], "w": 3, "note": "crumbly veil on a bulb, never a free sac"}, {"char": "pileus_striation", "states": ["nonstriate"], "w": 3, "note": "margin smooth"}, {"char": "bulb_form", "states": ["marginate", "napiform", "abrupt", "globose/subglobose"], "w": 3, "note": "a firm, often rimmed bulb"}, {"char": "context_color_change", "states": ["reddening", "yellowing", "unchanging"], "w": 2, "note": "reddening flesh (the blusher) is a strong pointer into this section"}, {"char": "uv_remnants_pileus", "states": ["patches", "floccose", "powdery"], "w": 2, "note": "warts/patches on the cap"}, {"char": "spore_amyloid", "states": ["amyloid"], "w": 3, "note": "subgenus Amanitina — confirmatory"}, {"char": "spore_shape", "states": ["ellipsoid", "broadly ellipsoid"], "w": 1, "note": "spores usually ellipsoid"}], "status": "prior", "observed": {"n_taxa": 0, "states": {}}, "max_support": 20}, {"id": "Amidella", "subgenus": "Amanitina", "label": "sect. Amidella", "common": "the 'volvate Lepidella'", "gloss": "A thick sac at the base plus a thin, often collapsing ring, and flesh that reddens strongly when cut. Spores are notably elongate.", "review": "prior — field separation from Phalloideae rests mainly on the reddening flesh", "traits": [{"char": "volva_form", "states": ["saccate membranous"], "w": 3, "note": "thick, often stained sac"}, {"char": "context_color_change", "states": ["reddening"], "w": 3, "note": "strong reddening is the field character for this section"}, {"char": "annulus_type", "states": ["fragile/floccose", "membranous skirt", "absent"], "w": 1, "note": "ring thin and easily lost"}, {"char": "pileus_striation", "states": ["nonstriate", "short-striate"], "w": 2, "note": "margin smooth or barely lined"}, {"char": "uv_remnants_pileus", "states": ["absent", "patches"], "w": 1, "note": "cap usually bald"}, {"char": "pileus_color", "states": ["white", "cream/ivory", "tan", "brown"], "w": 1, "note": "pale caps"}, {"char": "bulb_form", "states": ["none", "fusiform-rooting"], "w": 1, "note": "base tapering rather than bulbous"}, {"char": "spore_amyloid", "states": ["amyloid"], "w": 3, "note": "subgenus Amanitina — confirmatory"}, {"char": "spore_shape", "states": ["elongate", "cylindric", "ellipsoid"], "w": 2, "note": "distinctly long spores (high Q)"}], "status": "prior", "observed": {"n_taxa": 0, "states": {}}, "max_support": 17}, {"id": "Roanokenses", "subgenus": "Amanitina", "label": "sect. Roanokenses", "common": "ringless lepidelloid Amanita", "gloss": "Powdery to shaggy veil everywhere, a ring that is floccose or missing altogether, a rooting or turnip-shaped base, and a smooth margin.", "review": "prior — treated as a section here per the locked vocabulary; several authors rank it as a subsection of Lepidella", "traits": [{"char": "annulus_type", "states": ["fragile/floccose", "absent"], "w": 3, "note": "ring floccose and evanescent, or none"}, {"char": "volva_form", "states": ["friable-floccose patches/warts", "powdery-mealy", "conical/pyramidal warts"], "w": 3, "note": "crumbly, powdery or warty veil — never a sac"}, {"char": "uv_remnants_pileus", "states": ["floccose", "powdery", "patches", "conical/pyramidal warts"], "w": 2, "note": "shaggy or mealy cap; some species (A. cokeri) carry frankly conical warts, which is why this trait alone does not separate Roanokenses from Lepidella"}, {"char": "bulb_form", "states": ["napiform", "fusiform-rooting", "abrupt"], "w": 3, "note": "turnip-shaped or rooting base"}, {"char": "pileus_striation", "states": ["nonstriate"], "w": 2, "note": "margin smooth"}, {"char": "pileus_color", "states": ["white", "cream/ivory", "tan"], "w": 1, "note": "typically pale"}, {"char": "margin_appendiculate", "states": ["true"], "w": 1, "note": "veil fragments often hang from the cap edge"}, {"char": "spore_amyloid", "states": ["amyloid"], "w": 3, "note": "subgenus Amanitina — confirmatory"}], "status": "prior", "observed": {"n_taxa": 1, "states": {"subgenus": ["Amanitina"], "section": ["Roanokenses"], "spore_amyloid": ["amyloid"], "spore_shape": ["ellipsoid", "elongate"], "clamps": ["present"], "volva_form": ["friable-floccose patches/warts"], "uv_tissue": ["mixed"], "pileus_color": ["cream/ivory", "white"], "pileus_surface": ["shiny", "viscid"], "context_color_change": ["unchanging"], "lamellae_attachment": ["narrowly adnate"], "lamellae_color": ["white", "yellow"], "lamellae_spacing": ["crowded"], "stipe_surface": ["smooth"], "odor": ["none"], "host_family": ["Fagaceae", "Pinaceae"], "region": ["North America"]}}, "max_support": 18}, {"id": "Lepidella", "subgenus": "Amanitina", "label": "sect. Lepidella", "common": "the warty solitary Amanita", "gloss": "Conical or pyramidal warts on the cap, a deeply rooting base, a shaggy or absent ring, and a smooth margin. The most 'spiky' looking section.", "review": "prior", "traits": [{"char": "uv_remnants_pileus", "states": ["conical/pyramidal warts", "floccose", "patches"], "w": 3, "note": "pointed pyramidal warts are the signature of this section"}, {"char": "volva_form", "states": ["conical/pyramidal warts", "friable-floccose patches/warts", "powdery-mealy"], "w": 3, "note": "veil breaks into hard warts"}, {"char": "bulb_form", "states": ["fusiform-rooting", "napiform", "abrupt"], "w": 3, "note": "long rooting base"}, {"char": "annulus_type", "states": ["fragile/floccose", "absent", "membranous skirt"], "w": 1, "note": "ring shaggy, often destroyed"}, {"char": "pileus_striation", "states": ["nonstriate"], "w": 2, "note": "margin smooth"}, {"char": "margin_appendiculate", "states": ["true"], "w": 2, "note": "cap edge hung with veil fragments"}, {"char": "pileus_color", "states": ["white", "cream/ivory", "tan", "brown"], "w": 1, "note": "usually pale"}, {"char": "spore_amyloid", "states": ["amyloid"], "w": 3, "note": "subgenus Amanitina — confirmatory"}], "status": "prior", "observed": {"n_taxa": 0, "states": {}}, "max_support": 18}, {"id": "Arenariae", "subgenus": "Amanitina", "label": "sect. Arenariae", "common": "sand-dune lepidelloid Amanita", "gloss": "A small, mostly Australasian/coastal group with a powdery-mealy veil and a smooth margin. Field circumscription is weak — treat a hit here as provisional.", "review": "PROVISIONAL — thin profile, deliberately low-weighted so it never outranks a well-supported section. Needs Bryce's review before the full crawl.", "traits": [{"char": "volva_form", "states": ["powdery-mealy", "friable-floccose patches/warts"], "w": 2, "note": "mealy veil"}, {"char": "uv_remnants_pileus", "states": ["powdery", "floccose"], "w": 2, "note": "mealy cap"}, {"char": "pileus_striation", "states": ["nonstriate"], "w": 1, "note": "margin smooth"}, {"char": "pileus_color", "states": ["white", "cream/ivory", "tan"], "w": 1, "note": "pale"}, {"char": "spore_amyloid", "states": ["amyloid"], "w": 2, "note": "subgenus Amanitina — confirmatory"}], "status": "prior", "observed": {"n_taxa": 0, "states": {}}, "max_support": 8}, {"id": "__limacella", "genus": "Limacella", "label": "Limacella", "common": "the slimy caps", "gloss": "A separate genus in the family: viscid cap, no volva, ring present or absent. Not divided into sections in this key.", "review": "n/a", "traits": [], "status": "container", "observed": {"n_taxa": 0, "states": {}}, "max_support": 0}, {"id": "__unplaced", "genus": "Amanita", "label": "Section not recorded", "common": "", "gloss": "Taxa whose section is not stated in the source. Under the “unknown never eliminates” rule these stay candidates and are shown here rather than dropped.", "review": "n/a", "traits": [], "status": "container", "observed": {"n_taxa": 0, "states": {}}, "max_support": 0}], "simple": {"intro": "Answer whatever you can see. Skip anything you are unsure about — leaving a row blank never rules anything out.", "questions": [{"char": "annulus_type", "prompt": "Is there a ring on the stem?", "hint": "Look for a skirt or a ragged zone partway up. If the mushroom is old the ring may have fallen off — pick “not sure” rather than guessing.", "type": "cat1", "label": "Ring (annulus) type", "states": [{"v": "absent", "label": "No ring at all"}, {"v": "membranous skirt", "label": "Yes — a distinct skirt"}, {"v": "fragile/floccose", "label": "Yes — but flimsy, shaggy or half-gone"}, {"v": "double", "label": "Yes — a double ring"}], "power": 0.25, "profile_weight": 19, "used_by": 8}, {"char": "volva_form", "prompt": "What is at the very base of the stem?", "hint": "Dig the whole base out of the ground — this is the single most informative character in the family, and it is destroyed by pulling the mushroom.", "type": "catN", "label": "Volva / universal-veil form", "states": [{"v": "saccate membranous", "label": "A loose bag or cup you can put a finger into"}, {"v": "limbate collar", "label": "A collar with a free rim on top of the bulb"}, {"v": "friable-floccose patches/warts", "label": "Crumbly patches or warts, no bag"}, {"v": "conical/pyramidal warts", "label": "Hard pointed warts"}, {"v": "powdery-mealy", "label": "Powdery or mealy, like flour"}, {"v": "circumscissile ring-zones", "label": "Concentric rings or bands around the bulb"}, {"v": "marginate-bulb rim", "label": "A sharp rim or gutter around the bulb"}, {"v": "absent", "label": "Nothing — the base is bare"}], "power": 0.556, "profile_weight": 26, "used_by": 9}, {"char": "pileus_striation", "prompt": "Is the edge of the cap lined or grooved?", "hint": "Hold the cap edge-on against the light. Radial lines that read through as grooves are what matters, not the colour streaking.", "type": "cat1", "label": "Cap margin striation", "states": [{"v": "nonstriate", "label": "Smooth — no lines"}, {"v": "short-striate", "label": "Lightly lined right at the rim"}, {"v": "long-striate/sulcate", "label": "Deeply grooved, well in from the rim"}], "power": 0.472, "profile_weight": 20, "used_by": 9}, {"char": "uv_remnants_pileus", "prompt": "Is anything left sitting on top of the cap?", "hint": "Rain washes these off, so their absence is weaker evidence than their presence.", "type": "catN", "label": "Veil remnants on pileus", "states": [{"v": "conical/pyramidal warts", "label": "Hard pointed warts"}, {"v": "patches", "label": "One or a few flat patches or sheets"}, {"v": "floccose", "label": "Soft shaggy scales or flakes"}, {"v": "powdery", "label": "Powder or meal"}, {"v": "absent", "label": "Nothing — the cap is bald"}], "power": 0.222, "profile_weight": 19, "used_by": 9}, {"char": "bulb_form", "prompt": "What shape is the very bottom of the stem?", "hint": "Judge this after you have cleaned the soil off.", "type": "cat1", "label": "Basal bulb form", "states": [{"v": "none", "label": "No bulb — the stem just ends"}, {"v": "globose/subglobose", "label": "A round ball"}, {"v": "napiform", "label": "Turnip-shaped"}, {"v": "marginate", "label": "A bulb with a distinct rim or shoulder"}, {"v": "fusiform-rooting", "label": "Tapering into a deep root"}, {"v": "abrupt", "label": "Swelling abruptly, like a spinning top"}], "power": 0.429, "profile_weight": 16, "used_by": 8}, {"char": "context_color_change", "prompt": "Does the cut flesh change colour?", "hint": "Slice the stem lengthwise and wait a few minutes.", "type": "cat1", "label": "Flesh colour change", "states": [{"v": "unchanging", "label": "No change"}, {"v": "reddening", "label": "Turns pink or red"}, {"v": "yellowing", "label": "Turns yellow"}, {"v": "other", "label": "Some other colour change"}], "power": 0.333, "profile_weight": 7, "used_by": 4}, {"char": "margin_appendiculate", "prompt": "Are there scraps of veil hanging off the cap edge?", "hint": "Little tags or a fringe on the rim of the cap, like torn tissue paper.", "type": "bool", "label": "Margin appendiculate", "states": [{"v": "true", "label": "Yes — a fringe of veil scraps"}, {"v": "false", "label": "No — the edge is clean"}], "power": 0.0, "profile_weight": 3, "used_by": 2}, {"char": "pileus_color", "prompt": "What colour is the cap?", "hint": "Pick every colour that applies — caps fade, and many species run through a range.", "type": "catN", "label": "Cap colour", "states": [{"v": "white", "label": "white"}, {"v": "cream/ivory", "label": "cream/ivory"}, {"v": "yellow", "label": "yellow"}, {"v": "orange", "label": "orange"}, {"v": "red", "label": "red"}, {"v": "pink", "label": "pink"}, {"v": "brown", "label": "brown"}, {"v": "tan", "label": "tan"}, {"v": "olive/green", "label": "olive/green"}, {"v": "gray", "label": "gray"}, {"v": "blackish", "label": "blackish"}], "power": 0.19, "profile_weight": 8, "used_by": 7}]}}};
+// ---- data shape: DATA.characters[], DATA.taxa[], DATA.matrix{tid:{cid:cell}},
+//                  DATA.conflicts[], DATA.sections{sections:[...]}
+const CH = DATA.characters, TAXA = DATA.taxa, M = DATA.matrix;
+const SECDATA = DATA.sections || {sections:[]};
+const SECS = SECDATA.sections.filter(s=>s.status==='prior');
+const CONTAINERS = SECDATA.sections.filter(s=>s.status==='container');
+const CHID = Object.fromEntries(CH.map(c=>[c.id,c]));
+const GROUPS = [...new Set(CH.map(c=>c.group))];
+
+// which characters the section profiles actually use — these are the ones that
+// answer "what section is this?", so the panel marks them.
+const SECTION_CHARS = new Set(SECS.flatMap(s=>s.traits.map(t=>t.char)));
+
+const TIERS = [
+  {id:'field',  label:'Field characters — what you can see in the woods'},
+  {id:'chem',   label:'Chemical spot tests — needs a reagent bottle'},
+  {id:'micro',  label:'Microscopy — needs a scope and Melzer’s'},
+  {id:'derived',label:'Taxonomic placement — normally the answer, not the question'},
+];
+const GROUP_ORDER = ['Veil','Stipe','Pileus','Lamellae','Odor','Ecology','Chemical','Spores','Microscopic','Taxonomic','Toxicity'];
+
+// Simple mode's question list is data, not markup: built and validated by
+// pipeline/build_sections.py, which asserts every question is a field-tier
+// character that some section profile actually uses.
+const SIMPLE = (SECDATA.simple && SECDATA.simple.questions) ? SECDATA.simple.questions : [];
+
+let sel = {};             // charId -> Set(values)   or {min,max} for numeric
+let mode = 'pick';        // 'pick' | 'simple' | 'key' | 'qa'
+let openGroups = new Set(['Veil','Stipe','Pileus']);
+let openTiers = new Set(['field']);
+let openSecs = new Set();     // section ids whose "why" panel is expanded
+let openBodies = new Set();   // section ids whose species list is collapsed-open state
+let openWhy = new Set();      // section ids whose plain-language "why" is open in Simple mode
+
+document.getElementById('datainfo').textContent =
+  `${TAXA.length} taxa · ${CH.filter(c=>!c.display_only).length} characters · ${SECS.length} sections · pilot data`;
+
+// ---------- state <-> URL ----------
+// The URL carries the mode alongside the selections, so a shared link reopens in
+// the same route the sender was using. Selections are stored in the SAME shape for
+// both modes — that is what lets Simple hand off to Advanced without translation.
+function saveURL(){
+  const o={};
+  for(const k in sel){ o[k] = sel[k] instanceof Set ? [...sel[k]] : sel[k]; }
+  const payload = {m: mode, s: o};
+  const s = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  history.replaceState(null,'', '#'+s);
+}
+function loadURL(){
+  if(!location.hash) return;
+  try{
+    const o=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));
+    // {m,s} is the current shape; a bare selection object is the pre-modes shape.
+    const s = (o && typeof o==='object' && o.s && typeof o.s==='object') ? o.s : o;
+    if(o && typeof o.m==='string' && ['pick','simple','key','qa'].includes(o.m)) mode=o.m;
+    else if(s!==o || Object.keys(s).length) mode='key';   // old link -> the key it was built for
+    for(const k in s){ if(k==='m'||k==='s') continue; sel[k] = Array.isArray(s[k]) ? new Set(s[k]) : s[k]; }
+  }catch(e){}
+}
+
+// ---------- filtering (order-independent; unknown never eliminates) ----------
+function cellMatch(char, cell, chosen){
+  // returns 'match' | 'mismatch' | 'unknown'
+  if(cell===undefined || cell===null) return 'unknown';
+  const v = cell.value;
+  if(char.type==='num'){
+    const lo = (v.ext_min!==undefined? v.ext_min : v.min);
+    const hi = (v.ext_max!==undefined? v.ext_max : v.max);
+    const cmin = chosen.min!==undefined&&chosen.min!=='' ? +chosen.min : -Infinity;
+    const cmax = chosen.max!==undefined&&chosen.max!=='' ? +chosen.max : Infinity;
+    return (cmin<=hi && cmax>=lo) ? 'match':'mismatch';
+  }
+  if(char.type==='bool'){
+    return chosen.has(String(v)) ? 'match':'mismatch';
+  }
+  const vals = Array.isArray(v)? v : [v];
+  for(const x of vals){ if(chosen.has(x)) return 'match'; }
+  return 'mismatch';
+}
+
+function activeSelections(){
+  const out=[];
+  for(const k in sel){
+    const c=CHID[k];
+    if(!c) continue;
+    if(c.type==='num'){ const s=sel[k]; if((s.min!==undefined&&s.min!=='')||(s.max!==undefined&&s.max!=='')) out.push([c,s]); }
+    else { if(sel[k] && sel[k].size) out.push([c,sel[k]]); }
+  }
+  return out;
+}
+
+function evaluate(){
+  const act = activeSelections();
+  const allow = document.getElementById('tol').checked ? 1 : 0;
+  const well = document.getElementById('welldesc').checked;
+  const rows=[];
+  for(const t of TAXA){
+    if(well && t.completeness < 0.30) { rows.push({t,status:'hidden'}); continue; }
+    let mism=0, unk=0, why=[];
+    for(const [char,chosen] of act){
+      const r = cellMatch(char, M[t.id][char.id], chosen);
+      if(r==='unknown') unk++;
+      else if(r==='mismatch'){ mism++; why.push(char); }
+    }
+    let status;
+    if(mism===0) status = unk>0 ? 'kept' : 'match';
+    else if(mism<=allow) status='tol';
+    else status='excluded';
+    rows.push({t,status,mism,unk,why});
+  }
+  return {act,rows};
+}
+
+// ---------- SECTION SCORING ----------
+// The same rule as taxa: a selection the profile says nothing about is NEUTRAL.
+// Sections are ranked, never eliminated — a conflicting section drops down the
+// page but keeps its candidate species visible.
+function scoreSections(act){
+  return SECS.map(s=>{
+    let support=0, conflict=0, neutral=0; const ev=[];
+    for(const [char,chosen] of act){
+      const tr = s.traits.find(t=>t.char===char.id);
+      if(!tr || char.type==='num'){ neutral++; continue; }   // profile silent -> neutral
+      const picked = [...chosen];
+      const hit = picked.some(v=>tr.states.includes(String(v)));
+      if(hit){ support+=tr.w; ev.push({char,tr,kind:'support',picked}); }
+      else   { conflict+=tr.w; ev.push({char,tr,kind:'conflict',picked}); }
+    }
+    const denom = support+conflict;
+    let status;
+    if(denom===0) status='unrated';
+    else if(conflict===0) status='fits';
+    else if(support>conflict) status='partial';
+    else status='atypical';
+    return {s, support, conflict, neutral, net:support-conflict,
+            fit: denom? support/denom : null, status, ev};
+  });
+}
+
+// Shared by both modes so the two can never disagree about which species sit in
+// which section, or about how sections are ordered.
+function bucketBySection(inc){
+  const bySec=new Map(), limacella=[], unplaced=[];
+  for(const r of inc){
+    const t=r.t;
+    if(t.genus && t.genus!=='Amanita'){ limacella.push(r); continue; }
+    if(!t.section){ unplaced.push(r); continue; }
+    if(!bySec.has(t.section)) bySec.set(t.section,[]);
+    bySec.get(t.section).push(r);
+  }
+  return {bySec, limacella, unplaced};
+}
+const SEC_RANK = {fits:0, partial:1, unrated:2, atypical:3};
+function rankSections(act, bySec){
+  const scored = scoreSections(act);
+  scored.sort((a,b)=> SEC_RANK[a.status]-SEC_RANK[b.status]
+                   || b.net-a.net
+                   || (bySec.get(b.s.id)||[]).length-(bySec.get(a.s.id)||[]).length
+                   || a.s.id.localeCompare(b.s.id));
+  return scored;
+}
+
+function confClass(c){ return 'conf-'+(c||'med'); }
+function esc(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+
+// ---------- render ----------
+// One evaluation feeds BOTH routes. Simple and Advanced are two presentations of
+// the same computation — they cannot disagree, and switching modes mid-way keeps
+// every answer.
+function render(){
+  saveURL();
+  const {act,rows}=evaluate();
+  const inc = rows.filter(r=>r.status==='match'||r.status==='kept'||r.status==='tol');
+  const excl = rows.filter(r=>r.status==='excluded');
+  const {bySec, limacella, unplaced} = bucketBySection(inc);
+  const scored = rankSections(act, bySec);
+  const vm = {act, rows, inc, excl, bySec, limacella, unplaced, scored};
+  renderKey(vm);
+  renderSimple(vm);
+}
+
+function renderKey({act, rows, inc, excl, bySec, limacella, unplaced, scored}){
+  document.getElementById('ncount').textContent = inc.length;
+  const keptN = inc.filter(r=>r.status==='kept').length;
+  const kn=document.getElementById('keptnote');
+  if(keptN){ kn.classList.remove('hidden'); kn.textContent = `${keptN} kept despite unknown data`; }
+  else kn.classList.add('hidden');
+
+  const exclBySec = new Map();
+  for(const r of excl){ const k=r.t.section||'—'; exclBySec.set(k,(exclBySec.get(k)||0)+1); }
+
+  // headline
+  const leadBox=document.getElementById('lead');
+  const evaluated = scored.filter(x=>x.status==='fits'||x.status==='partial');
+  const secnote=document.getElementById('secnote');
+  if(!act.length){
+    leadBox.innerHTML = `<div class="prior-note">Pick any characters on the left — start with the
+      <b>field characters</b>. The sections below re-rank live, and species stay listed under each one.
+      Nothing is ever eliminated for missing data.</div>`;
+    secnote.classList.add('hidden');
+  } else if(evaluated.length){
+    const top=evaluated[0], second=evaluated[1];
+    const clear = !second || (top.net - second.net) >= 3;
+    leadBox.innerHTML = `<div class="suggest" style="border-style:solid;border-color:var(--accent)">
+      ${clear? 'Most likely section:' : 'Best fit so far:'}
+      <b style="color:var(--accent);font-size:15px">${esc(top.s.label)}</b>
+      <span style="color:var(--muted)">${top.s.common?'— '+esc(top.s.common):''}</span>
+      ${clear? '' : `<span style="color:var(--muted)"> (close with ${esc(second.s.label)} — add another character to separate them)</span>`}
+      </div>`;
+    secnote.classList.remove('hidden');
+    secnote.textContent = `${evaluated.length} section${evaluated.length>1?'s':''} fit your selections`;
+  } else {
+    leadBox.innerHTML = `<div class="prior-note">Your selections don’t yet touch any section-level
+      character. Try <b>ring type</b>, <b>volva form</b>, <b>cap margin striation</b> or
+      <b>veil remnants on the cap</b> — those four separate the sections best.</div>`;
+    secnote.classList.add('hidden');
+  }
+
+  // section cards — promoted get a full card, demoted (atypical) get one compact
+  // line each so they stay on the page (they are ranked down, never ruled out).
+  const box=document.getElementById('sections'); box.innerHTML='';
+  const quiet=[], demoted=[];
+  for(const sc of scored){
+    const cands = bySec.get(sc.s.id)||[];
+    if(sc.status==='atypical'){ demoted.push([sc,cands]); continue; }
+    if(!cands.length && sc.status==='unrated'){ quiet.push(sc); continue; }
+    box.appendChild(sectionCard(sc, cands, exclBySec.get(sc.s.id)||0, act));
+  }
+  // containers: Limacella + section-not-recorded (never hidden — rule 2)
+  for(const g of CONTAINERS){
+    const cands = g.id==='__limacella'? limacella : unplaced;
+    if(!cands.length) continue;
+    box.appendChild(sectionCard({s:g,support:0,conflict:0,neutral:0,net:0,fit:null,status:'container',ev:[]},
+                                cands, 0, act));
+  }
+  if(demoted.length){
+    const d=document.createElement('div'); d.className='sec atypical demotedbox'; d.style.marginTop='14px';
+    const nTaxa = demoted.reduce((a,[,c])=>a+c.length,0);
+    let h=`<div class="hd" style="cursor:default"><div>
+        <h3 style="font-size:13.5px">Unlikely given your selections
+          <span class="common">— ranked down, not ruled out</span></h3>
+        <div class="gloss">${demoted.length} section${demoted.length>1?'s':''} whose trait profile disagrees
+          with something you picked${nTaxa?`, still holding ${nTaxa} candidate ${nTaxa>1?'taxa':'taxon'}`:''}.
+          The profiles are priors, not rules — if the specimen is atypical, look here.</div>
+      </div></div><div class="body" style="padding-top:8px">`;
+    for(const [sc,cands] of demoted){
+      h+=`<div style="font-size:12.5px;margin:4px 0">
+        <b>${esc(sc.s.label)}</b>
+        <span style="color:var(--bad)">−${sc.conflict}</span>${sc.support?` <span style="color:var(--accent)">+${sc.support}</span>`:''}
+        ${cands.length? '· '+cands.map(r=>`<a href="#" class="dt" data-id="${esc(r.t.id)}"><i>${esc(r.t.name)}</i></a>`).join(', ')
+                      : '<span style="color:var(--muted)">· no candidate in this dataset</span>'}
+      </div>`;
+    }
+    h+='</div>';
+    d.innerHTML=h;
+    d.querySelectorAll('a.dt').forEach(a=>a.onclick=(e)=>{
+      e.preventDefault();
+      openDrawer(TAXA.find(t=>t.id===a.dataset.id), act);
+    });
+    box.appendChild(d);
+  }
+  if(quiet.length){
+    const d=document.createElement('div'); d.className='prior-note';
+    d.innerHTML = `Other sections with no candidate in this pilot dataset and no evidence yet: `+
+      quiet.map(x=>`<span class="chip">${esc(x.s.label)}</span>`).join(' ')+
+      `<br>They are not ruled out — the pilot only covers ${TAXA.length} of ~1,000+ taxa.`;
+    box.appendChild(d);
+  }
+
+  // provenance note for the priors
+  const pn=document.createElement('div'); pn.className='prior-note';
+  pn.innerHTML = `<b>How section fit is computed.</b> ${esc(SECDATA.disclaimer||'')}
+    Species lists under each section come from the source-derived matrix, with the usual rule:
+    a taxon with no recorded value for a character you selected stays a candidate.`;
+  box.appendChild(pn);
+
+  // excluded
+  const exc=document.getElementById('excluded'); exc.innerHTML='';
+  for(const r of excl) exc.appendChild(card(r,act));
+
+  suggestNext(inc.map(r=>r.t), act, scored);
+  renderChars();
+}
+
+// ---------- SIMPLE VIEW ----------
+// Same sel object, same evaluate(), same rankSections(). The only thing Simple
+// adds is plain-English labels and a shorter question list.
+const SQ = new Map(SIMPLE.map(q=>[q.char,q]));
+function plainState(charId, v){
+  const q=SQ.get(charId); if(!q) return String(v);
+  const s=q.states.find(x=>x.v===String(v));
+  return s? s.label : String(v);
+}
+function plainAll(charId, vals){ return vals.map(v=>plainState(charId,v)).join(' / '); }
+
+// The section IS the answer, so it gets the headline everywhere in Simple mode.
+// Rank abbreviation stays roman, the epithet is italicised, per botanical convention.
+function secTitle(s){
+  const m=String(s.label||'').match(/^((?:sub)?(?:sect|ser|gen)\.)\s+(.+)$/);
+  return m ? `${esc(m[1])} <i>${esc(m[2])}</i>` : `<i>${esc(s.label||'')}</i>`;
+}
+
+function renderSimple({act, inc, bySec, limacella, unplaced, scored}){
+  const qbox=document.getElementById('squestions');
+  document.getElementById('s-intro').textContent =
+    (SECDATA.simple && SECDATA.simple.intro) || '';
+
+  // ---- the checklist: every question visible at once, none of them required ----
+  qbox.innerHTML='';
+  let answered=0;
+  for(const q of SIMPLE){
+    const cur = sel[q.char] instanceof Set ? sel[q.char] : new Set();
+    if(cur.size) answered++;
+    const row=document.createElement('div');
+    row.className='qrow'+(cur.size?' answered':'');
+    row.innerHTML=`<div class="q">${esc(q.prompt)}</div><div class="qh">${esc(q.hint||'')}</div>`;
+    const states=document.createElement('div'); states.className='states';
+    const unsure=document.createElement('span');
+    unsure.className='state unsure'+(cur.size?'':' on');
+    unsure.textContent="Not sure / can't tell";
+    unsure.onclick=()=>{ delete sel[q.char]; render(); };
+    states.appendChild(unsure);
+    for(const st of q.states){
+      const b=document.createElement('span');
+      b.className='state'+(cur.has(st.v)?' on':'');
+      b.textContent=st.label;
+      b.title=st.v;                      // the controlled-vocabulary term, on hover
+      b.onclick=()=>{
+        const s = sel[q.char] instanceof Set ? sel[q.char] : new Set();
+        s.has(st.v)? s.delete(st.v) : s.add(st.v);
+        if(s.size) sel[q.char]=s; else delete sel[q.char];
+        render();
+      };
+      states.appendChild(b);
+    }
+    row.appendChild(states);
+    qbox.appendChild(row);
+  }
+
+  document.getElementById('s-progress').textContent =
+    answered? `${answered} of ${SIMPLE.length} answered` : 'nothing answered yet';
+  const steps=document.getElementById('s-steps'); steps.innerHTML='';
+  for(const q of SIMPLE){
+    const i=document.createElement('i');
+    if(sel[q.char] instanceof Set && sel[q.char].size) i.className='on';
+    steps.appendChild(i);
+  }
+
+  // ---- the answer ----
+  const out=document.getElementById('sanswer'); out.innerHTML='';
+  const extra = act.filter(a=>!SQ.has(a[0].id)).length;
+
+  if(!act.length){
+    out.innerHTML=`<div class="prior-note">Answer whatever you can on the left and the most
+      likely <b>group</b> (section) appears here, with every species it could be listed
+      underneath. There is no wrong order, and a blank row never rules anything out.</div>`;
+    return;
+  }
+
+  const evaluated = scored.filter(x=>x.status==='fits'||x.status==='partial');
+  const demoted   = scored.filter(x=>x.status==='atypical');
+
+  if(!evaluated.length){
+    out.innerHTML=`<div class="prior-note">Nothing you have answered yet points at a particular
+      group. The rows that separate the groups best are <b>the base of the stem</b>,
+      <b>the cap edge</b> and <b>what is left on top of the cap</b> — try one of those.</div>`;
+  } else {
+    const top=evaluated[0], second=evaluated[1];
+    const clear = !second || (top.net - second.net) >= 3;
+    const cands = bySec.get(top.s.id)||[];
+
+    const big=document.createElement('div'); big.className='bigsec';
+    big.innerHTML=`<div class="kicker">${clear?'Most likely group':'Best fit so far'}</div>
+      <h2>${secTitle(top.s)}</h2>
+      <div class="sci">${top.s.subgenus?`subgenus <i>${esc(top.s.subgenus)}</i>`:''}${top.s.common?`${top.s.subgenus?' · ':''}${esc(top.s.common)}`:''}</div>
+      <div class="gloss">${esc(top.s.gloss||'')}</div>`;
+    if(!clear && second){
+      const c=document.createElement('div'); c.className='prior-note'; c.style.marginTop='8px';
+      c.innerHTML=`Very close with <b>${secTitle(second.s)}</b>${second.s.common?
+        ` (${esc(second.s.common)})`:''} — answer one more row to separate them.`;
+      big.appendChild(c);
+    }
+    if(top.s.danger){
+      const w=document.createElement('div'); w.className='danger'; w.style.marginTop='10px';
+      w.innerHTML=`⚠ ${esc(top.s.danger)}`;
+      big.appendChild(w);
+    }
+    big.appendChild(whyPlain(top, extra));
+    out.appendChild(big);
+
+    // full candidate species list — the user asked for every one, not examples
+    const h=document.createElement('div');
+    h.style.cssText='font-size:12.5px;color:var(--muted);margin:14px 0 6px';
+    const kept=cands.filter(r=>r.status==='kept').length;
+    h.innerHTML = cands.length
+      ? `<b style="color:var(--fg)">${cands.length===1?'The one species in this group still possible'
+                                                     :'All '+cands.length+' species in this group still possible'}</b>`
+        + (kept?` · ${cands.length===1?'it has':(kept===1?'one of them has':kept+' of them have')} no recorded value for something you answered, so ${kept===1?'it stays':'they stay'} on the list`:'')
+        + ` — tap ${cands.length===1?'it':'any one'} for the full description.`
+      : `No species from this group is in the pilot dataset yet — the pilot covers ${TAXA.length} of ~1,000+ taxa.`;
+    out.appendChild(h);
+    if(cands.length){
+      const g=document.createElement('div'); g.className='cardgrid';
+      cands.slice().sort((a,b)=>(a.status==='kept')-(b.status==='kept')||b.t.completeness-a.t.completeness)
+           .forEach(r=>g.appendChild(card(r,act)));
+      out.appendChild(g);
+    }
+
+    // runners-up: still fit, just less well
+    for(const sc of evaluated.slice(1)){
+      const cs=bySec.get(sc.s.id)||[];
+      const r=document.createElement('div'); r.className='runner';
+      r.innerHTML=`<div style="font-size:13px"><b>${secTitle(sc.s)}</b>
+          <span style="color:var(--muted)">${sc.s.common?'— '+esc(sc.s.common)+' ':''}· also fits, less well</span></div>
+        <div class="gloss" style="font-size:12px;color:var(--muted);margin-top:2px">${esc(sc.s.gloss||'')}</div>`;
+      const list=document.createElement('div');
+      list.style.cssText='font-size:12.5px;margin-top:6px';
+      list.innerHTML = cs.length
+        ? cs.map(x=>`<a href="#" class="dt" data-id="${esc(x.t.id)}"><i>${esc(x.t.name)}</i></a>`).join(', ')
+        : '<span style="color:var(--muted)">no species from this group in the pilot dataset</span>';
+      r.appendChild(list);
+      out.appendChild(r);
+    }
+  }
+
+  // other genera / unplaced — never hidden
+  const others=[...limacella, ...unplaced];
+  if(others.length){
+    const o=document.createElement('div'); o.className='runner';
+    o.innerHTML=`<div style="font-size:13px"><b>Outside the Amanita sections</b>
+        <span style="color:var(--muted)">— other genera in the family, or no section recorded</span></div>
+      <div style="font-size:12.5px;margin-top:6px">`+
+      others.map(x=>`<a href="#" class="dt" data-id="${esc(x.t.id)}"><i>${esc(x.t.name)}</i></a>`).join(', ')+`</div>`;
+    out.appendChild(o);
+  }
+
+  // demoted — ranked down, never ruled out (rule 2 at section level)
+  if(demoted.length){
+    const nTaxa=demoted.reduce((a,x)=>a+((bySec.get(x.s.id)||[]).length),0);
+    const d=document.createElement('div'); d.className='runner'; d.style.marginTop='14px';
+    let hh=`<div style="font-size:13px"><b>Unlikely, but not ruled out</b></div>
+      <div class="gloss" style="font-size:12px;color:var(--muted);margin:3px 0 6px">
+        ${demoted.length} group${demoted.length>1?'s':''} where something you answered is
+        unusual${nTaxa?`, still holding ${nTaxa} species`:''}. Odd specimens
+        happen — if nothing above looks right, look here.</div>`;
+    for(const sc of demoted){
+      const cs=bySec.get(sc.s.id)||[];
+      hh+=`<div style="font-size:12.5px;margin:3px 0"><b>${secTitle(sc.s)}</b>
+        ${sc.s.common?`<span style="color:var(--muted)">${esc(sc.s.common)}</span>`:''}
+        ${cs.length? '· '+cs.map(x=>`<a href="#" class="dt" data-id="${esc(x.t.id)}"><i>${esc(x.t.name)}</i></a>`).join(', ')
+                   : '<span style="color:var(--muted)">· no species in this dataset</span>'}</div>`;
+    }
+    d.innerHTML=hh;
+    out.appendChild(d);
+  }
+
+  const pn=document.createElement('div'); pn.className='prior-note'; pn.style.marginTop='14px';
+  pn.innerHTML=`<b>How this works.</b> Groups are ranked, never eliminated. A species with no
+    recorded value for something you answered stays on the list rather than disappearing.
+    ${esc(SECDATA.disclaimer||'')}
+    <div style="margin-top:8px"><a href="#" id="s-to-key">Open the full character key with these
+      ${act.length} answer${act.length>1?'s':''} kept →</a></div>`;
+  out.appendChild(pn);
+
+  out.querySelectorAll('a.dt').forEach(a=>a.onclick=(e)=>{
+    e.preventDefault(); openDrawer(TAXA.find(t=>t.id===a.dataset.id), act);
+  });
+  const link=out.querySelector('#s-to-key');
+  if(link) link.onclick=(e)=>{e.preventDefault(); switchTab('key');};
+}
+
+// Plain-English account of why the leading group is leading. Support and conflict
+// only — a character the profile is silent about is reported as neutral, never against.
+function whyPlain(sc, extra){
+  const box=document.createElement('div'); box.className='plainwhy';
+  const open=openWhy.has(sc.s.id);
+  const a=document.createElement('a'); a.href='#'; a.style.textDecoration='none';
+  a.textContent=(open?'▾':'▸')+' why this group?';
+  a.onclick=(e)=>{e.preventDefault(); openWhy.has(sc.s.id)?openWhy.delete(sc.s.id):openWhy.add(sc.s.id); render();};
+  box.appendChild(a);
+  if(!open) return box;
+  const d=document.createElement('div'); d.style.marginTop='6px';
+  let h='';
+  for(const e of sc.ev){
+    const said = SQ.has(e.char.id) ? plainAll(e.char.id, e.picked) : e.picked.join(', ');
+    const want = SQ.has(e.char.id) ? plainAll(e.char.id, e.tr.states) : e.tr.states.join(' / ');
+    h += e.kind==='support'
+      ? `<div><span class="ok">✓</span> You said “${esc(said)}” — ${esc(e.tr.note)}</div>`
+      : `<div><span class="no">✕</span> You said “${esc(said)}”, and this group usually shows ${esc(want)}. Counted against it, but it is still on the page.</div>`;
+  }
+  if(sc.neutral) h+=`<div style="opacity:.75;margin-top:4px">${sc.neutral} other answer${sc.neutral>1?'s':''} that this group says nothing about — counted as neutral, never against.</div>`;
+  if(extra) h+=`<div style="opacity:.75">${extra} answer${extra>1?'s':''} carried over from the full key are included in the ranking.</div>`;
+  h+=`<div style="opacity:.75;margin-top:4px">These group descriptions are expert priors, not measurements — they rank, they never eliminate.</div>`;
+  d.innerHTML=h; box.appendChild(d);
+  return box;
+}
+
+function sectionCard(sc, cands, nExcl, act){
+  const s=sc.s;
+  const d=document.createElement('div');
+  d.className='sec '+sc.status+(sc.status==='fits'&&sc.support>0?' lead':'');
+  const denom=sc.support+sc.conflict;
+  const sw = denom? Math.round(100*sc.support/denom):0;
+  const cw = denom? 100-sw:0;
+  const statusLabel = {
+    fits:'fits every section character you chose',
+    partial:'mostly fits',
+    atypical:'atypical for your selections',
+    unrated:'no section evidence yet',
+    container:''
+  }[sc.status];
+  const kept = cands.filter(r=>r.status==='kept').length;
+  const bodyOpen = openBodies.has(s.id) || cands.length<=12;
+
+  d.innerHTML = `
+    <div class="hd">
+      <div>
+        <h3>${esc(s.label)} ${s.common?`<span class="common">— ${esc(s.common)}</span>`:''}</h3>
+        <div class="gloss">${esc(s.gloss||'')}</div>
+      </div>
+      <div class="right">
+        <div style="font-size:20px;font-weight:700">${cands.length}</div>
+        <div class="meta" style="font-size:11px;color:var(--muted)">candidate${cands.length===1?'':'s'}${nExcl?` · ${nExcl} ruled out`:''}</div>
+        ${denom?`<div class="fitbar"><i class="s" style="width:${sw}%"></i><i class="c" style="width:${cw}%"></i></div>`:''}
+        <div class="meta" style="font-size:11px;color:var(--muted);margin-top:3px">${esc(statusLabel)}</div>
+      </div>
+    </div>
+    <div class="body"></div>`;
+
+  const body=d.querySelector('.body');
+
+  if(s.danger && (sc.status==='fits'||sc.status==='partial')){
+    const w=document.createElement('div'); w.className='danger';
+    w.innerHTML=`⚠ ${esc(s.danger)}`;
+    body.appendChild(w);
+  }
+
+  if(sc.ev.length){
+    const why=document.createElement('div'); why.className='why-sec';
+    const open=openSecs.has(s.id);
+    let detail='';
+    if(open){
+      detail = '<div style="margin-top:5px">'
+        + sc.ev.map(e=>
+            `<div>${e.kind==='support'?'<span class="ok">✓</span>':'<span class="no">✕</span>'}
+              <b>${esc(e.char.label)}</b>: you chose <i>${esc(e.picked.join(', '))}</i>;
+              profile expects <i>${esc(e.tr.states.join(' / '))}</i> (weight ${e.tr.w}) — ${esc(e.tr.note)}</div>`
+          ).join('')
+        + (sc.neutral?`<div style="margin-top:4px;opacity:.75">${sc.neutral} other selection${sc.neutral>1?'s':''} the profile is silent about — counted as neutral, never against.</div>`:'')
+        + `<div style="margin-top:4px;opacity:.75">Profile status: ${esc(s.review||'')}. `
+        + (s.observed && s.observed.n_taxa? `Coded taxa in this section in the current dataset: ${s.observed.n_taxa}.`:'No coded taxa in this section yet.')
+        + '</div></div>';
+    }
+    why.innerHTML = `<a href="#" style="text-decoration:none">${open?'▾':'▸'} why this ranking?</a>` + detail;
+    why.querySelector('a').onclick=(e)=>{e.preventDefault();e.stopPropagation();
+      openSecs.has(s.id)?openSecs.delete(s.id):openSecs.add(s.id); render();};
+    body.appendChild(why);
+  }
+
+  if(!cands.length){
+    const e=document.createElement('div'); e.className='empty';
+    e.textContent = nExcl
+      ? `No candidates left here — ${nExcl} taxon${nExcl>1?'a':''} in this section were ruled out by a recorded value that contradicts your selection.`
+      : 'No taxon from this section is in the pilot dataset yet.';
+    body.appendChild(e);
+  } else {
+    const hdr=document.createElement('div'); hdr.className='meta';
+    hdr.style.cssText='font-size:11.5px;color:var(--muted);margin-top:8px';
+    hdr.textContent = `${cands.length} possible species${kept?` · ${kept} kept despite unknown data`:''}`;
+    body.appendChild(hdr);
+    const g=document.createElement('div'); g.className='cardgrid';
+    cands.sort((a,b)=> (a.status==='kept')-(b.status==='kept') || b.t.completeness-a.t.completeness);
+    if(bodyOpen){ for(const r of cands) g.appendChild(card(r,act)); }
+    body.appendChild(g);
+    if(!bodyOpen){
+      const more=document.createElement('a'); more.href='#'; more.textContent=`show all ${cands.length}`;
+      more.onclick=(e)=>{e.preventDefault();openBodies.add(s.id);render();};
+      body.appendChild(more);
+    }
+  }
+  d.querySelector('.hd').onclick=()=>{ openSecs.has(s.id)?openSecs.delete(s.id):openSecs.add(s.id); render(); };
+  return d;
+}
+
+function card(r,act){
+  const t=r.t, d=document.createElement('div');
+  d.className='card'+(r.status==='kept'?' kept':'')+(r.status==='excluded'?' excluded':'');
+  const sub=[t.subgenus,t.section].filter(Boolean).join(' · ');
+  let b='';
+  if(r.status==='kept') b='<span class="badge kept">unknown-kept</span>';
+  if(r.status==='match') b='<span class="badge ok">match</span>';
+  if(r.status==='tol') b='<span class="badge">1 mismatch</span>';
+  d.innerHTML=`<h4>${esc(t.name)}</h4><div class="meta">${esc(sub||t.genus)}</div>${b}
+    <div class="meter"><i style="width:${Math.round(t.completeness*100)}%"></i></div>
+    <div class="meta" style="margin-top:3px">${t.coded_characters} chars · ${Math.round(t.completeness*100)}% described${t.is_stub?' · stub':''}</div>
+    ${r.status==='excluded'&&r.why&&r.why.length?`<div class="why">✕ ${r.why.map(c=>esc(c.label)).join(', ')}</div>`:''}`;
+  d.onclick=(e)=>{e.stopPropagation();openDrawer(t,act);};
+  return d;
+}
+
+// ---------- best next character ----------
+// Two signals, combined: how well the character splits the remaining TAXA
+// (information-gain-ish, as before) and how well it splits the remaining
+// SECTIONS (per the profiles). Weighted down hard for microscopy unless the
+// user has said they have a scope.
+function tierFactor(c){
+  const micro = document.getElementById('micro').checked;
+  if(c.tier==='micro')  return micro? 0.9 : 0.12;
+  if(c.tier==='chem')   return micro? 0.7 : 0.45;
+  if(c.tier==='derived')return 0.05;
+  return 1;
+}
+function sectionPower(c, live){
+  // how many distinct expectations do the live sections have for this character?
+  if(!live.length) return 0;
+  const sigs=new Set(); let covered=0;
+  for(const sc of live){
+    const tr=sc.s.traits.find(t=>t.char===c.id);
+    if(!tr){ sigs.add('~'); continue; }
+    covered++; sigs.add(tr.states.slice().sort().join('|'));
+  }
+  if(covered<2) return 0;
+  return (sigs.size-1)/Math.max(1,live.length-1);   // 0..1
+}
+function suggestNext(cands, act, scored){
+  const box=document.getElementById('suggest');
+  const chosen=new Set(act.map(a=>a[0].id));
+  const live = scored.filter(x=>x.status!=='atypical');
+  if(cands.length<=1){ box.classList.add('hidden'); return; }
+  let best=null,bestScore=-1,bestWhy='';
+  for(const c of CH){
+    if(c.display_only||chosen.has(c.id)) continue;
+    const seen=new Map(); let known=0;
+    for(const t of cands){ const cell=M[t.id][c.id]; if(!cell) continue; known++;
+      const vals=Array.isArray(cell.value)?cell.value:[cell.value];
+      for(const v of vals){ const key=c.type==='num'?'num':v; seen.set(key,(seen.get(key)||0)+1);} }
+    const groups=[...seen.values()]; const distinct=groups.length;
+    const balance = known? 1 - Math.max(...groups)/known : 0;
+    const cover = known/cands.length;
+    const taxonScore = known>=2 ? (distinct-1)*balance*cover : 0;
+    const secScore = sectionPower(c, live);
+    const raw = (taxonScore + 2.2*secScore) * (c.primary?1.4:1) * (1+c.weight/12) * tierFactor(c);
+    if(raw>bestScore){ bestScore=raw; best=c;
+      bestWhy = secScore>0.15 && secScore*2.2>taxonScore
+        ? 'it separates the sections still in play'
+        : 'it splits the remaining candidates most evenly'; }
+  }
+  if(!best||bestScore<=0){ box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  const tierTag = best.tier==='micro'? ' <span class="chip">microscope</span>'
+                : best.tier==='chem' ? ' <span class="chip">reagent</span>' : '';
+  box.innerHTML=`Try next: <b>${esc(best.label)}</b>${tierTag} — ${bestWhy}.
+    <span class="help" title="${esc(best.help||'')}">?</span>`;
+}
+
+// ---------- character panel ----------
+function renderChars(){
+  const wrap=document.getElementById('chars'); wrap.innerHTML='';
+  const microOn=document.getElementById('micro').checked;
+  for(const tier of TIERS){
+    const cs=CH.filter(c=>c.tier===tier.id && !c.display_only);
+    if(!cs.length) continue;
+    const anyActive = cs.some(c=>isActive(c));
+    // microscopy + derived stay out of the way unless asked for (or already used)
+    const collapsed = !(openTiers.has(tier.id) || anyActive ||
+                        (tier.id==='chem') || (tier.id==='micro' && microOn));
+    const band=document.createElement('div'); band.className='tierband';
+    const nAct = cs.filter(isActive).length;
+    band.innerHTML=`<div class="th"><span>${collapsed?'▸':'▾'} ${esc(tier.label)}</span>
+        <span class="rule"></span><span>${nAct?nAct+' active':cs.length}</span></div>`;
+    band.querySelector('.th').onclick=()=>{ openTiers.has(tier.id)?openTiers.delete(tier.id):openTiers.add(tier.id); render(); };
+    if(!collapsed){
+      const gs=[...new Set(cs.map(c=>c.group))]
+        .sort((a,b)=>GROUP_ORDER.indexOf(a)-GROUP_ORDER.indexOf(b));
+      for(const g of gs){
+        const gc=cs.filter(c=>c.group===g).sort((a,b)=>
+          (SECTION_CHARS.has(b.id)-SECTION_CHARS.has(a.id))||(b.primary-a.primary)||(b.weight-a.weight));
+        const grp=document.createElement('div'); grp.className='grp';
+        const activeN=gc.filter(isActive).length;
+        grp.innerHTML=`<h3 data-g="${esc(g)}">${esc(g)} <span class="n">${activeN?activeN+' active':gc.length}</span></h3>`;
+        const body=document.createElement('div'); body.className='body';
+        if(!openGroups.has(g)) body.style.display='none';
+        for(const c of gc) body.appendChild(charRow(c));
+        grp.appendChild(body);
+        grp.querySelector('h3').onclick=()=>{ openGroups.has(g)?openGroups.delete(g):openGroups.add(g); render(); };
+        band.appendChild(grp);
+      }
+    }
+    wrap.appendChild(band);
+  }
+}
+function isActive(c){
+  const s=sel[c.id];
+  return !!(s && (s instanceof Set ? s.size : (s.min||s.max)));
+}
+function charRow(c){
+  const d=document.createElement('div'); d.className='char';
+  const star=c.primary?'<span class="star" title="primary diagnostic">★</span>':'';
+  const secm=SECTION_CHARS.has(c.id)?'<span class="secmark" title="used to rank sections">§</span>':'';
+  d.innerHTML=`<div class="lab">${star}${secm}<span>${esc(c.label)}</span>${c.unit?`<span class="num"><span class="unit">(${esc(c.unit)})</span></span>`:''}<span class="help" title="${esc(c.help||'')}">?</span></div>`;
+  if(c.type==='num'){
+    const s=sel[c.id]||{}; const box=document.createElement('div'); box.className='num';
+    box.innerHTML=`<input type="number" step="any" placeholder="min" value="${s.min??''}"><span>–</span><input type="number" step="any" placeholder="max" value="${s.max??''}"><span class="unit">${esc(c.unit||'')}</span>`;
+    const [mn,mx]=box.querySelectorAll('input');
+    const upd=()=>{ sel[c.id]={min:mn.value,max:mx.value}; render(); };
+    mn.onchange=upd; mx.onchange=upd;
+    d.appendChild(box);
+  } else {
+    const box=document.createElement('div'); box.className='states';
+    const cur=sel[c.id]||new Set();
+    const states = c.type==='bool'? ['true','false'] : c.states;
+    for(const st of states){
+      const b=document.createElement('span'); b.className='state'+(cur.has(st)?' on':''); b.textContent=st;
+      b.onclick=()=>{ let s=sel[c.id] instanceof Set?sel[c.id]:new Set(); s.has(st)?s.delete(st):s.add(st); if(s.size)sel[c.id]=s; else delete sel[c.id]; render(); };
+      box.appendChild(b);
+    }
+    d.appendChild(box);
+  }
+  return d;
+}
+
+// ---------- detail drawer ----------
+function openDrawer(t,act){
+  const chosen=new Set((act||[]).map(a=>a[0].id));
+  const b=document.getElementById('drawerbody');
+  let rows='';
+  for(const g of GROUPS){
+    const cs=CH.filter(c=>c.group===g);
+    const coded=cs.filter(c=>M[t.id][c.id]);
+    if(!coded.length) continue;
+    rows+=`<div class="k" style="margin-top:12px;color:var(--accent)">${esc(g)}</div>`;
+    for(const c of coded){
+      const cell=M[t.id][c.id]; let v=cell.value;
+      if(c.type==='num') v = `${v.min}–${v.max}${v.ext_min!==undefined?` (${v.ext_min}–${v.ext_max})`:''} ${c.unit||''}`;
+      else if(Array.isArray(v)) v=v.join(', ');
+      const codes = cell.source_color_codes? ` <span class="chip">codes: ${esc(cell.source_color_codes.join(', '))}</span>`:'';
+      const fl = cell.flag? ` <span class="flag">⚑${esc(cell.flag)}</span>`:'';
+      const hit = chosen.has(c.id)?'style="background:#12261a;border-radius:6px;padding:4px 6px"':'';
+      rows+=`<div class="cellrow"><div ${hit}><span class="k">${esc(c.label)}</span> · <span class="badge ${confClass(cell.conf)}">${esc(cell.conf)}</span> <span class="conf-${cell.conf}">${esc(v)}</span>${codes}${fl}
+        <div class="src">“${esc(cell.src||'')}” <span style="opacity:.6">— via ${esc(cell.by)}</span></div></div></div>`;
+    }
+  }
+  b.innerHTML=`<h2>${esc(t.name)}</h2>
+    <div class="meta">${esc([t.subgenus,t.section].filter(Boolean).join(' · ')||t.genus)} · ${Math.round(t.completeness*100)}% described (${t.coded_characters} characters)${t.is_stub?' · <b style="color:var(--warn)">stub</b>':''}</div>
+    <div style="margin:8px 0"><a href="${esc(t.sourceUrl)}" target="_blank" rel="noopener">source description ↗</a></div>
+    ${rows||'<p class="meta">No coded characters — this taxon is an empty stub on the source. Under the “unknown never eliminates” rule it stays a candidate until a character it actually has data for rules it out.</p>'}`;
+  document.getElementById('drawer').classList.add('open');
+}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');}
+
+// ---------- QA view ----------
+function buildQA(){
+  const csel=document.getElementById('qa-char'), tsel=document.getElementById('qa-taxon');
+  for(const c of CH){ if(c.display_only)continue; const o=document.createElement('option'); o.value=c.id;o.textContent=c.label; csel.appendChild(o); }
+  for(const t of TAXA){ const o=document.createElement('option'); o.value=t.id;o.textContent=t.name; tsel.appendChild(o); }
+  csel.onchange=tsel.onchange=renderQA;
+  document.getElementById('qa-lowonly').onchange=renderQA;
+}
+function renderQA(){
+  const lowonly=document.getElementById('qa-lowonly').checked;
+  const fc=document.getElementById('qa-char').value, ft=document.getElementById('qa-taxon').value;
+  const chars=CH.filter(c=>!c.display_only && (!fc||c.id===fc)).sort((a,b)=>(b.primary-a.primary));
+  const taxa=TAXA.filter(t=>!ft||t.id===ft);
+  let cells=0, low=0;
+  let h=`<tr><th>taxon</th>${chars.map(c=>`<th>${c.primary?'★ ':''}${esc(c.label)}</th>`).join('')}</tr>`;
+  for(const t of taxa){
+    h+=`<tr><td><b><i>${esc(t.name)}</i></b><br><span class="k" style="color:var(--muted)">${Math.round(t.completeness*100)}%</span></td>`;
+    for(const c of chars){
+      const cell=M[t.id][c.id];
+      if(!cell){ h+=`<td style="color:#3a463c">—</td>`; continue; }
+      cells++;
+      const isLow = cell.conf==='low'||cell.conf==='med'||cell.flag;
+      if(isLow) low++;
+      if(lowonly && !isLow){ h+=`<td style="color:#3a463c">·</td>`; continue; }
+      let v=cell.value; if(c.type==='num')v=`${v.min}–${v.max}`; else if(Array.isArray(v))v=v.join(', ');
+      h+=`<td><span class="badge ${confClass(cell.conf)}">${esc(cell.conf)}</span> ${esc(v)}${cell.flag?` <span class="flag">⚑</span>`:''}
+        <div class="src" title="${esc(cell.src||'')}">“${esc((cell.src||'').slice(0,60))}…”</div></td>`;
+    }
+    h+='</tr>';
+  }
+  document.getElementById('qatable').innerHTML=h;
+  document.getElementById('qa-summary').textContent=`${cells} coded cells · ${low} low-confidence/flagged`;
+  const cbox=document.getElementById('conflicts');
+  if(DATA.conflicts && DATA.conflicts.length){
+    cbox.innerHTML=`<div class="suggest" style="border-color:var(--bad)"><b>${DATA.conflicts.length} conflict(s)/flag(s) for review:</b><br>`+
+      DATA.conflicts.map(x=>`• <i>${esc(x.taxon)}</i> — <b>${esc(x.character)}</b>: ${esc(x.detail)}`).join('<br>')+`</div>`;
+  } else cbox.innerHTML='';
+}
+
+// ---------- modes ----------
+const VIEWS=['pick','simple','key','qa'];
+function switchTab(w){
+  mode = VIEWS.includes(w)? w : 'pick';
+  for(const v of VIEWS) document.getElementById('view-'+v).classList.toggle('hidden', v!==mode);
+  document.getElementById('tabs').classList.toggle('hidden', mode==='pick');
+  for(const t of ['simple','key','qa'])
+    document.getElementById('tab-'+t).classList.toggle('active', mode===t);
+  if(mode==='qa') renderQA();
+  saveURL();
+}
+document.getElementById('tab-simple').onclick=()=>switchTab('simple');
+document.getElementById('tab-key').onclick=()=>switchTab('key');
+document.getElementById('tab-qa').onclick=()=>switchTab('qa');
+document.getElementById('pick-simple').onclick=()=>switchTab('simple');
+document.getElementById('pick-advanced').onclick=()=>switchTab('key');
+document.getElementById('pick-nchar').textContent = CH.filter(c=>!c.display_only).length;
+document.getElementById('s-reset').onclick=()=>{ sel={}; openSecs.clear(); openWhy.clear(); render(); };
+document.getElementById('reset').onclick=()=>{ sel={}; openSecs.clear(); render(); };
+document.getElementById('welldesc').onchange=render;
+document.getElementById('tol').onchange=render;
+document.getElementById('micro').onchange=()=>{ if(document.getElementById('micro').checked) openTiers.add('micro'); else openTiers.delete('micro'); render(); };
+
+loadURL(); buildQA(); render(); switchTab(mode);
+</script>
+</body>
+</html>

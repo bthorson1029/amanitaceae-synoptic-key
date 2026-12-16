@@ -1,0 +1,1268 @@
+{
+  "version": 1,
+  "status": "prior",
+  "disclaimer": "Section trait profiles are editorial priors (Bas 1969; Tulloss, Studies in the Amanitaceae; Cui et al. 2018) used only to RANK sections. They are not derived from the source descriptions and never eliminate a taxon. Per-taxon values in matrix.json remain the only source-derived data.",
+  "sections": [
+    {
+      "id": "Vaginatae",
+      "subgenus": "Amanita",
+      "label": "sect. Vaginatae",
+      "common": "the grisettes",
+      "gloss": "Ringless, with a tall loose sac at the base and a strongly grooved cap margin. If there is no ring and the margin is deeply lined, start here.",
+      "review": "stable — the most field-recognisable section",
+      "traits": [
+        {
+          "char": "annulus_type",
+          "states": [
+            "absent"
+          ],
+          "w": 3,
+          "note": "grisettes are ringless; this is the single strongest field cue"
+        },
+        {
+          "char": "pileus_striation",
+          "states": [
+            "long-striate/sulcate"
+          ],
+          "w": 3,
+          "note": "margin deeply grooved for a quarter of the radius or more"
+        },
+        {
+          "char": "volva_form",
+          "states": [
+            "saccate membranous"
+          ],
+          "w": 3,
+          "note": "a tall, free, membranous sac (a true volva)"
+        },
+        {
+          "char": "bulb_form",
+          "states": [
+            "none"
+          ],
+          "w": 2,
+          "note": "stipe base tapers into the sac, no distinct bulb"
+        },
+        {
+          "char": "uv_remnants_pileus",
+          "states": [
+            "absent",
+            "patches"
+          ],
+          "w": 2,
+          "note": "cap usually bald, occasionally with one big sheet of volva"
+        },
+        {
+          "char": "context_color_change",
+          "states": [
+            "unchanging"
+          ],
+          "w": 1,
+          "note": "flesh does not redden"
+        },
+        {
+          "char": "spore_amyloid",
+          "states": [
+            "inamyloid"
+          ],
+          "w": 3,
+          "note": "subgenus Amanita — confirmatory, not required"
+        },
+        {
+          "char": "spore_shape",
+          "states": [
+            "globose",
+            "subglobose"
+          ],
+          "w": 1,
+          "note": "spores usually round"
+        }
+      ],
+      "status": "prior",
+      "observed": {
+        "n_taxa": 1,
+        "states": {
+          "subgenus": [
+            "Amanita"
+          ],
+          "section": [
+            "Vaginatae"
+          ]
+        }
+      },
+      "max_support": 18
+    },
+    {
+      "id": "Amanita",
+      "subgenus": "Amanita",
+      "label": "sect. Amanita",
+      "common": "fly agarics and panthers",
+      "gloss": "Ringed, with the universal veil left as warts or patches on the cap and as concentric rings or a rim on a rounded bulb — never a tall free sac.",
+      "review": "stable",
+      "traits": [
+        {
+          "char": "annulus_type",
+          "states": [
+            "membranous skirt",
+            "fragile/floccose"
+          ],
+          "w": 2,
+          "note": "a ring is present, usually a skirt"
+        },
+        {
+          "char": "uv_remnants_pileus",
+          "states": [
+            "patches",
+            "floccose",
+            "powdery"
+          ],
+          "w": 3,
+          "note": "the classic spots on a fly agaric"
+        },
+        {
+          "char": "volva_form",
+          "states": [
+            "circumscissile ring-zones",
+            "friable-floccose patches/warts",
+            "marginate-bulb rim",
+            "powdery-mealy"
+          ],
+          "w": 3,
+          "note": "veil breaks up into rings/scales on the bulb rather than forming a sac"
+        },
+        {
+          "char": "pileus_striation",
+          "states": [
+            "short-striate"
+          ],
+          "w": 2,
+          "note": "margin lined only near the edge"
+        },
+        {
+          "char": "bulb_form",
+          "states": [
+            "globose/subglobose",
+            "abrupt",
+            "marginate"
+          ],
+          "w": 2,
+          "note": "a rounded or abruptly enlarged base"
+        },
+        {
+          "char": "pileus_color",
+          "states": [
+            "red",
+            "orange",
+            "yellow",
+            "brown",
+            "tan",
+            "white"
+          ],
+          "w": 1,
+          "note": "bright caps are common but not required"
+        },
+        {
+          "char": "koh_pileus",
+          "states": [
+            "none"
+          ],
+          "w": 1,
+          "note": "no strong KOH reaction in most of the section"
+        },
+        {
+          "char": "spore_amyloid",
+          "states": [
+            "inamyloid"
+          ],
+          "w": 3,
+          "note": "subgenus Amanita — confirmatory"
+        }
+      ],
+      "status": "prior",
+      "observed": {
+        "n_taxa": 1,
+        "states": {
+          "subgenus": [
+            "Amanita"
+          ],
+          "section": [
+            "Amanita"
+          ],
+          "spore_amyloid": [
+            "inamyloid"
+          ],
+          "uv_tissue": [
+            "filamentous-dominated"
+          ],
+          "pileus_color": [
+            "orange",
+            "red"
+          ],
+          "lamellae_attachment": [
+            "adnate ± decurrent line"
+          ],
+          "odor": [
+            "none"
+          ],
+          "spot_tests_other": [
+            "laccase -"
+          ],
+          "host_family": [
+            "Betulaceae",
+            "Pinaceae"
+          ]
+        }
+      },
+      "max_support": 17
+    },
+    {
+      "id": "Caesareae",
+      "subgenus": "Amanita",
+      "label": "sect. Caesareae",
+      "common": "Caesar's mushrooms and allies",
+      "gloss": "Ringed AND with a tall white sac, cap usually warm-coloured and bald, margin lined. The combination of a skirt plus a free sac plus a striate margin is the giveaway.",
+      "review": "stable",
+      "traits": [
+        {
+          "char": "annulus_type",
+          "states": [
+            "membranous skirt"
+          ],
+          "w": 3,
+          "note": "persistent skirt — this separates it from Vaginatae"
+        },
+        {
+          "char": "volva_form",
+          "states": [
+            "saccate membranous"
+          ],
+          "w": 3,
+          "note": "tall white free sac — this separates it from sect. Amanita"
+        },
+        {
+          "char": "pileus_striation",
+          "states": [
+            "short-striate",
+            "long-striate/sulcate"
+          ],
+          "w": 2,
+          "note": "margin lined"
+        },
+        {
+          "char": "uv_remnants_pileus",
+          "states": [
+            "absent"
+          ],
+          "w": 2,
+          "note": "cap bald — the volva stays at the base"
+        },
+        {
+          "char": "pileus_color",
+          "states": [
+            "orange",
+            "red",
+            "yellow"
+          ],
+          "w": 2,
+          "note": "warm caps in the classic species"
+        },
+        {
+          "char": "lamellae_color",
+          "states": [
+            "yellow",
+            "cream/ivory"
+          ],
+          "w": 1,
+          "note": "gills often yellow"
+        },
+        {
+          "char": "bulb_form",
+          "states": [
+            "none"
+          ],
+          "w": 1,
+          "note": "base cylindric inside the sac"
+        },
+        {
+          "char": "spore_amyloid",
+          "states": [
+            "inamyloid"
+          ],
+          "w": 3,
+          "note": "subgenus Amanita — confirmatory"
+        }
+      ],
+      "status": "prior",
+      "observed": {
+        "n_taxa": 1,
+        "states": {
+          "subgenus": [
+            "Amanita"
+          ],
+          "section": [
+            "Caesareae"
+          ],
+          "spore_amyloid": [
+            "inamyloid"
+          ],
+          "clamps": [
+            "present"
+          ],
+          "pileus_color": [
+            "cream/ivory",
+            "orange",
+            "red",
+            "white"
+          ],
+          "lamellae_attachment": [
+            "free"
+          ],
+          "lamellae_color": [
+            "white",
+            "yellow"
+          ],
+          "lamellae_spacing": [
+            "crowded"
+          ],
+          "host_family": [
+            "Fagaceae",
+            "Pinaceae"
+          ],
+          "region": [
+            "Europe"
+          ]
+        }
+      },
+      "max_support": 17
+    },
+    {
+      "id": "Phalloideae",
+      "subgenus": "Amanitina",
+      "label": "sect. Phalloideae",
+      "common": "death caps and destroying angels",
+      "gloss": "Ringed, with a sac at the base, and a SMOOTH (unlined) cap margin. The deadly amatoxin species live here.",
+      "review": "stable — and the section where a wrong call is lethal",
+      "danger": "Contains the amatoxin-producing species. Nothing in this tool may be used to decide edibility.",
+      "traits": [
+        {
+          "char": "annulus_type",
+          "states": [
+            "membranous skirt"
+          ],
+          "w": 3,
+          "note": "persistent membranous skirt"
+        },
+        {
+          "char": "volva_form",
+          "states": [
+            "saccate membranous"
+          ],
+          "w": 3,
+          "note": "a true sac at the base"
+        },
+        {
+          "char": "pileus_striation",
+          "states": [
+            "nonstriate"
+          ],
+          "w": 3,
+          "note": "smooth margin — this is what separates it from Caesareae"
+        },
+        {
+          "char": "uv_remnants_pileus",
+          "states": [
+            "absent",
+            "patches"
+          ],
+          "w": 2,
+          "note": "cap normally bald"
+        },
+        {
+          "char": "bulb_form",
+          "states": [
+            "globose/subglobose",
+            "none"
+          ],
+          "w": 1,
+          "note": "rounded base inside the sac"
+        },
+        {
+          "char": "pileus_color",
+          "states": [
+            "olive/green",
+            "white",
+            "yellow",
+            "brown",
+            "gray"
+          ],
+          "w": 1,
+          "note": "green-capped or plain white"
+        },
+        {
+          "char": "odor",
+          "states": [
+            "sweet/nauseous",
+            "none"
+          ],
+          "w": 1,
+          "note": "sickly-sweet with age in several species"
+        },
+        {
+          "char": "context_color_change",
+          "states": [
+            "unchanging"
+          ],
+          "w": 1,
+          "note": "flesh unchanging"
+        },
+        {
+          "char": "spore_amyloid",
+          "states": [
+            "amyloid"
+          ],
+          "w": 3,
+          "note": "subgenus Amanitina — confirmatory"
+        },
+        {
+          "char": "spore_shape",
+          "states": [
+            "globose",
+            "subglobose"
+          ],
+          "w": 1,
+          "note": "spores round to nearly round"
+        }
+      ],
+      "status": "prior",
+      "observed": {
+        "n_taxa": 1,
+        "states": {
+          "subgenus": [
+            "Amanitina"
+          ],
+          "section": [
+            "Phalloideae"
+          ],
+          "spore_amyloid": [
+            "amyloid"
+          ],
+          "pileus_color": [
+            "olive/green",
+            "yellow"
+          ],
+          "lamellae_attachment": [
+            "adnate ± decurrent line"
+          ],
+          "lamellae_spacing": [
+            "crowded"
+          ],
+          "odor": [
+            "none",
+            "sweet/nauseous"
+          ],
+          "spot_tests_other": [
+            "tyrosinase -"
+          ],
+          "host_family": [
+            "Fagaceae",
+            "Pinaceae"
+          ],
+          "region": [
+            "Central/South America"
+          ]
+        }
+      },
+      "max_support": 19
+    },
+    {
+      "id": "Validae",
+      "subgenus": "Amanitina",
+      "label": "sect. Validae",
+      "common": "blushers and their relatives",
+      "gloss": "Ringed, smooth margin, and NO sac — the base is a firm bulb, often rimmed, with the veil left as crumbly patches. Flesh frequently reddens.",
+      "review": "stable",
+      "traits": [
+        {
+          "char": "annulus_type",
+          "states": [
+            "membranous skirt"
+          ],
+          "w": 3,
+          "note": "a well-formed ring"
+        },
+        {
+          "char": "volva_form",
+          "states": [
+            "friable-floccose patches/warts",
+            "marginate-bulb rim",
+            "circumscissile ring-zones",
+            "powdery-mealy"
+          ],
+          "w": 3,
+          "note": "crumbly veil on a bulb, never a free sac"
+        },
+        {
+          "char": "pileus_striation",
+          "states": [
+            "nonstriate"
+          ],
+          "w": 3,
+          "note": "margin smooth"
+        },
+        {
+          "char": "bulb_form",
+          "states": [
+            "marginate",
+            "napiform",
+            "abrupt",
+            "globose/subglobose"
+          ],
+          "w": 3,
+          "note": "a firm, often rimmed bulb"
+        },
+        {
+          "char": "context_color_change",
+          "states": [
+            "reddening",
+            "yellowing",
+            "unchanging"
+          ],
+          "w": 2,
+          "note": "reddening flesh (the blusher) is a strong pointer into this section"
+        },
+        {
+          "char": "uv_remnants_pileus",
+          "states": [
+            "patches",
+            "floccose",
+            "powdery"
+          ],
+          "w": 2,
+          "note": "warts/patches on the cap"
+        },
+        {
+          "char": "spore_amyloid",
+          "states": [
+            "amyloid"
+          ],
+          "w": 3,
+          "note": "subgenus Amanitina — confirmatory"
+        },
+        {
+          "char": "spore_shape",
+          "states": [
+            "ellipsoid",
+            "broadly ellipsoid"
+          ],
+          "w": 1,
+          "note": "spores usually ellipsoid"
+        }
+      ],
+      "status": "prior",
+      "observed": {
+        "n_taxa": 0,
+        "states": {}
+      },
+      "max_support": 20
+    },
+    {
+      "id": "Amidella",
+      "subgenus": "Amanitina",
+      "label": "sect. Amidella",
+      "common": "the 'volvate Lepidella'",
+      "gloss": "A thick sac at the base plus a thin, often collapsing ring, and flesh that reddens strongly when cut. Spores are notably elongate.",
+      "review": "prior — field separation from Phalloideae rests mainly on the reddening flesh",
+      "traits": [
+        {
+          "char": "volva_form",
+          "states": [
+            "saccate membranous"
+          ],
+          "w": 3,
+          "note": "thick, often stained sac"
+        },
+        {
+          "char": "context_color_change",
+          "states": [
+            "reddening"
+          ],
+          "w": 3,
+          "note": "strong reddening is the field character for this section"
+        },
+        {
+          "char": "annulus_type",
+          "states": [
+            "fragile/floccose",
+            "membranous skirt",
+            "absent"
+          ],
+          "w": 1,
+          "note": "ring thin and easily lost"
+        },
+        {
+          "char": "pileus_striation",
+          "states": [
+            "nonstriate",
+            "short-striate"
+          ],
+          "w": 2,
+          "note": "margin smooth or barely lined"
+        },
+        {
+          "char": "uv_remnants_pileus",
+          "states": [
+            "absent",
+            "patches"
+          ],
+          "w": 1,
+          "note": "cap usually bald"
+        },
+        {
+          "char": "pileus_color",
+          "states": [
+            "white",
+            "cream/ivory",
+            "tan",
+            "brown"
+          ],
+          "w": 1,
+          "note": "pale caps"
+        },
+        {
+          "char": "bulb_form",
+          "states": [
+            "none",
+            "fusiform-rooting"
+          ],
+          "w": 1,
+          "note": "base tapering rather than bulbous"
+        },
+        {
+          "char": "spore_amyloid",
+          "states": [
+            "amyloid"
+          ],
+          "w": 3,
+          "note": "subgenus Amanitina — confirmatory"
+        },
+        {
+          "char": "spore_shape",
+          "states": [
+            "elongate",
+            "cylindric",
+            "ellipsoid"
+          ],
+          "w": 2,
+          "note": "distinctly long spores (high Q)"
+        }
+      ],
+      "status": "prior",
+      "observed": {
+        "n_taxa": 0,
+        "states": {}
+      },
+      "max_support": 17
+    },
+    {
+      "id": "Roanokenses",
+      "subgenus": "Amanitina",
+      "label": "sect. Roanokenses",
+      "common": "ringless lepidelloid Amanita",
+      "gloss": "Powdery to shaggy veil everywhere, a ring that is floccose or missing altogether, a rooting or turnip-shaped base, and a smooth margin.",
+      "review": "prior — treated as a section here per the locked vocabulary; several authors rank it as a subsection of Lepidella",
+      "traits": [
+        {
+          "char": "annulus_type",
+          "states": [
+            "fragile/floccose",
+            "absent"
+          ],
+          "w": 3,
+          "note": "ring floccose and evanescent, or none"
+        },
+        {
+          "char": "volva_form",
+          "states": [
+            "friable-floccose patches/warts",
+            "powdery-mealy",
+            "conical/pyramidal warts"
+          ],
+          "w": 3,
+          "note": "crumbly, powdery or warty veil — never a sac"
+        },
+        {
+          "char": "uv_remnants_pileus",
+          "states": [
+            "floccose",
+            "powdery",
+            "patches",
+            "conical/pyramidal warts"
+          ],
+          "w": 2,
+          "note": "shaggy or mealy cap; some species (A. cokeri) carry frankly conical warts, which is why this trait alone does not separate Roanokenses from Lepidella"
+        },
+        {
+          "char": "bulb_form",
+          "states": [
+            "napiform",
+            "fusiform-rooting",
+            "abrupt"
+          ],
+          "w": 3,
+          "note": "turnip-shaped or rooting base"
+        },
+        {
+          "char": "pileus_striation",
+          "states": [
+            "nonstriate"
+          ],
+          "w": 2,
+          "note": "margin smooth"
+        },
+        {
+          "char": "pileus_color",
+          "states": [
+            "white",
+            "cream/ivory",
+            "tan"
+          ],
+          "w": 1,
+          "note": "typically pale"
+        },
+        {
+          "char": "margin_appendiculate",
+          "states": [
+            "true"
+          ],
+          "w": 1,
+          "note": "veil fragments often hang from the cap edge"
+        },
+        {
+          "char": "spore_amyloid",
+          "states": [
+            "amyloid"
+          ],
+          "w": 3,
+          "note": "subgenus Amanitina — confirmatory"
+        }
+      ],
+      "status": "prior",
+      "observed": {
+        "n_taxa": 1,
+        "states": {
+          "subgenus": [
+            "Amanitina"
+          ],
+          "section": [
+            "Roanokenses"
+          ],
+          "spore_amyloid": [
+            "amyloid"
+          ],
+          "spore_shape": [
+            "ellipsoid",
+            "elongate"
+          ],
+          "clamps": [
+            "present"
+          ],
+          "volva_form": [
+            "friable-floccose patches/warts"
+          ],
+          "uv_tissue": [
+            "mixed"
+          ],
+          "pileus_color": [
+            "cream/ivory",
+            "white"
+          ],
+          "pileus_surface": [
+            "shiny",
+            "viscid"
+          ],
+          "context_color_change": [
+            "unchanging"
+          ],
+          "lamellae_attachment": [
+            "narrowly adnate"
+          ],
+          "lamellae_color": [
+            "white",
+            "yellow"
+          ],
+          "lamellae_spacing": [
+            "crowded"
+          ],
+          "stipe_surface": [
+            "smooth"
+          ],
+          "odor": [
+            "none"
+          ],
+          "host_family": [
+            "Fagaceae",
+            "Pinaceae"
+          ],
+          "region": [
+            "North America"
+          ]
+        }
+      },
+      "max_support": 18
+    },
+    {
+      "id": "Lepidella",
+      "subgenus": "Amanitina",
+      "label": "sect. Lepidella",
+      "common": "the warty solitary Amanita",
+      "gloss": "Conical or pyramidal warts on the cap, a deeply rooting base, a shaggy or absent ring, and a smooth margin. The most 'spiky' looking section.",
+      "review": "prior",
+      "traits": [
+        {
+          "char": "uv_remnants_pileus",
+          "states": [
+            "conical/pyramidal warts",
+            "floccose",
+            "patches"
+          ],
+          "w": 3,
+          "note": "pointed pyramidal warts are the signature of this section"
+        },
+        {
+          "char": "volva_form",
+          "states": [
+            "conical/pyramidal warts",
+            "friable-floccose patches/warts",
+            "powdery-mealy"
+          ],
+          "w": 3,
+          "note": "veil breaks into hard warts"
+        },
+        {
+          "char": "bulb_form",
+          "states": [
+            "fusiform-rooting",
+            "napiform",
+            "abrupt"
+          ],
+          "w": 3,
+          "note": "long rooting base"
+        },
+        {
+          "char": "annulus_type",
+          "states": [
+            "fragile/floccose",
+            "absent",
+            "membranous skirt"
+          ],
+          "w": 1,
+          "note": "ring shaggy, often destroyed"
+        },
+        {
+          "char": "pileus_striation",
+          "states": [
+            "nonstriate"
+          ],
+          "w": 2,
+          "note": "margin smooth"
+        },
+        {
+          "char": "margin_appendiculate",
+          "states": [
+            "true"
+          ],
+          "w": 2,
+          "note": "cap edge hung with veil fragments"
+        },
+        {
+          "char": "pileus_color",
+          "states": [
+            "white",
+            "cream/ivory",
+            "tan",
+            "brown"
+          ],
+          "w": 1,
+          "note": "usually pale"
+        },
+        {
+          "char": "spore_amyloid",
+          "states": [
+            "amyloid"
+          ],
+          "w": 3,
+          "note": "subgenus Amanitina — confirmatory"
+        }
+      ],
+      "status": "prior",
+      "observed": {
+        "n_taxa": 0,
+        "states": {}
+      },
+      "max_support": 18
+    },
+    {
+      "id": "Arenariae",
+      "subgenus": "Amanitina",
+      "label": "sect. Arenariae",
+      "common": "sand-dune lepidelloid Amanita",
+      "gloss": "A small, mostly Australasian/coastal group with a powdery-mealy veil and a smooth margin. Field circumscription is weak — treat a hit here as provisional.",
+      "review": "PROVISIONAL — thin profile, deliberately low-weighted so it never outranks a well-supported section. Needs Bryce's review before the full crawl.",
+      "traits": [
+        {
+          "char": "volva_form",
+          "states": [
+            "powdery-mealy",
+            "friable-floccose patches/warts"
+          ],
+          "w": 2,
+          "note": "mealy veil"
+        },
+        {
+          "char": "uv_remnants_pileus",
+          "states": [
+            "powdery",
+            "floccose"
+          ],
+          "w": 2,
+          "note": "mealy cap"
+        },
+        {
+          "char": "pileus_striation",
+          "states": [
+            "nonstriate"
+          ],
+          "w": 1,
+          "note": "margin smooth"
+        },
+        {
+          "char": "pileus_color",
+          "states": [
+            "white",
+            "cream/ivory",
+            "tan"
+          ],
+          "w": 1,
+          "note": "pale"
+        },
+        {
+          "char": "spore_amyloid",
+          "states": [
+            "amyloid"
+          ],
+          "w": 2,
+          "note": "subgenus Amanitina — confirmatory"
+        }
+      ],
+      "status": "prior",
+      "observed": {
+        "n_taxa": 0,
+        "states": {}
+      },
+      "max_support": 8
+    },
+    {
+      "id": "__limacella",
+      "genus": "Limacella",
+      "label": "Limacella",
+      "common": "the slimy caps",
+      "gloss": "A separate genus in the family: viscid cap, no volva, ring present or absent. Not divided into sections in this key.",
+      "review": "n/a",
+      "traits": [],
+      "status": "container",
+      "observed": {
+        "n_taxa": 0,
+        "states": {}
+      },
+      "max_support": 0
+    },
+    {
+      "id": "__unplaced",
+      "genus": "Amanita",
+      "label": "Section not recorded",
+      "common": "",
+      "gloss": "Taxa whose section is not stated in the source. Under the “unknown never eliminates” rule these stay candidates and are shown here rather than dropped.",
+      "review": "n/a",
+      "traits": [],
+      "status": "container",
+      "observed": {
+        "n_taxa": 0,
+        "states": {}
+      },
+      "max_support": 0
+    }
+  ],
+  "simple": {
+    "intro": "Answer whatever you can see. Skip anything you are unsure about — leaving a row blank never rules anything out.",
+    "questions": [
+      {
+        "char": "annulus_type",
+        "prompt": "Is there a ring on the stem?",
+        "hint": "Look for a skirt or a ragged zone partway up. If the mushroom is old the ring may have fallen off — pick “not sure” rather than guessing.",
+        "type": "cat1",
+        "label": "Ring (annulus) type",
+        "states": [
+          {
+            "v": "absent",
+            "label": "No ring at all"
+          },
+          {
+            "v": "membranous skirt",
+            "label": "Yes — a distinct skirt"
+          },
+          {
+            "v": "fragile/floccose",
+            "label": "Yes — but flimsy, shaggy or half-gone"
+          },
+          {
+            "v": "double",
+            "label": "Yes — a double ring"
+          }
+        ],
+        "power": 0.25,
+        "profile_weight": 19,
+        "used_by": 8
+      },
+      {
+        "char": "volva_form",
+        "prompt": "What is at the very base of the stem?",
+        "hint": "Dig the whole base out of the ground — this is the single most informative character in the family, and it is destroyed by pulling the mushroom.",
+        "type": "catN",
+        "label": "Volva / universal-veil form",
+        "states": [
+          {
+            "v": "saccate membranous",
+            "label": "A loose bag or cup you can put a finger into"
+          },
+          {
+            "v": "limbate collar",
+            "label": "A collar with a free rim on top of the bulb"
+          },
+          {
+            "v": "friable-floccose patches/warts",
+            "label": "Crumbly patches or warts, no bag"
+          },
+          {
+            "v": "conical/pyramidal warts",
+            "label": "Hard pointed warts"
+          },
+          {
+            "v": "powdery-mealy",
+            "label": "Powdery or mealy, like flour"
+          },
+          {
+            "v": "circumscissile ring-zones",
+            "label": "Concentric rings or bands around the bulb"
+          },
+          {
+            "v": "marginate-bulb rim",
+            "label": "A sharp rim or gutter around the bulb"
+          },
+          {
+            "v": "absent",
+            "label": "Nothing — the base is bare"
+          }
+        ],
+        "power": 0.556,
+        "profile_weight": 26,
+        "used_by": 9
+      },
+      {
+        "char": "pileus_striation",
+        "prompt": "Is the edge of the cap lined or grooved?",
+        "hint": "Hold the cap edge-on against the light. Radial lines that read through as grooves are what matters, not the colour streaking.",
+        "type": "cat1",
+        "label": "Cap margin striation",
+        "states": [
+          {
+            "v": "nonstriate",
+            "label": "Smooth — no lines"
+          },
+          {
+            "v": "short-striate",
+            "label": "Lightly lined right at the rim"
+          },
+          {
+            "v": "long-striate/sulcate",
+            "label": "Deeply grooved, well in from the rim"
+          }
+        ],
+        "power": 0.472,
+        "profile_weight": 20,
+        "used_by": 9
+      },
+      {
+        "char": "uv_remnants_pileus",
+        "prompt": "Is anything left sitting on top of the cap?",
+        "hint": "Rain washes these off, so their absence is weaker evidence than their presence.",
+        "type": "catN",
+        "label": "Veil remnants on pileus",
+        "states": [
+          {
+            "v": "conical/pyramidal warts",
+            "label": "Hard pointed warts"
+          },
+          {
+            "v": "patches",
+            "label": "One or a few flat patches or sheets"
+          },
+          {
+            "v": "floccose",
+            "label": "Soft shaggy scales or flakes"
+          },
+          {
+            "v": "powdery",
+            "label": "Powder or meal"
+          },
+          {
+            "v": "absent",
+            "label": "Nothing — the cap is bald"
+          }
+        ],
+        "power": 0.222,
+        "profile_weight": 19,
+        "used_by": 9
+      },
+      {
+        "char": "bulb_form",
+        "prompt": "What shape is the very bottom of the stem?",
+        "hint": "Judge this after you have cleaned the soil off.",
+        "type": "cat1",
+        "label": "Basal bulb form",
+        "states": [
+          {
+            "v": "none",
+            "label": "No bulb — the stem just ends"
+          },
+          {
+            "v": "globose/subglobose",
+            "label": "A round ball"
+          },
+          {
+            "v": "napiform",
+            "label": "Turnip-shaped"
+          },
+          {
+            "v": "marginate",
+            "label": "A bulb with a distinct rim or shoulder"
+          },
+          {
+            "v": "fusiform-rooting",
+            "label": "Tapering into a deep root"
+          },
+          {
+            "v": "abrupt",
+            "label": "Swelling abruptly, like a spinning top"
+          }
+        ],
+        "power": 0.429,
+        "profile_weight": 16,
+        "used_by": 8
+      },
+      {
+        "char": "context_color_change",
+        "prompt": "Does the cut flesh change colour?",
+        "hint": "Slice the stem lengthwise and wait a few minutes.",
+        "type": "cat1",
+        "label": "Flesh colour change",
+        "states": [
+          {
+            "v": "unchanging",
+            "label": "No change"
+          },
+          {
+            "v": "reddening",
+            "label": "Turns pink or red"
+          },
+          {
+            "v": "yellowing",
+            "label": "Turns yellow"
+          },
+          {
+            "v": "other",
+            "label": "Some other colour change"
+          }
+        ],
+        "power": 0.333,
+        "profile_weight": 7,
+        "used_by": 4
+      },
+      {
+        "char": "margin_appendiculate",
+        "prompt": "Are there scraps of veil hanging off the cap edge?",
+        "hint": "Little tags or a fringe on the rim of the cap, like torn tissue paper.",
+        "type": "bool",
+        "label": "Margin appendiculate",
+        "states": [
+          {
+            "v": "true",
+            "label": "Yes — a fringe of veil scraps"
+          },
+          {
+            "v": "false",
+            "label": "No — the edge is clean"
+          }
+        ],
+        "power": 0.0,
+        "profile_weight": 3,
+        "used_by": 2
+      },
+      {
+        "char": "pileus_color",
+        "prompt": "What colour is the cap?",
+        "hint": "Pick every colour that applies — caps fade, and many species run through a range.",
+        "type": "catN",
+        "label": "Cap colour",
+        "states": [
+          {
+            "v": "white",
+            "label": "white"
+          },
+          {
+            "v": "cream/ivory",
+            "label": "cream/ivory"
+          },
+          {
+            "v": "yellow",
+            "label": "yellow"
+          },
+          {
+            "v": "orange",
+            "label": "orange"
+          },
+          {
+            "v": "red",
+            "label": "red"
+          },
+          {
+            "v": "pink",
+            "label": "pink"
+          },
+          {
+            "v": "brown",
+            "label": "brown"
+          },
+          {
+            "v": "tan",
+            "label": "tan"
+          },
+          {
+            "v": "olive/green",
+            "label": "olive/green"
+          },
+          {
+            "v": "gray",
+            "label": "gray"
+          },
+          {
+            "v": "blackish",
+            "label": "blackish"
+          }
+        ],
+        "power": 0.19,
+        "profile_weight": 8,
+        "used_by": 7
+      }
+    ]
+  }
+}

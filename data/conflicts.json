@@ -1,0 +1,14 @@
+{
+  "conflicts": [
+    {
+      "taxon": "amanita_cokeri",
+      "character": "uv_remnants_pileus",
+      "detail": "generic 'warts' present but form (conical vs floccose) not stated; no generic-warts state in vocab"
+    },
+    {
+      "taxon": "amanita_cokeri",
+      "character": "bulb_form",
+      "detail": "a basal bulb is mentioned but its shape is not stated in the captured text (needs full-text scrape)"
+    }
+  ]
+}

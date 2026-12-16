@@ -1,0 +1,559 @@
+{
+  "amanita_caesarea": {
+    "subgenus": {
+      "value": "Amanita",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanita",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Caesareae",
+      "conf": "high",
+      "src": "breadcrumb: section Caesareae",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "inamyloid",
+      "conf": "med",
+      "src": "amyloidity stated in full basidiospores text",
+      "by": "regex-fulltext"
+    },
+    "spore_length": {
+      "value": {
+        "min": 8.9,
+        "max": 12.9,
+        "ext_min": 8.0,
+        "ext_max": 17.8
+      },
+      "conf": "med",
+      "src": "[180/7/6] (8.0-) 8.9 - 12.9 (-17.8) × (5.3-) 6.0 - 8.5 (-14.3) µm, (L = 9.7 - 11.0 (-11.4) µm; L’ = 10.6 µm; W = (6.3-) 6.7 - 7.6 µm; W’ = 7",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 6.0,
+        "max": 8.5,
+        "ext_min": 5.3,
+        "ext_max": 14.3
+      },
+      "conf": "med",
+      "src": "[180/7/6] (8.0-) 8.9 - 12.9 (-17.8) × (5.3-) 6.0 - 8.5 (-14.3) µm, (L = 9.7 - 11.0 (-11.4) µm; L’ = 10.6 µm; W = (6.3-) 6.7 - 7.6 µm; W’ = 7",
+      "by": "regex"
+    },
+    "clamps": {
+      "value": "present",
+      "conf": "med",
+      "src": "clamp state stated in full basidia text",
+      "by": "regex-fulltext"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 109.0,
+        "max": 170.0
+      },
+      "conf": "med",
+      "src": "109 - 170 mm wide, reddish orange over disc, paler toward margin, occasionally completely white to cream (albino form), convex, sometimes wi",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "white",
+        "cream/ivory",
+        "orange",
+        "red"
+      ],
+      "conf": "med",
+      "src": "109 - 170 mm wide, reddish orange over disc, paler toward margin, occasionally completely white to cream (albino form), convex, sometimes wi",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "free",
+      "conf": "med",
+      "src": "free, crowded, yellow in mass, pale yellowish white in side view or (albino form",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white",
+        "yellow"
+      ],
+      "conf": "med",
+      "src": "free, crowded, yellow in mass, pale yellowish white in side view or (albino form",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "crowded",
+      "conf": "med",
+      "src": "free, crowded, yellow in mass, pale yellowish white in side view or (albino form",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 71.0,
+        "max": 227.0
+      },
+      "conf": "med",
+      "src": "71 - 227 × 24?? - 28 mm, with yellow ground, becoming whitish in lower portion or (in albi",
+      "by": "regex",
+      "flag": "uncertain-number"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 24.0,
+        "max": 28.0
+      },
+      "conf": "med",
+      "src": "71 - 227 × 24?? - 28 mm, with yellow ground, becoming whitish in lower portion or (in albi",
+      "by": "regex",
+      "flag": "uncertain-number"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Fagaceae"
+      ],
+      "conf": "med",
+      "src": "Italy: Solitary to gregarious. At 200 - 800 m elev. Under Castanea and Quercus or with Pinus and Arbutus or with P. pina",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "Europe"
+      ],
+      "conf": "med",
+      "src": "Italy: Solitary to gregarious. At 200 - 800 m elev. Under Castanea and Quercus or with Pinus and Arbutus or with P. pina",
+      "by": "keyword"
+    }
+  },
+  "amanita_cokeri": {
+    "subgenus": {
+      "value": "Amanitina",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanitina",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Roanokenses",
+      "conf": "high",
+      "src": "breadcrumb: section Roanokenses",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "amyloid",
+      "conf": "med",
+      "src": "Bas (1969): [57/5/5] 11.0 - 13.5 × 7.0 - 9.0 μm, (Q = 1.40 - 1.80; Q = 1.60 - 1.70), thin-walled, amyloid, ellipsoid to elongate; apiculus s",
+      "by": "regex"
+    },
+    "spore_length": {
+      "value": {
+        "min": 11.0,
+        "max": 13.5
+      },
+      "conf": "med",
+      "src": "Bas (1969): [57/5/5] 11.0 - 13.5 × 7.0 - 9.0 μm, (Q = 1.40 - 1.80; Q = 1.60 - 1.70), thin-walled, amyloid, ellipsoid to elongate; apiculus s",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 7.0,
+        "max": 9.0
+      },
+      "conf": "med",
+      "src": "Bas (1969): [57/5/5] 11.0 - 13.5 × 7.0 - 9.0 μm, (Q = 1.40 - 1.80; Q = 1.60 - 1.70), thin-walled, amyloid, ellipsoid to elongate; apiculus s",
+      "by": "regex"
+    },
+    "spore_q": {
+      "value": {
+        "min": 1.4,
+        "max": 1.8
+      },
+      "conf": "med",
+      "src": "Bas (1969): [57/5/5] 11.0 - 13.5 × 7.0 - 9.0 μm, (Q = 1.40 - 1.80; Q = 1.60 - 1.70), thin-walled, amyloid, ellipsoid to elongate; apiculus s",
+      "by": "regex"
+    },
+    "spore_shape": {
+      "value": [
+        "ellipsoid",
+        "elongate"
+      ],
+      "conf": "med",
+      "src": "Bas (1969): [57/5/5] 11.0 - 13.5 × 7.0 - 9.0 μm, (Q = 1.40 - 1.80; Q = 1.60 - 1.70), thin-walled, amyloid, ellipsoid to elongate; apiculus s",
+      "by": "keyword"
+    },
+    "clamps": {
+      "value": "present",
+      "conf": "med",
+      "src": "clamp state stated in full basidia text",
+      "by": "regex-fulltext"
+    },
+    "volva_form": {
+      "value": [
+        "friable-floccose patches/warts"
+      ],
+      "conf": "med",
+      "src": "Bas (1969): On pileus: filamentous hyphae 3 - 10 μm wide, rather abundant in upper part of warts, very abundant in lower part; inflated cell",
+      "by": "keyword"
+    },
+    "uv_tissue": {
+      "value": "mixed",
+      "conf": "med",
+      "src": "Bas (1969): On pileus: filamentous hyphae 3 - 10 μm wide, rather abundant in upper part of warts, very abundant in lower part; inflated cell",
+      "by": "keyword"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 80.0,
+        "max": 150.0
+      },
+      "conf": "med",
+      "src": "Bas (1969): 80 - 150 mm wide, white to ivory, at first hemipheric, later convex to plano-convex, shiny, viscid when moist; context white, un",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "white",
+        "cream/ivory"
+      ],
+      "conf": "med",
+      "src": "Bas (1969): 80 - 150 mm wide, white to ivory, at first hemipheric, later convex to plano-convex, shiny, viscid when moist; context white, un",
+      "by": "keyword"
+    },
+    "pileus_surface": {
+      "value": [
+        "viscid",
+        "shiny"
+      ],
+      "conf": "med",
+      "src": "Bas (1969): 80 - 150 mm wide, white to ivory, at first hemipheric, later convex to plano-convex, shiny, viscid when moist; context white, un",
+      "by": "keyword"
+    },
+    "context_color_change": {
+      "value": "unchanging",
+      "conf": "med",
+      "src": "Bas (1969): 80 - 150 mm wide, white to ivory, at first hemipheric, later convex to plano-convex, shiny, viscid when moist; context white, un",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "narrowly adnate",
+      "conf": "med",
+      "src": "Bas (1969): free to narrowly adnate, crowded, white with slight yellowish or pin",
+      "by": "keyword"
+    },
+    "lamellae_color": {
+      "value": [
+        "white",
+        "yellow"
+      ],
+      "conf": "med",
+      "src": "Bas (1969): free to narrowly adnate, crowded, white with slight yellowish or pin",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "crowded",
+      "conf": "med",
+      "src": "Bas (1969): free to narrowly adnate, crowded, white with slight yellowish or pin",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 120.0,
+        "max": 200.0
+      },
+      "conf": "med",
+      "src": "Bas (1969): 120 - 200 × 12 - 20 mm, white, cylindric or narrowing upward, silky; bulb larg",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 12.0,
+        "max": 20.0
+      },
+      "conf": "med",
+      "src": "Bas (1969): 120 - 200 × 12 - 20 mm, white, cylindric or narrowing upward, silky; bulb larg",
+      "by": "regex"
+    },
+    "stipe_surface": {
+      "value": [
+        "smooth"
+      ],
+      "conf": "med",
+      "src": "Bas (1969): 120 - 200 × 12 - 20 mm, white, cylindric or narrowing upward, silky; bulb larg",
+      "by": "keyword"
+    },
+    "odor": {
+      "value": [
+        "none"
+      ],
+      "conf": "med",
+      "src": "Odor none until basidiome over mature. Taste not recorded.",
+      "by": "keyword"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Fagaceae"
+      ],
+      "conf": "med",
+      "src": "Solitary. New Jersey: In sandy soil of Pinus rigida-Quercus barrens.",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "North America"
+      ],
+      "conf": "med",
+      "src": "Solitary. New Jersey: In sandy soil of Pinus rigida-Quercus barrens.",
+      "by": "keyword"
+    }
+  },
+  "limacella_glioderma": {},
+  "amanita_muscaria": {
+    "subgenus": {
+      "value": "Amanita",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanita",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Amanita",
+      "conf": "high",
+      "src": "breadcrumb: section Amanita",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "inamyloid",
+      "conf": "med",
+      "src": "amyloidity stated in full basidiospores text",
+      "by": "regex-fulltext"
+    },
+    "spore_length": {
+      "value": {
+        "min": 8.5,
+        "max": 11.5,
+        "ext_min": 7.4,
+        "ext_max": 13.1
+      },
+      "conf": "med",
+      "src": "[615/31/26] (7.4-) 8.5 - 11.5 (-13.1) × (5.6-) 6.5 - 8.5 (-9.8) µm, (L = (8.7-) 9.1 - 11.2 (-11.4) µm; L’ = 10.0 µm; W = (6.5-) 6.8 - 8.1 (-",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 6.5,
+        "max": 8.5,
+        "ext_min": 5.6,
+        "ext_max": 9.8
+      },
+      "conf": "med",
+      "src": "[615/31/26] (7.4-) 8.5 - 11.5 (-13.1) × (5.6-) 6.5 - 8.5 (-9.8) µm, (L = (8.7-) 9.1 - 11.2 (-11.4) µm; L’ = 10.0 µm; W = (6.5-) 6.8 - 8.1 (-",
+      "by": "regex"
+    },
+    "uv_tissue": {
+      "value": "filamentous-dominated",
+      "conf": "med",
+      "src": "On pileus: with elements generally erect, with gelatinized surface elements strongly yellow in 3% KOH; filamentous, undifferentiated hyphae",
+      "by": "keyword"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 78.0,
+        "max": 143.0
+      },
+      "conf": "med",
+      "src": "78 - 143 mm wide, red-orange (redder than 8A8) to brilliant red to somewhat pale tomato red to Scarlet-Red (5R 4.4/16.0) to Grenadine Red (8",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "orange",
+        "red"
+      ],
+      "conf": "med",
+      "src": "78 - 143 mm wide, red-orange (redder than 8A8) to brilliant red to somewhat pale tomato red to Scarlet-Red (5R 4.4/16.0) to Grenadine Red (8",
+      "by": "keyword",
+      "source_color_codes": [
+        "8A8",
+        "5R 4.4/16.0",
+        "8.5R 5.4/13.0"
+      ]
+    },
+    "lamellae_attachment": {
+      "value": "adnate ± decurrent line",
+      "conf": "med",
+      "src": "free and remote to narrowly adnate without or with very faint decurrent line on",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 60.0,
+        "max": 210.0
+      },
+      "conf": "med",
+      "src": "60 - 210 × 8 - 22 mm, sometimes entirely white, often white or pale ochraceous white to cr",
+      "by": "regex"
+    },
+    "stipe_width": {
+      "value": {
+        "min": 8.0,
+        "max": 22.0
+      },
+      "conf": "med",
+      "src": "60 - 210 × 8 - 22 mm, sometimes entirely white, often white or pale ochraceous white to cr",
+      "by": "regex"
+    },
+    "odor": {
+      "value": [
+        "none"
+      ],
+      "conf": "med",
+      "src": "Odor lacking to faintly fungoid. Taste not recorded.",
+      "by": "keyword"
+    },
+    "spot_tests_other": {
+      "value": [
+        "laccase -"
+      ],
+      "conf": "med",
+      "src": "Spot test for laccase (syringaldazine) - negative throughout fruiting",
+      "by": "keyword"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Betulaceae"
+      ],
+      "conf": "med",
+      "src": "Jenkins & Petersen (1976) description of neotype: \"Beneath mixed Sorbus, Alnus, Picea, and Betula; all fruit bodies foun",
+      "by": "keyword"
+    }
+  },
+  "amanita_phalloides": {
+    "subgenus": {
+      "value": "Amanitina",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanitina",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Phalloideae",
+      "conf": "high",
+      "src": "breadcrumb: section Phalloideae",
+      "by": "breadcrumb"
+    },
+    "spore_amyloid": {
+      "value": "amyloid",
+      "conf": "med",
+      "src": "amyloidity stated in full basidiospores text",
+      "by": "regex-fulltext"
+    },
+    "spore_length": {
+      "value": {
+        "min": 7.5,
+        "max": 10.1,
+        "ext_min": 6.8,
+        "ext_max": 13.5
+      },
+      "conf": "med",
+      "src": "composite of data from all material revised by RET: [316/16/15] (6.8-) 7.5 - 10.1 (-13.5) × (5.5-) 6.0 - 8.0 (-10.5) µm, (L = (7.7-) 8.3 - 9",
+      "by": "regex"
+    },
+    "spore_width": {
+      "value": {
+        "min": 6.0,
+        "max": 8.0,
+        "ext_min": 5.5,
+        "ext_max": 10.5
+      },
+      "conf": "med",
+      "src": "composite of data from all material revised by RET: [316/16/15] (6.8-) 7.5 - 10.1 (-13.5) × (5.5-) 6.0 - 8.0 (-10.5) µm, (L = (7.7-) 8.3 - 9",
+      "by": "regex"
+    },
+    "pileus_diameter": {
+      "value": {
+        "min": 65.0,
+        "max": 152.0
+      },
+      "conf": "med",
+      "src": "(40±) 65 - 152 (-300+) mm wide, with ground color pale olive-green to yellowish green to yellow, usually appearing rather densely virgate wi",
+      "by": "regex"
+    },
+    "pileus_color": {
+      "value": [
+        "yellow",
+        "olive/green"
+      ],
+      "conf": "med",
+      "src": "(40±) 65 - 152 (-300+) mm wide, with ground color pale olive-green to yellowish green to yellow, usually appearing rather densely virgate wi",
+      "by": "keyword"
+    },
+    "lamellae_attachment": {
+      "value": "adnate ± decurrent line",
+      "conf": "med",
+      "src": "free to narrowly adnate, with or without decurrent line on stipe apex, crowded;",
+      "by": "keyword"
+    },
+    "lamellae_spacing": {
+      "value": "crowded",
+      "conf": "med",
+      "src": "free to narrowly adnate, with or without decurrent line on stipe apex, crowded;",
+      "by": "keyword"
+    },
+    "stipe_length": {
+      "value": {
+        "min": 8.0,
+        "max": 17.5
+      },
+      "conf": "med",
+      "src": "(35±-) 54+ - 135 (-300±) × 8 - 17.5 (-20+) mm, largely white to pale yellow below partial",
+      "by": "regex"
+    },
+    "odor": {
+      "value": [
+        "sweet/nauseous",
+        "none"
+      ],
+      "conf": "med",
+      "src": "Odor none or sickeningly sweet or with the nauseating sweetn",
+      "by": "keyword"
+    },
+    "spot_tests_other": {
+      "value": [
+        "tyrosinase -"
+      ],
+      "conf": "med",
+      "src": "Spot test for tyrosinase (L-tyrosine) - negative throughout basidiocar",
+      "by": "keyword"
+    },
+    "host_family": {
+      "value": [
+        "Pinaceae",
+        "Fagaceae"
+      ],
+      "conf": "med",
+      "src": "Solitary to scattered to subgregarious to gregarious to very abundant. Argentina: Under Quercus suber L. or under Pinus",
+      "by": "keyword"
+    },
+    "region": {
+      "value": [
+        "Central/South America"
+      ],
+      "conf": "med",
+      "src": "Solitary to scattered to subgregarious to gregarious to very abundant. Argentina: Under Quercus suber L. or under Pinus",
+      "by": "keyword"
+    }
+  },
+  "amanita_vaginata": {
+    "subgenus": {
+      "value": "Amanita",
+      "conf": "high",
+      "src": "breadcrumb: subgenus Amanita",
+      "by": "breadcrumb"
+    },
+    "section": {
+      "value": "Vaginatae",
+      "conf": "high",
+      "src": "breadcrumb: section Vaginatae",
+      "by": "breadcrumb"
+    }
+  }
+}

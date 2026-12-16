@@ -1,0 +1,88 @@
+{
+  "taxa": [
+    {
+      "id": "amanita_cokeri",
+      "name": "Amanita cokeri",
+      "authorship": "",
+      "rank": "species",
+      "genus": "Amanita",
+      "subgenus": "Amanitina",
+      "section": "Roanokenses",
+      "sourceUrl": "https://amanitaceae.mushroomobserver.org/?Amanita+cokeri",
+      "thumbnail": "",
+      "completeness": 0.697,
+      "coded_characters": 23,
+      "is_stub": false
+    },
+    {
+      "id": "amanita_caesarea",
+      "name": "Amanita caesarea",
+      "authorship": "",
+      "rank": "species",
+      "genus": "Amanita",
+      "subgenus": "Amanita",
+      "section": "Caesareae",
+      "sourceUrl": "https://amanitaceae.mushroomobserver.org/?Amanita+caesarea",
+      "thumbnail": "",
+      "completeness": 0.455,
+      "coded_characters": 15,
+      "is_stub": false
+    },
+    {
+      "id": "amanita_muscaria",
+      "name": "Amanita muscaria",
+      "authorship": "",
+      "rank": "species",
+      "genus": "Amanita",
+      "subgenus": "Amanita",
+      "section": "Amanita",
+      "sourceUrl": "https://amanitaceae.mushroomobserver.org/?Amanita+muscaria",
+      "thumbnail": "",
+      "completeness": 0.424,
+      "coded_characters": 14,
+      "is_stub": false
+    },
+    {
+      "id": "amanita_phalloides",
+      "name": "Amanita phalloides",
+      "authorship": "",
+      "rank": "species",
+      "genus": "Amanita",
+      "subgenus": "Amanitina",
+      "section": "Phalloideae",
+      "sourceUrl": "https://amanitaceae.mushroomobserver.org/?Amanita+phalloides",
+      "thumbnail": "",
+      "completeness": 0.424,
+      "coded_characters": 14,
+      "is_stub": false
+    },
+    {
+      "id": "amanita_vaginata",
+      "name": "Amanita vaginata",
+      "authorship": "",
+      "rank": "species",
+      "genus": "Amanita",
+      "subgenus": "Amanita",
+      "section": "Vaginatae",
+      "sourceUrl": "https://amanitaceae.mushroomobserver.org/?Amanita+vaginata",
+      "thumbnail": "",
+      "completeness": 0.061,
+      "coded_characters": 2,
+      "is_stub": true
+    },
+    {
+      "id": "limacella_glioderma",
+      "name": "Limacella glioderma",
+      "authorship": "",
+      "rank": "species",
+      "genus": "Limacella",
+      "subgenus": "",
+      "section": "",
+      "sourceUrl": "https://amanitaceae.mushroomobserver.org/?Limacella+glioderma",
+      "thumbnail": "",
+      "completeness": 0.0,
+      "coded_characters": 0,
+      "is_stub": true
+    }
+  ]
+}

@@ -336,6 +336,57 @@
       "max_support": 17
     },
     {
+      "id": "Amarrendiae",
+      "subgenus": "Amanita",
+      "label": "sect. Amarrendiae",
+      "common": "southern-hemisphere Amanita (incl. sequestrate forms)",
+      "gloss": "A mostly Australian and South American section of subgenus Amanita (inamyloid spores), including species that never open properly (sequestrate). Field circumscription is weak — treat a hit here as provisional.",
+      "review": "NEW, PROVISIONAL (Cui et al. 2018) — thin profile, deliberately low-weighted; needs Bryce's review",
+      "traits": [
+        {
+          "char": "spore_amyloid",
+          "states": [
+            "inamyloid"
+          ],
+          "w": 3,
+          "note": "subgenus Amanita — confirmatory"
+        },
+        {
+          "char": "volva_form",
+          "states": [
+            "friable-floccose patches/warts",
+            "limbate collar"
+          ],
+          "w": 1,
+          "note": "veil fragile, left as patches or a low collar"
+        },
+        {
+          "char": "region",
+          "states": [
+            "Australasia",
+            "Central/South America"
+          ],
+          "w": 1,
+          "note": "southern-hemisphere distribution"
+        },
+        {
+          "char": "host_family",
+          "states": [
+            "Myrtaceae",
+            "other"
+          ],
+          "w": 1,
+          "note": "with eucalypts or Nothofagus"
+        }
+      ],
+      "status": "prior",
+      "observed": {
+        "n_taxa": 0,
+        "states": {}
+      },
+      "max_support": 6
+    },
+    {
       "id": "Phalloideae",
       "subgenus": "Amanitina",
       "label": "sect. Phalloideae",
@@ -811,52 +862,52 @@
       "max_support": 18
     },
     {
-      "id": "Lepidella",
+      "id": "Strobiliformes",
       "subgenus": "Amanitina",
-      "label": "sect. Lepidella",
-      "common": "the warty solitary Amanita",
-      "gloss": "Conical or pyramidal warts on the cap, a deeply rooting base, a shaggy or absent ring, and a smooth margin. The most 'spiky' looking section.",
-      "review": "prior",
+      "label": "sect. Strobiliformes",
+      "common": "the big warty lepidellas",
+      "gloss": "Large, pale, stout Amanita with warts or thick patches on the cap, a creamy or shaggy ring that soon falls apart, and a big swollen or rooting base. Split from the old broad Lepidella by Cui et al. 2018.",
+      "review": "NEW (Cui et al. 2018) — profile drafted from Tulloss's section page and type species A. strobiliformis; needs Bryce's review",
       "traits": [
         {
           "char": "uv_remnants_pileus",
           "states": [
             "conical/pyramidal warts",
+            "patches",
             "floccose",
-            "patches"
+            "powdery"
           ],
-          "w": 3,
-          "note": "pointed pyramidal warts are the signature of this section"
+          "w": 2,
+          "note": "warts or thick patches; many species also mealy"
         },
         {
           "char": "volva_form",
           "states": [
-            "conical/pyramidal warts",
             "friable-floccose patches/warts",
+            "conical/pyramidal warts",
             "powdery-mealy"
           ],
-          "w": 3,
-          "note": "veil breaks into hard warts"
+          "w": 2,
+          "note": "veil crumbles into warts and patches on the bulb — never a sac"
         },
         {
           "char": "bulb_form",
           "states": [
             "fusiform-rooting",
             "napiform",
-            "abrupt"
+            "abrupt",
+            "marginate"
           ],
-          "w": 3,
-          "note": "long rooting base"
+          "w": 2,
+          "note": "large swollen to rooting bulb"
         },
         {
           "char": "annulus_type",
           "states": [
-            "fragile/floccose",
-            "absent",
-            "membranous skirt"
+            "fragile/floccose"
           ],
-          "w": 1,
-          "note": "ring shaggy, often destroyed"
+          "w": 2,
+          "note": "ring creamy or floccose, soon collapsing"
         },
         {
           "char": "pileus_striation",
@@ -879,11 +930,11 @@
           "states": [
             "white",
             "cream/ivory",
-            "tan",
-            "brown"
+            "gray",
+            "tan"
           ],
           "w": 1,
-          "note": "usually pale"
+          "note": "pale to grayish"
         },
         {
           "char": "spore_amyloid",
@@ -899,7 +950,94 @@
         "n_taxa": 0,
         "states": {}
       },
-      "max_support": 18
+      "max_support": 16
+    },
+    {
+      "id": "Lepidella",
+      "subgenus": "Lepidella",
+      "label": "sect. Lepidella",
+      "common": "the shaggy saprotrophic lepidellas",
+      "gloss": "In the narrow modern sense (Cui et al. 2018), the only section of subgenus Lepidella: A. vittadinii, A. thiersii and allies. Cap and stipe shaggy with soft scales, ring floccose or membranous, little or no bulb; many grow in grass rather than with trees.",
+      "review": "REVISED (Cui et al. 2018) — moved from subg. Amanitina to subg. Lepidella and narrowed; the old broad-Lepidella traits (pyramidal warts, rooting bulb) now sit with Strobiliformes and Roanokenses",
+      "traits": [
+        {
+          "char": "uv_remnants_pileus",
+          "states": [
+            "floccose",
+            "patches"
+          ],
+          "w": 2,
+          "note": "soft felted or shaggy scales, not hard pyramids"
+        },
+        {
+          "char": "stipe_surface",
+          "states": [
+            "squamose",
+            "floccose"
+          ],
+          "w": 2,
+          "note": "stipe shaggy with recurved scales"
+        },
+        {
+          "char": "volva_form",
+          "states": [
+            "friable-floccose patches/warts",
+            "circumscissile ring-zones"
+          ],
+          "w": 2,
+          "note": "veil left as shaggy zones on the lower stipe"
+        },
+        {
+          "char": "bulb_form",
+          "states": [
+            "none",
+            "fusiform-rooting"
+          ],
+          "w": 1,
+          "note": "little or no bulb"
+        },
+        {
+          "char": "annulus_type",
+          "states": [
+            "fragile/floccose",
+            "membranous skirt"
+          ],
+          "w": 1,
+          "note": "ring floccose to membranous"
+        },
+        {
+          "char": "pileus_striation",
+          "states": [
+            "nonstriate"
+          ],
+          "w": 1,
+          "note": "margin smooth"
+        },
+        {
+          "char": "pileus_color",
+          "states": [
+            "white",
+            "cream/ivory",
+            "tan"
+          ],
+          "w": 1,
+          "note": "white to pale"
+        },
+        {
+          "char": "spore_amyloid",
+          "states": [
+            "amyloid"
+          ],
+          "w": 3,
+          "note": "subgenus Lepidella — confirmatory"
+        }
+      ],
+      "status": "prior",
+      "observed": {
+        "n_taxa": 0,
+        "states": {}
+      },
+      "max_support": 13
     },
     {
       "id": "Arenariae",
@@ -964,9 +1102,9 @@
     {
       "id": "__limacella",
       "genus": "Limacella",
-      "label": "Limacella",
+      "label": "Limacelloideae",
       "common": "the slimy caps",
-      "gloss": "A separate genus in the family: viscid cap, no volva, ring present or absent. Not divided into sections in this key.",
+      "gloss": "Subfamily Limacelloideae: Limacella, Limacellopsis, Catatrama and Zhuliangomyces (Cui et al. 2018; Redhead 2019). Viscid to glutinous cap, no volva, ring present or absent. Not divided into sections in this key.",
       "review": "n/a",
       "traits": [],
       "status": "container",
@@ -1019,9 +1157,9 @@
             "label": "Yes — a double ring"
           }
         ],
-        "power": 0.25,
-        "profile_weight": 19,
-        "used_by": 8
+        "power": 0.333,
+        "profile_weight": 21,
+        "used_by": 9
       },
       {
         "char": "volva_form",
@@ -1063,9 +1201,9 @@
             "label": "Nothing — the base is bare"
           }
         ],
-        "power": 0.556,
-        "profile_weight": 26,
-        "used_by": 9
+        "power": 0.509,
+        "profile_weight": 28,
+        "used_by": 11
       },
       {
         "char": "pileus_striation",
@@ -1087,9 +1225,9 @@
             "label": "Deeply grooved, well in from the rim"
           }
         ],
-        "power": 0.472,
-        "profile_weight": 20,
-        "used_by": 9
+        "power": 0.444,
+        "profile_weight": 21,
+        "used_by": 10
       },
       {
         "char": "uv_remnants_pileus",
@@ -1119,9 +1257,9 @@
             "label": "Nothing — the cap is bald"
           }
         ],
-        "power": 0.222,
-        "profile_weight": 19,
-        "used_by": 9
+        "power": 0.2,
+        "profile_weight": 20,
+        "used_by": 10
       },
       {
         "char": "bulb_form",
@@ -1155,9 +1293,9 @@
             "label": "Swelling abruptly, like a spinning top"
           }
         ],
-        "power": 0.429,
+        "power": 0.389,
         "profile_weight": 16,
-        "used_by": 8
+        "used_by": 9
       },
       {
         "char": "context_color_change",
@@ -1259,9 +1397,9 @@
             "label": "blackish"
           }
         ],
-        "power": 0.19,
-        "profile_weight": 8,
-        "used_by": 7
+        "power": 0.179,
+        "profile_weight": 9,
+        "used_by": 8
       }
     ]
   }

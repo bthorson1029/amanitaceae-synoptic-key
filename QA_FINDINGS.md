@@ -99,8 +99,9 @@ Because the pilot fixtures are truncated at ~150 chars/field, most of this new r
 shows up against full text — so I added **`pipeline/test_coders.py`**, a synthetic test that
 feeds full-text-style wording through the coders and asserts the expected codings
 (**19/19 passing**). That is the evidence the widening works; run it after any coder change.
-*(`test_coders.py` and `extract.py` are not in the GitHub repo yet — see README ›
-What is not in this repo yet.)*
+*(The pilot's `test_coders.py` and `extract.py` were lost in a workspace reset and have been
+rewritten for the dikarya.us mirror; the new `test_coders.py` keeps every trap above as a named
+case — see README › Provenance of this repository.)*
 Pilot completeness is unchanged (the words simply aren’t in the truncated snippets), but the
 two new QA flags (cokeri bulb, and a generic-warts case) now surface correctly.
 

@@ -19,9 +19,9 @@ tier, numeric ranges, per-cell provenance and the QA grid. Both write into the s
 selection object and run the same `evaluate()` / `rankSections()`, so they cannot disagree
 and you can switch mid-identification without losing an answer.
 
-**This repository is the pilot milestone: a working end-to-end slice on 6 taxa.** The app,
-its data and the build chain are complete and reproducible. Part of the extraction toolchain
-is not in the repo yet — see [What is not in this repo yet](#what-is-not-in-this-repo-yet).
+**This repository is the pilot milestone: a working end-to-end slice on 6 taxa,** with the
+full crawl → code → build toolchain in place for the next step, a 30-taxon test crawl
+covering all eleven sections of Cui et al. 2018 (`data/taxa_seed.json`).
 
 > ⚠️ **Not an edibility guide.** Several Amanitaceae are deadly. This is a research
 > identification aid; never use it to decide whether a mushroom is safe to eat.
@@ -37,7 +37,7 @@ is not in the repo yet — see [What is not in this repo yet](#what-is-not-in-th
    on, it stays a candidate (flagged *unknown-kept*), never dropped. → `cellMatch()` returns
    `'unknown'`, which never increments the mismatch count.
 3. **The data is the product.** Every coded cell carries a source snippet, a coding method,
-   and a confidence. → produced by `pipeline/extract.py` (not yet restored — see below);
+   and a confidence. → produced by `pipeline/extract.py`;
    every cell's provenance is visible in the QA tab and the per-taxon drawer.
 
 Rule 2 is applied at the **section** level too: a section profile that says nothing about a
@@ -106,13 +106,19 @@ labelled `status:"prior"` with a disclaimer surfaced in the UI, and every sectio
 
 ```
 data/
+  taxa_seed.json    # the taxa the next crawl fetches (slugs on the source site)
+  source_index.json # every name on the source, with its completeness tag (scrape.py index)
   characters.json   # LOCKED controlled vocabulary: 34 characters, 20 primary ★, each with a tier
   vocab.json        # flat lookup, character id -> type + allowed states (generated)
   taxa.json         # per-taxon records: name, placement, source URL, completeness
   matrix.json       # taxonId -> characterId -> {value, conf, src, by, flag?}  (source-derived)
   conflicts.json    # extraction conflicts/flags awaiting human QA
   sections.json     # EDITORIAL section profiles + Simple-mode questions — priors, never filters
+scraper/
+  scrape.py            # dikarya.us mirror -> cache/records.json  (index / sections / crawl)
 pipeline/
+  extract.py           # cache/records.json -> matrix.json, taxa.json, conflicts.json
+  test_coders.py       # regression tests for the parser and every coder (no network)
   build_characters.py  # emits characters.json + vocab.json   (edit the vocabulary + tiers here)
   build_sections.py    # emits sections.json                   (section priors + Simple questions)
   build_web.py         # inlines data/*.json into the template -> one self-contained HTML file
@@ -120,6 +126,7 @@ web/
   app.template.html    # the app (vanilla JS, no build step); data goes in at one placeholder
   amanita_key.html     # BUILT prototype — open this in a browser
 tests/
+  fixtures/            # trimmed real source pages used by test_coders.py
   check_build.py       # fails if sections.json or amanita_key.html is stale vs its sources
   verify_ui.py         # headless browser checks of both routes and all three rules
 QA_FINDINGS.md         # what the pilot proved, and the decisions waiting on review
@@ -128,27 +135,29 @@ QA_FINDINGS.md         # what the pilot proved, and the decisions waiting on rev
 `characters.json`, `taxa.json` and `conflicts.json` each wrap their array in a single key of
 the same name (`{"characters": [...]}`); `matrix.json` and `sections.json` are bare objects.
 
-## What is not in this repo yet
+## Taxonomy
+
+Placement follows **Cui et al. 2018** (*Fungal Diversity* 91: 5–230), still the framework
+used by recent work: *Amanita* in three subgenera and eleven sections —
+
+| subgenus | sections |
+|---|---|
+| *Amanita* (inamyloid) | Amanita, Amarrendiae, Caesareae, Vaginatae |
+| *Amanitina* (amyloid) | Amidella, Arenariae, Phalloideae, Roanokenses, Strobiliformes, Validae |
+| *Lepidella* (amyloid) | Lepidella (narrow sense: *A. vittadinii*, *A. thiersii* and allies) |
+
+— and subfamily **Limacelloideae** with *Limacella*, *Limacellopsis*, *Catatrama* and
+*Zhuliangomyces*. The source site uses the same scheme; each taxon's placement is read from
+its page breadcrumb, never inferred.
+
+## Provenance of this repository
 
 The project was built in a cloud workspace that was later reset. The app, all five data
-files, the README and QA_FINDINGS were recovered exactly. The three `build_*` scripts were
-rewritten and are verified: run in order, they reproduce the recovered `characters.json`,
-`sections.json` and published `amanita_key.html` **byte for byte** (`tests/check_build.py`
-holds them to that).
-
-These existed in the pilot and are **not** restored yet:
-
-| missing | what it did | effect of the gap |
-|---|---|---|
-| `scraper/scrape.py` + `requirements.txt` | headless Playwright crawl of the source's `technical` tab, colour → confidence, 5 s crawl-delay, fetch-once cache | cannot crawl new taxa |
-| `pipeline/extract.py` | regex + keyword coders: source field text → `matrix.json` with provenance | cannot code new taxa; the 6 coded taxa are intact |
-| `pipeline/test_coders.py` | 19 synthetic full-text cases for the widened keyword coders | no regression check on the coders |
-| `data/taxa_seed.json` | the approved 30-taxon pilot seed list with source slugs | next crawl's target list |
-| `raw/` | compact source captures used to seed the 6 pilot taxa | provenance snippets survive in `matrix.json` |
-
-Nothing in the current app depends on them. They are needed for the next phase (the 30-taxon
-crawl), and will be restored from the original pilot archive or rewritten against the spec
-in this README.
+files, the README and QA_FINDINGS were recovered exactly, and the three `build_*` scripts
+were rewritten to reproduce them byte for byte. The pilot's scraper, extractor and coder
+tests were lost and have been **rewritten** for the dikarya.us mirror (which needs no
+headless browser); the pilot's raw captures (`raw/`) were not recovered, but their provenance
+snippets survive in `matrix.json` until the first crawl replaces those six taxa.
 
 ## Quick start
 
@@ -172,29 +181,33 @@ python3 tests/verify_ui.py             # headless checks (pip install playwright
 character that does not exist, if a Simple question is not a field-tier character, or if no
 section profile uses it.
 
-**Crawl and code new taxa** — needs the pieces listed under *What is not in this repo yet*:
+**Crawl and code new taxa:**
 
 ```bash
-pip install -r scraper/requirements.txt && playwright install chromium
-python3 scraper/scrape.py      # writes cache/records.json (+ raw HTML), fetch-once, 5 s delay
-python3 pipeline/extract.py    # cache -> matrix.json / taxa.json / conflicts.json
-python3 pipeline/test_coders.py
-python3 pipeline/build_sections.py && python3 pipeline/build_web.py
+pip install -r scraper/requirements.txt   # just beautifulsoup4
+python3 scraper/scrape.py index        # all ~1,280 names + completeness -> data/source_index.json
+python3 scraper/scrape.py sections     # adds each name's section from the 11 section pages
+python3 scraper/scrape.py crawl        # data/taxa_seed.json -> cache/records.json (5 s/page)
+python3 pipeline/extract.py            # cache -> matrix.json / taxa.json / conflicts.json
+python3 pipeline/test_coders.py        # run after any change to extract.py or scrape.py
+python3 pipeline/build_sections.py && python3 pipeline/build_web.py && python3 tests/check_build.py
 ```
 
-### Why the crawl runs "on your computer", not in the build sandbox
+The 30-taxon crawl takes about three minutes. Pages are cached in `cache/html/` (git-ignored),
+so re-running `extract.py` after a coder change needs no network: `scrape.py crawl --offline`.
 
-The source (`amanitaceae.mushroomobserver.org`) is JavaScript-rendered: the plain URL returns
-only a shell, and the description is injected after the page calls
-`tabChoice('technical')` / `xajax_setSessionVariable('tabChoice','technical')`. `scrape.py`
-reproduces exactly that and then reads the rendered DOM.
+### The source: the dikarya.us mirror
 
-During the pilot build the crawl could **not** run in the cloud sandbox — its network egress
-is allow-listed to package registries only, so the source returns HTTP 403 at the proxy.
-`WebFetch` reaches the site but sees only the JS shell. The working path was to drive a real
-browser. `scrape.py` is the headless, scalable version of that; run it on a machine with open
-internet (your laptop, or a Cowork task started **On your computer**). It honours a 5 s
-crawl-delay, identifies the crawler, and caches every page so each taxon is fetched once.
+Descriptions are read from **https://dikarya.us/amanitaceae/**, a static mirror of
+amanitaceae.org. Each taxon has a plain URL (`/amanitaceae/pages/amanita-phalloides/`) and
+the full `technical` tab is already in the page HTML, one `td#description___<field>___<id>___technical`
+cell per field — so `scrape.py` is plain HTTP + HTML parsing. The home page lists every name
+with a *detailed / partially detailed / incomplete* tag, and each section page lists its
+members, which is how the seed list and the full-scale crawl are chosen.
+
+Run the crawl on a machine with open internet (your computer): the cloud build sandbox's
+network is allow-listed and cannot reach the site. `scrape.py` honours robots.txt and a 5 s
+crawl-delay, identifies itself, and caches every page so each taxon is fetched once.
 
 ---
 
@@ -216,13 +229,17 @@ crawl-delay, identifies the crawler, and caches every page so each taxon is fetc
 `ext_min`/`ext_max` (the parenthetical extremes in the source’s `(min-) low – high (-max)`
 notation); the range-overlap filter uses the widest available bounds.
 
-**Confidence from source colour** (confirmed on the live pages; `scrape.py` reads it per node):
+**Confidence from source colour** (confirmed on the mirror, where it is `<font color=…>`;
+`scrape.py` reads it per text node, `extract.py` gives a cell the colour of the text it was
+read from):
 
-| rendered colour | rgb | meaning | `conf` |
-|---|---|---|---|
-| lavender / magenta | ~rgb(170,153,255) | protolog / type data | `type` |
-| black | rgb(0,0,0) | Tulloss revision | `high` |
-| olive / green | ~rgb(17,153,0) | uncertain / to-be-done | `low` |
+| markup on the mirror | meaning (per the pages' own intro notes) | `conf` |
+|---|---|---|
+| `magenta` (lavender on the live site) | data from a type study / the protolog | `type` |
+| default (black) | Tulloss revision | `high` |
+| `olive` | specimen not thoroughly examined; data missing or uncertain | `low` |
+
+Text containing an unknown marker (`??`, `t.b.d.`) is always `low`.
 
 Pilot fixtures captured in-session carry no per-field colour, so their cells default to
 `med` — that is why the QA grid currently shows most pilot cells as "low-confidence": they
@@ -238,9 +255,9 @@ attribution. The source content is Creative Commons; every taxon page is linked 
 source in the app (per-taxon drawer → "source description ↗") and every coded value keeps a
 source snippet. Please preserve this attribution in any deployment.
 
-Taxon names are cross-checked against Index Fungorum / MycoBank / GBIF. Do **not** hit
-MushroomObserver’s `/api2/` (robots-disallowed); the seed list uses the sanctioned nightly
-`names` dump filtered to Amanitaceae.
+Descriptions are crawled from the dikarya.us mirror of that site. Taxon names are
+cross-checked against Index Fungorum / MycoBank / GBIF. Do **not** hit MushroomObserver’s
+`/api2/` (robots-disallowed); the species list comes from the source's own index page.
 
 ## Production web stack (next phase)
 

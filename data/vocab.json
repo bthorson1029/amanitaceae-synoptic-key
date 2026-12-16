@@ -3,21 +3,24 @@
     "type": "cat1",
     "states": [
       "Amanita",
-      "Amanitina"
+      "Amanitina",
+      "Lepidella"
     ]
   },
   "section": {
     "type": "cat1",
     "states": [
-      "Vaginatae",
       "Amanita",
+      "Amarrendiae",
       "Caesareae",
-      "Phalloideae",
-      "Validae",
+      "Vaginatae",
       "Amidella",
+      "Arenariae",
+      "Phalloideae",
       "Roanokenses",
-      "Lepidella",
-      "Arenariae"
+      "Strobiliformes",
+      "Validae",
+      "Lepidella"
     ]
   },
   "spore_amyloid": {

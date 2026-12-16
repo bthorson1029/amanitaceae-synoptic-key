@@ -7,12 +7,13 @@
       "type": "cat1",
       "states": [
         "Amanita",
-        "Amanitina"
+        "Amanitina",
+        "Lepidella"
       ],
       "appliesTo": "Amanita",
       "primary": true,
       "weight": 9,
-      "help": "High-level group. Amanita = inamyloid spores (no annulus in many); Amanitina = amyloid spores. Not applicable to Limacella.",
+      "help": "High-level group (Cui et al. 2018). Amanita = inamyloid spores (no annulus in many); Amanitina and Lepidella = amyloid spores. Not applicable to the Limacelloideae genera.",
       "display_only": false,
       "tier": "derived"
     },
@@ -22,20 +23,22 @@
       "label": "Section",
       "type": "cat1",
       "states": [
-        "Vaginatae",
         "Amanita",
+        "Amarrendiae",
         "Caesareae",
-        "Phalloideae",
-        "Validae",
+        "Vaginatae",
         "Amidella",
+        "Arenariae",
+        "Phalloideae",
         "Roanokenses",
-        "Lepidella",
-        "Arenariae"
+        "Strobiliformes",
+        "Validae",
+        "Lepidella"
       ],
       "appliesTo": "Amanita",
       "primary": true,
       "weight": 8,
-      "help": "Infrageneric section (per Cui et al. 2018). Usually inferred from a combination of characters rather than observed directly.",
+      "help": "Infrageneric section: the eleven sections of Cui et al. 2018. Usually inferred from a combination of characters rather than observed directly.",
       "display_only": false,
       "tier": "derived"
     },

@@ -46,7 +46,7 @@ def build(out_path=None):
     data = assemble()
     html = tpl.replace(PLACEHOLDER, "const DATA = " + json.dumps(data, ensure_ascii=False) + ";")
     out_path = out_path or os.path.join(WEB, "amanita_key.html")
-    open(out_path, "w", encoding="utf-8").write(html)
+    open(out_path, "w", encoding="utf-8", newline="\n").write(html)
     n_prior = sum(1 for s in data["sections"].get("sections", []) if s.get("status") == "prior")
     print(f"Wrote {out_path}  ({len(html.encode('utf-8'))//1024} KB, "
           f"{len(data['taxa'])} taxa, {n_prior} section profiles)")

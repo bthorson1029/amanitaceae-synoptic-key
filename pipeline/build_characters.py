@@ -486,7 +486,7 @@ def validate(chars):
 
 def main():
     validate(CHARACTERS)
-    with open(os.path.join(DATA, "characters.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(DATA, "characters.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"characters": CHARACTERS}, f, indent=2, ensure_ascii=False)
         f.write("\n")
     # flat lookup: character id -> its allowed states (bool -> true/false; num -> unit only)
@@ -498,7 +498,7 @@ def main():
             vocab[c["id"]] = {"type": "bool", "states": ["true", "false"]}
         else:
             vocab[c["id"]] = {"type": c["type"], "states": list(c["states"])}
-    with open(os.path.join(DATA, "vocab.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(DATA, "vocab.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(vocab, f, indent=2, ensure_ascii=False)
         f.write("\n")
     n_prim = sum(1 for c in CHARACTERS if c["primary"])

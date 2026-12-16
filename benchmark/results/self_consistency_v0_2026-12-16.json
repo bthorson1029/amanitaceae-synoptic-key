@@ -2,8 +2,8 @@
  "dataset_version": "self_consistency_v0",
  "kind": "engine-self-consistency",
  "run_date": "2026-12-16",
- "build_sha256_12": "4ca9783ae9b9",
- "git_commit": "b1a42f3",
+ "build_sha256_12": "172c0b342f8b",
+ "git_commit": "f4763c5",
  "n_cases": 60,
  "conditions": [
   "field",

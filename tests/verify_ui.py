@@ -7,7 +7,9 @@ Advanced always agree because they share one engine. Also covers the mode
 picker, URL round-tripping, legacy links, the amatoxin banner and the drawer.
 
     pip install playwright && playwright install chromium
-    python3 tests/verify_ui.py            # prints a report; exits 1 on a page error
+    python3 tests/verify_ui.py            # prints a report; exits 1 on a page error or failed check
+
+Set PW_CHROMIUM to a Chromium binary to use it instead of Playwright's own download.
 """
 import os, sys
 from pathlib import Path
@@ -39,7 +41,12 @@ def show(title, s):
     print("  suggest:", s['suggest'])
 
 with sync_playwright() as pw:
-    b = pw.chromium.launch()
+    _exe = os.environ.get("PW_CHROMIUM")
+    b = pw.chromium.launch(executable_path=_exe) if _exe else pw.chromium.launch()
+    fails = []
+    def check(name, ok):
+        print(f"  [{'PASS' if ok else 'FAIL'}] {name}")
+        if not ok: fails.append(name)
     p = b.new_page()
     errs = []
     p.on("pageerror", lambda e: errs.append(str(e)))
@@ -220,6 +227,56 @@ with sync_playwright() as pw:
       return {onpage:[...document.querySelectorAll('#sanswer a.dt, #sanswer .cardgrid .card h4')].map(e=>e.textContent)};}""")
     print("  taxa still on the Simple page:", ", ".join(u['onpage']))
 
+    print("\n=== NEAR MATCHES (opt-in, strict filtering stays the baseline) ===")
+    pn = b.new_page(); pn.on("pageerror", lambda e: errs.append(str(e)))
+    pn.goto(APP); pn.evaluate("()=>switchTab('key')")
+    NSEL = {"volva_form":["saccate membranous"],"annulus_type":["membranous skirt"],"pileus_striation":["nonstriate"]}
+    NSNAP = """()=>{const {rows}=evaluate();
+      return {n:+document.getElementById('ncount').textContent,
+        panel:!!document.querySelector('#nearbox .nearbox'),
+        listed:[...document.querySelectorAll('#nearbox .nearitem')].map(e=>e.dataset.id).sort(),
+        one:rows.filter(r=>r.status==='excluded'&&r.mism===1).map(r=>r.t.id).sort(),
+        inc:rows.filter(r=>r.status!=='excluded'&&r.status!=='hidden').map(r=>r.t.id).sort(),
+        tol:rows.filter(r=>r.status==='tol').length};}"""
+    pn.evaluate(SET, NSEL); off = pn.evaluate(NSNAP)
+    check("toggle off: no near-match panel", not off['panel'])
+    check("strict baseline: no conflicting taxon among candidates", off['tol'] == 0)
+    pn.evaluate("()=>{const c=document.getElementById('near'); c.checked=true; c.onchange({target:c});}")
+    on = pn.evaluate(NSNAP)
+    print("  near matches listed:", ", ".join(on['listed']) or "(none)")
+    check("toggle on: panel shown", on['panel'])
+    check("toggle on: lists exactly the one-conflict taxa", on['listed'] == on['one'] and len(on['one']) > 0)
+    check("toggle on: candidate count and set unchanged", on['n'] == off['n'] and on['inc'] == off['inc'])
+    check("near matches are not in the section cards", pn.evaluate("""()=>{
+      const near=new Set([...document.querySelectorAll('#nearbox .nearitem a.dt')].map(a=>a.textContent));
+      return near.size>0 && ![...document.querySelectorAll('#sections .card h4')].some(h=>near.has(h.textContent));}"""))
+    item = pn.evaluate("()=>document.querySelector('#nearbox .nearitem').innerText.replace(/\\s+/g,' ').trim()")
+    print("  first item:", item[:220])
+    check("item names the conflict and its source", "you said" in item and "source" in item)
+    unk = pn.evaluate("""()=>{ // every taxon with NO cell for a selected char must not be a near match through it
+      const act=activeSelections(); const ids=new Set(nearMatches(evaluate().rows).map(r=>r.t.id)); const bad=[];
+      for(const t of TAXA){ const conf=act.filter(([c,ch])=>{const r=cellMatch(c,M[t.id][c.id],ch);return r==='mismatch';}).length;
+        if(ids.has(t.id) && conf!==1) bad.push(t.id); }
+      const stub=TAXA.find(t=>!Object.keys(M[t.id]).length);
+      return {bad, stubNear: stub? ids.has(stub.id) : null, stub: stub&&stub.id};}""")
+    check("a taxon with unknown cells is never a near match through them", not unk['bad'] and not unk['stubNear'])
+    h = pn.evaluate("()=>location.hash")
+    p4 = b.new_page(); p4.goto(APP + h)
+    check("near-match toggle round-trips through the URL",
+          p4.evaluate("()=>showNear && document.getElementById('near').checked && !!document.querySelector('#nearbox .nearbox')"))
+    p4.close()
+    pn.evaluate("()=>switchTab('simple')")
+    check("Simple route shows the same near matches",
+          pn.evaluate("()=>[...document.querySelectorAll('#s-nearbox .nearitem')].map(e=>e.dataset.id).sort()") == on['listed'])
+    ch = pn.evaluate("()=>document.querySelector('#s-nearbox button.revise').dataset.char")
+    pn.evaluate("()=>document.querySelector('#s-nearbox button.revise').click()")
+    check(f"'Revise this answer' clears the {ch} selection", pn.evaluate(f"()=>!('{ch}' in sel)"))
+    pn.evaluate("()=>{showNear=false; render();}")
+    check("toggle off again: panel gone in both routes",
+          pn.evaluate("()=>!document.querySelector('#nearbox .nearbox') && !document.querySelector('#s-nearbox .nearbox')"))
+    pn.close()
+
     print("\npage errors:", errs if errs else "none")
+    print("failed checks:", fails if fails else "none")
     b.close()
-    if errs: sys.exit(1)
+    if errs or fails: sys.exit(1)

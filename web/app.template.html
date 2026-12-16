@@ -3,7 +3,7 @@
 {
   "name": "Amanita Synoptic Key",
   "schemaVersion": 1,
-  "description": "Interactive synoptic (multi-access) key for Amanitaceae. Opens on a mode picker: a plain-English eight-question route that answers with the section and every candidate species in it, or the full 33-character key with microscopy, numeric ranges and per-cell provenance. Both routes share one engine — order-independent filtering, and missing data never eliminates.",
+  "description": "Interactive synoptic (multi-access) key for Amanitaceae. Opens on a mode picker: a plain-English {{field_characters}}-question route that answers with the section and every candidate species in it, or the full {{characters}}-character key with microscopy, numeric ranges and per-cell provenance. Both routes share one engine — order-independent filtering, and missing data never eliminates.",
   "mcpTools": [],
   "mcpServerNames": []
 }
@@ -342,8 +342,12 @@ let openWhy = new Set();      // section ids whose plain-language "why" is open 
 let skipped = new Set();      // traits the user said they can't examine. NOT answers: never filter.
 let pics = true;              // illustrated choices on/off (off = the text-only condition in user tests)
 
-document.getElementById('datainfo').textContent =
-  `${TAXA.length} taxa · ${CH.filter(c=>!c.display_only).length} characters · ${SECS.length} sections · pilot data`;
+// Counts come from DATA.release (pipeline/build_release.py), the same file the landing page uses.
+const REL = DATA.release || {counts:{}};
+document.getElementById('datainfo').textContent = REL.dataset_version
+  ? `dataset ${REL.dataset_version} (${REL.released}) · ${REL.counts.taxa} taxa, ${REL.counts.taxa_with_usable_field_data} with usable field data · ${REL.counts.characters} characters · ${REL.counts.sections} sections · pilot`
+  : `${TAXA.length} taxa · ${CH.filter(c=>!c.display_only).length} characters · ${SECS.length} sections · pilot data`;
+function reviewNote(cell){ return cell.review ? ` <span class="chip" title="${esc(cell.review.note||'')}">reviewed: ${esc(cell.review.status)}</span>` : ''; }
 
 // ---------- state <-> URL ----------
 // The URL carries the mode alongside the selections, so a shared link reopens in
@@ -1194,7 +1198,7 @@ function openDrawer(t,act){
       const fl = cell.flag? ` <span class="flag">⚑${esc(cell.flag)}</span>`:'';
       const hit = chosen.has(c.id)?'style="background:#12261a;border-radius:6px;padding:4px 6px"':'';
       rows+=`<div class="cellrow"><div ${hit}><span class="k">${esc(c.label)}</span> · <span class="badge ${confClass(cell.conf)}">${esc(cell.conf)}</span> <span class="conf-${cell.conf}">${esc(v)}</span>${codes}${fl}
-        <div class="src">“${esc(cell.src||'')}” <span style="opacity:.6">— via ${esc(cell.by)}</span></div></div></div>`;
+        ${reviewNote(cell)}<div class="src">“${esc(cell.src||'')}” <span style="opacity:.6">— ${cell.loc?`from ${esc(cell.loc)}, `:''}via ${esc(cell.by)}</span></div></div></div>`;
     }
   }
   b.innerHTML=`<h2>${esc(t.name)}</h2>
@@ -1230,8 +1234,8 @@ function renderQA(){
       if(isLow) low++;
       if(lowonly && !isLow){ h+=`<td style="color:#3a463c">·</td>`; continue; }
       let v=cell.value; if(c.type==='num')v=`${v.min}–${v.max}`; else if(Array.isArray(v))v=v.join(', ');
-      h+=`<td><span class="badge ${confClass(cell.conf)}">${esc(cell.conf)}</span> ${esc(v)}${cell.flag?` <span class="flag">⚑</span>`:''}
-        <div class="src" title="${esc(cell.src||'')}">“${esc((cell.src||'').slice(0,60))}…”</div></td>`;
+      h+=`<td><span class="badge ${confClass(cell.conf)}">${esc(cell.conf)}</span> ${esc(v)}${cell.flag?` <span class="flag">⚑</span>`:''}${cell.review?` <span class="chip">${esc(cell.review.status)}</span>`:''}
+        <div class="src" title="${esc((cell.loc?cell.loc+' · ':'')+'via '+cell.by+' — '+(cell.src||''))}">“${esc((cell.src||'').slice(0,60))}…”</div></td>`;
     }
     h+='</tr>';
   }

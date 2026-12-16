@@ -33,7 +33,18 @@ with tempfile.TemporaryDirectory() as tmp:
         print(f"  {'ok  ' if same else 'STALE'} {rel}  <- pipeline/{script}")
         if not same:
             bad.append(rel)
+    # build_release.py writes four files into a directory
+    rel_dir = os.path.join(tmp, "release")
+    os.mkdir(rel_dir)
+    run("build_release.py", rel_dir)
+    for name, rel in (("release.json", "data/release.json"), ("field_audit.json", "data/field_audit.json"),
+                      ("FIELD_COVERAGE.md", "FIELD_COVERAGE.md"), ("index.html", "index.html")):
+        same = filecmp.cmp(os.path.join(rel_dir, name), os.path.join(ROOT, rel), shallow=False)
+        print(f"  {'ok  ' if same else 'STALE'} {rel}  <- pipeline/build_release.py")
+        if not same:
+            bad.append(rel)
     if bad:
-        print("\nRe-run: python3 pipeline/build_sections.py && python3 pipeline/build_illustrations.py && python3 pipeline/build_web.py")
+        print("\nRe-run: python3 pipeline/build_sections.py && python3 pipeline/build_illustrations.py"
+              " && python3 pipeline/build_release.py && python3 pipeline/build_web.py")
         sys.exit(1)
     print("build is in sync with its sources")

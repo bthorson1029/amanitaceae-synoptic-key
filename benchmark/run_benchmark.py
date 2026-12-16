@@ -60,11 +60,15 @@ RUN_JS = """(args)=>{
   const keep = rows.filter(r=>(r.status==='match'||r.status==='kept') && !withheld.has(r.t.id));
   const {bySec} = bucketBySection(keep);
   const scored = rankSections(act, bySec);
+  // The page's own result-level summary (what the result note says), on the
+  // candidates that remain once withheld taxa are removed.
+  const summary = (typeof ENGINE!=='undefined' && ENGINE.resultSummary) ? ENGINE.resultSummary(act, keep) : null;
   return {
     n_act: act.length,
+    summary_kind: summary ? summary.kind : null,
     rows: rows.map(r=>({id:r.t.id, section:r.t.section||null,
       status: withheld.has(r.t.id) ? 'withheld' : r.status,
-      mism: r.mism||0, unk: r.unk||0,
+      mism: r.mism||0, unk: r.unk||0, n_match: (r.matched||[]).length,
       why: (r.why||[]).map(c=>(c&&c.id)||String(c))})),
     secs: scored.map(x=>({id:x.s.id, status:x.status, net:x.net, support:x.support,
       conflict:x.conflict, n:(bySec.get(x.s.id)||[]).length,
@@ -141,10 +145,22 @@ def score_run(case, out, meta, represented):
     """Per (case, condition) outcome; None fields mean 'not applicable'."""
     ref = case["reference"]
     rank = meta["sec_rank"]
-    r = {"section_scored": False, "species_scored": False, "oos": False,
-         # shortlist length: species still standing under strict filtering
-         "n_candidates": sum(1 for x in out["rows"] if x["status"] in ("match", "kept"))}
+    r = {"section_scored": False, "species_scored": False, "oos": False}
+    # Single-candidate results, reported three ways (never as one "definitive" flag):
+    #   single_survivor      exactly one candidate remains
+    #   zero_support_single  ...and it has no documented match (kept only by missing data)
+    #   looks_definitive     the interface shows one candidate WITHOUT leading with
+    #                        "Insufficient evidence" (result-summary kind 'single')
+    live = [x for x in out["rows"] if x["status"] in ("match", "kept")]
+    one = live[0] if len(live) == 1 else None
+    kind = out.get("summary_kind")
+    r.update(n_candidates=len(live), single_survivor=one is not None,
+             sole_candidate=one["id"] if one else None,
+             zero_support_single=one is not None and one.get("n_match", 0) == 0,
+             looks_definitive=(kind == "single") if kind else one is not None,
+             summary_kind=kind)
     sim_oos = bool(case.get("simulated_out_of_scope"))
+    r["ref_taxon"] = ref.get("taxon_id")
     sec = ref.get("section")
     if not sim_oos and ref.get("in_key", True) is not False:
         if sec and sec in represented:
@@ -166,10 +182,7 @@ def score_run(case, out, meta, represented):
                          zero_support=retained and support == 0,
                          support=support, conflicts=row["why"])
     else:
-        cands = [x for x in out["rows"] if x["status"] in ("match", "kept")]
-        r.update(oos=True, n_candidates=len(cands),
-                 definitive=len(cands) == 1,
-                 sole_candidate=cands[0]["id"] if len(cands) == 1 else None)
+        r.update(oos=True)
     return r
 
 
@@ -195,9 +208,13 @@ def classify(r):
                       "while the reference species survives"))
         elif not r.get("species_scored"):
             f.append(("ranking logic", f"reference section not sole first ({r['better']} above, {r['tied']} tied)"))
-    if r.get("oos") and r["definitive"]:
-        f.append(("coverage", f"taxon absent from key, yet one candidate remains ({r['sole_candidate']}) — "
-                              "interface implies a definitive species"))
+    if r.get("oos") and r["single_survivor"]:
+        if r["zero_support_single"]:
+            f.append(("coverage", f"taxon absent from key; one candidate remains ({r['sole_candidate']}) with no "
+                                  "documented match — shown as insufficient evidence"))
+        else:
+            f.append(("coverage", f"taxon absent from key; one candidate remains ({r['sole_candidate']}) with "
+                                  "documented matches — result looks definitive"))
     return f
 
 
@@ -232,6 +249,7 @@ def summarise(runs, key):
     sec = [r for r in runs if r["section_scored"]]
     sp = [r for r in runs if r["species_scored"]]
     oos = [r for r in runs if r["oos"]]
+    inkey = [r for r in runs if not r["oos"] and r.get("ref_taxon")]
     return {
         "n_section": len(sec),
         "top1": rate([r["top1"] for r in sec]), "top1_tie": rate([r["top1_tie"] for r in sec]),
@@ -241,7 +259,14 @@ def summarise(runs, key):
         "eliminated": rate([r["eliminated"] for r in sp]),
         "zero_support": rate([r["zero_support"] for r in sp]),
         "n_oos": len(oos),
-        "definitive": rate([r["definitive"] for r in oos]),
+        "oos_single": rate([r["single_survivor"] for r in oos]),
+        "oos_zero_support_single": rate([r["zero_support_single"] for r in oos]),
+        "oos_looks_definitive": rate([r["looks_definitive"] for r in oos]),
+        "n_inkey": len(inkey),
+        "inkey_single": rate([r["single_survivor"] for r in inkey]),
+        "inkey_single_correct": rate([r["single_survivor"] and r["sole_candidate"] == r["ref_taxon"] for r in inkey]),
+        "inkey_zero_support_single": rate([r["zero_support_single"] for r in inkey]),
+        "inkey_looks_definitive": rate([r["looks_definitive"] for r in inkey]),
     }
 
 
@@ -371,7 +396,9 @@ def build_report(doc, records, meta, build_hash, commit, today, errs):
                 f"top-3 {pct(s['field']['top3'])}; full top-1 {pct(s['full']['top1'])}; "
                 f"retention {pct(s['field']['retained'])}; median answers {eff['median_answers']} "
                 f"({len(eff['never_reached'])} of {eff['n']} never lead); "
-                f"out-of-scope definitive {pct(s['field']['definitive'])} of {s['field']['n_oos']}")
+                f"out-of-scope single {pct(s['full']['oos_single'])} (full input; "
+                f"zero-support {pct(s['full']['oos_zero_support_single'])}, "
+                f"looks definitive {pct(s['full']['oos_looks_definitive'])}) of {s['full']['n_oos']}")
 
     circular = doc.get("kind") == "engine-self-consistency"
     L = [f"# Benchmark baseline — `{dataset}`", ""]
@@ -406,16 +433,30 @@ def build_report(doc, records, meta, build_hash, commit, today, errs):
           "not observe, before the reference section first leads alone with a fit or partial status.",
           "- **Robustness**: change in the same cases' metrics when base or annulus characters are withheld "
           "(simulated; genuinely missing observations are never counted as masked).",
-          "- **Out-of-scope**: for cases whose taxon is absent from the key, the share where exactly one "
-          "candidate species remains, i.e. the interface implies a definitive identification.", "",
+          "- **Single-candidate results**: reported three ways, never as one figure. *Single* = exactly one "
+          "candidate species remains. *Zero-support single* = that candidate has no documented match (it "
+          "remains only because data are missing); the interface leads with \"Insufficient evidence for a "
+          "species identification\". *Looks definitive* = one candidate with documented matches, shown "
+          "without that lead. A single survivor is not by itself a definitive identification; up to "
+          "dataset 0.2.1 the benchmark counted it as one. Out-of-scope cases (taxon absent from the key) "
+          "should never look definitive.", "",
           "## Results by input", "",
-          "| Input | n section | Top-1 | Top-1 tied | Top-3 | Top-3 tied | n species | Retained | False elim. | Zero-support survivors | n out-of-scope | Definitive ID |",
-          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+          "| Input | n section | Top-1 | Top-1 tied | Top-3 | Top-3 tied | n species | Retained | False elim. | Zero-support survivors |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     for c in CONDITIONS:
         x = s[c]
         L.append(f"| {c} | {x['n_section']} | {pct(x['top1'])} | {pct(x['top1_tie'])} | {pct(x['top3'])} | "
                  f"{pct(x['top3_tie'])} | {x['n_species']} | {pct(x['retained'])} | {pct(x['eliminated'])} | "
-                 f"{pct(x['zero_support'])} | {x['n_oos']} | {pct(x['definitive'])} |")
+                 f"{pct(x['zero_support'])} |")
+    L += ["", "## Single-candidate results", "",
+          "| Input | n out-of-scope | Single | Zero-support single | Looks definitive | n in-key | Single | Single, correct | Zero-support single | Looks definitive |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    for c in CONDITIONS:
+        x = s[c]
+        L.append(f"| {c} | {x['n_oos']} | {pct(x['oos_single'])} | {pct(x['oos_zero_support_single'])} | "
+                 f"{pct(x['oos_looks_definitive'])} | {x['n_inkey']} | {pct(x['inkey_single'])} | "
+                 f"{pct(x['inkey_single_correct'])} | {pct(x['inkey_zero_support_single'])} | "
+                 f"{pct(x['inkey_looks_definitive'])} |")
     L += ["", "## Missing-data robustness (vs. field input)", "",
           "| Mask | cases with a masked trait | Δ top-1 | Δ top-3 | Δ retention | top-1 changed |", "|---|---|---|---|---|---|"]
     for m, x in robust.items():

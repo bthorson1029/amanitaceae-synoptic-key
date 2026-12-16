@@ -571,8 +571,19 @@ class Coder:
                 st = [x for x in st if x != "circumscissile ring-zones"]
         if "limbate collar" in st and "saccate membranous" in st:
             st.remove("saccate membranous")  # "limbate volva … membranous" is a limbate volva
+        flag = None
+        if ("limbate collar" in st and "saccate membranous" not in st
+                and re.search(r"limbate volva", t, re.I) and re.search(r"(?<![a-z])membranous", t, re.I)):
+            # Tulloss's "limbate volva" (A. phalloides) is a membranous sac whose free limb rises
+            # well above the bulb; a field observer calls that a sac. The locked vocabulary
+            # splits sac and collar, so keep both and send the cell to review rather than
+            # exclude the taxon for either answer.
+            st.insert(st.index("limbate collar"), "saccate membranous")
+            flag = "vocab-review"
+            self.conflict("volva_form", "membranous 'limbate volva' coded as both saccate membranous "
+                                        "and limbate collar; confirm how the vocabulary should map it")
         if st:
-            self.put("volva_form", st, fld, snippet(t), "keyword")
+            self.put("volva_form", st, fld, snippet(t), "keyword", flag)
         elif re.search(r"warts?", t, re.I):
             self.conflict("volva_form", "generic 'warts' on stipe base; no generic-warts state in vocab")
 

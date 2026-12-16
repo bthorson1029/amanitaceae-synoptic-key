@@ -1,7 +1,7 @@
 {
-  "dataset_version": "0.2.0",
+  "dataset_version": "0.2.1",
   "released": "2026-12-16",
-  "data_sha256": "5b3f00dcbeae",
+  "data_sha256": "931cad39af5a",
   "source": "https://dikarya.us/amanitaceae/",
   "taxonomy": "Cui et al. 2018",
   "counts": {
@@ -13,12 +13,12 @@
     "sections": 11,
     "subgenera": 3,
     "field_cells": 240,
-    "field_cells_usable": 136,
+    "field_cells_usable": 135,
     "field_cells_by_machine_status": {
-      "documented": 101,
+      "documented": 100,
       "documented-absent": 35,
       "ambiguous": 2,
-      "conflicting": 15,
+      "conflicting": 16,
       "missing-not-coded": 14,
       "missing-no-source-text": 73
     },
@@ -30,9 +30,9 @@
       "confirmed-missing": 0,
       "needs-re-review": 0
     },
-    "extraction_conflicts": 15,
+    "extraction_conflicts": 16,
     "reviewer_decisions": 0,
-    "open_proposals": 6
+    "open_proposals": 7
   },
   "field_character_ids": [
     "annulus_type",

@@ -90,7 +90,7 @@ def colour_codes_become_confidence():
 def phalloides_end_to_end():
     m, t, c = code(page("amanita-phalloides"))
     expect = {
-        "spore_amyloid": "amyloid", "clamps": "absent", "volva_form": ["limbate collar"],
+        "spore_amyloid": "amyloid", "clamps": "absent", "volva_form": ["saccate membranous", "limbate collar"],
         "pileus_striation": "nonstriate", "margin_appendiculate": False,
         "context_color_change": "unchanging", "lamellae_attachment": "free",
         "lamellae_spacing": "crowded", "bulb_form": "globose/subglobose",
@@ -275,8 +275,19 @@ def saccate_volva_with_a_limb_is_saccate():
               "as subglobose to ovoid sac, sometimes with extended limb on one side."):
         m, _, _ = code(synth({"stipe": "white; <i>universal veil</i> " + t}))
         assert m["volva_form"]["value"] == ["saccate membranous"], (t, m["volva_form"])
-    m, _, _ = code(synth({"stipe": "white; <i>universal veil</i> as limbate volva, white, membranous."}))
-    assert m["volva_form"]["value"] == ["limbate collar"]
+    m, _, _ = code(synth({"stipe": "white; <i>universal veil</i> as limbate volva, white, friable, fugacious."}))
+    assert m["volva_form"]["value"] == ["limbate collar", "friable-floccose patches/warts"], m["volva_form"]
+
+
+@case
+def membranous_limbate_volva_is_also_a_sac():
+    # A. phalloides: "as limbate volva, ... membranous, persistent, ... top of limb up 26 - 65 mm
+    # from base of bulb" was coded limbate collar only, so answering "loose sac" excluded it.
+    m, _, c = code(synth({"stipe": "white; <i>universal veil</i> as limbate volva, white on exterior, "
+                                   "membranous, persistent, with top of limb up 26 - 65 mm from base of bulb."}))
+    assert m["volva_form"]["value"] == ["saccate membranous", "limbate collar"], m["volva_form"]
+    assert m["volva_form"]["flag"] == "vocab-review"
+    assert any(x["character"] == "volva_form" for x in c)
 
 
 @case

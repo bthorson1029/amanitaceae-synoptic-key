@@ -12,3 +12,4 @@ venv/
 Thumbs.db
 # node
 node_modules/
+benchmark/vouchers/private/

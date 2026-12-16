@@ -67,3 +67,56 @@ Every failure in the report carries a provisional class (source data,
 observation ambiguity, coverage, ranking logic). A person confirms or corrects
 each class before a result is quoted. Quote results only for the evaluated
 sample, broken down by section and condition, with thin groups (n < 5) flagged.
+
+## Feasibility tranche `feasibility_v1` (Phase 2, v0.4 item 3)
+
+The first 50 collections are frozen in `vouchers/feasibility_v1.json` (summary in
+`vouchers/FEASIBILITY_V1.md`): 30 in-key collections covering all 17 key taxa that have
+any barcoded candidate, 10 out-of-key lookalikes, 6 provisional (undescribed) taxa and
+4 discordant collections whose barcode name disagrees with the community ID. 31 are dev
+and 19 held-out, taken unchanged from `split.json`. The other 136 candidate collections
+are reserved for later tranches: do not score them or look at them against the key yet.
+This is a feasibility target, not a sample size that guarantees any precision.
+
+1. **Confirm references (curator, not a scorer).** For each row of
+   `vouchers/dna_confirmation_v1.csv`, check the sequence (GenBank accession or the
+   iNaturalist DNA field) and record `decision` (confirm / downgrade / replace / reject /
+   defer), the finest defensible rank and section, method, best-match identity, your
+   initials and the date. Downgrade to `complex` when the sequence does not separate the
+   species; such collections still count for section placement but never for species
+   scoring. Blank rows stay **provisional** and the report keeps them apart.
+2. **Build packets.** Keep a random key outside the repository and run
+   `python3 benchmark/vouchers/scripts/make_packets.py --key-file <key> --scorers AB,CD`.
+   Output goes to `benchmark/vouchers/private/` (git-ignored). Each scorer gets
+   `packets.html` (photos, photographer credit, country, month; no names, descriptions,
+   identifications or numbers) and a `worksheet.csv` keyed by packet id, in an order
+   unique to that scorer. Packet ids are an HMAC of the collection under your key, so the
+   public files cannot be used to look them up.
+3. **Check every photo before sending.** Many voucher photos show a collection slip or
+   label. Work through `curator/blinding_check.csv` and crop or drop any photo that shows a
+   name, determination or number, then rebuild the packet without it.
+4. **Score blind** as above. Send scorers only their own `scorer_<initials>/` folder.
+5. **Ingest, run and report:**
+
+   ```
+   python3 benchmark/ingest_reviews.py benchmark/vouchers/voucher_refs.csv reviews/*.csv \
+       --packet-map benchmark/vouchers/private/feasibility_v1/curator/packet_map.csv \
+       --confirmations benchmark/vouchers/dna_confirmation_v1.csv \
+       --dataset vouchers_v1 --out benchmark/cases/vouchers_v1.json
+   python3 benchmark/run_benchmark.py benchmark/cases/vouchers_v1.json --split dev
+   python3 benchmark/report_vouchers.py benchmark/results/vouchers_v1_<date>_dev.json \
+       --cases benchmark/cases/vouchers_v1.json
+   ```
+
+   The report gives Wilson 95% intervals, ties, top-1 and top-3 placement, false
+   exclusions, zero-support retention, shortlist length and answers needed, by input
+   mode, section and specimen condition, with n < 5 marked sparse. It writes a
+   `_failure_reviews.csv` beside itself: a person gives every failure a class (data gap,
+   observation ambiguity, ranking issue, unresolved cause) and a note, then reruns the
+   report with `--failure-reviews`. Commit the case file, results JSON, review CSV and
+   report together so a second contributor can rebuild the same report.
+
+**Limits of blinding.** This repository is public, so `voucher_candidates.csv`,
+`voucher_refs.csv` and the confirmation sheet can be read by anyone. Blinding relies on
+scorers agreeing not to open them, not to search for the photos and not to visit the
+observation pages. Record any breach in `notes` and drop that scorer's row for the case.

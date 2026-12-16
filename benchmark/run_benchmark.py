@@ -141,7 +141,9 @@ def score_run(case, out, meta, represented):
     """Per (case, condition) outcome; None fields mean 'not applicable'."""
     ref = case["reference"]
     rank = meta["sec_rank"]
-    r = {"section_scored": False, "species_scored": False, "oos": False}
+    r = {"section_scored": False, "species_scored": False, "oos": False,
+         # shortlist length: species still standing under strict filtering
+         "n_candidates": sum(1 for x in out["rows"] if x["status"] in ("match", "kept"))}
     sim_oos = bool(case.get("simulated_out_of_scope"))
     sec = ref.get("section")
     if not sim_oos and ref.get("in_key", True) is not False:
@@ -284,6 +286,7 @@ def main():
             for case in cases:
                 rec = {"case_id": case["case_id"], "collection_group": case.get("collection_group"),
                        "reference": case["reference"], "condition": case.get("condition"),
+                       "split": case.get("split"),
                        "simulated_out_of_scope": bool(case.get("simulated_out_of_scope")),
                        "runs": {}}
                 for cond in CONDITIONS:

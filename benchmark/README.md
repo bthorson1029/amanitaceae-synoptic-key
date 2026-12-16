@@ -9,6 +9,11 @@ Repeatable scoring of the key's engine against test cases (plan item 3).
 | `reviewer_template.csv` | Blank sheet for blind trait scoring of vouchers. |
 | `ingest_reviews.py` | Turns filled sheets plus the curator's reference file into a case file, and fixes the dev / held-out split in `split.json`. |
 | `REVIEW_PROTOCOL.md` | How vouchers are chosen and scored blind. |
+| `report_vouchers.py` | Validation report for blind-scored vouchers: Wilson 95% intervals, confirmed vs provisional references, held-out withheld by default, failure review notes. |
+| `stats.py` | Wilson interval and quartiles used by the report. |
+| `vouchers/feasibility_v1.json` | Frozen first tranche of 50 collections (`vouchers/FEASIBILITY_V1.md` explains the choice and its biases). |
+| `vouchers/dna_confirmation_v1.csv` | Curator sheet for confirming each reference against its sequence. Blank = provisional. |
+| `vouchers/scripts/make_packets.py` | Blind photo packets and per-scorer worksheets, written to the git-ignored `vouchers/private/`. |
 | `results/BASELINE.md` | The current baseline report. |
 
 ```
@@ -54,6 +59,10 @@ python3 benchmark/ingest_reviews.py benchmark/vouchers/voucher_refs.csv reviews/
     --dataset vouchers_v1 --out benchmark/cases/vouchers_v1.json
 python3 benchmark/run_benchmark.py benchmark/cases/vouchers_v1.json --split dev
 ```
+
+The 50-collection feasibility tranche, DNA confirmation sheet, blind packets and the
+validation report are described step by step at the end of `REVIEW_PROTOCOL.md`.
+Tests: `python3 tests/test_vouchers.py` (synthetic data only).
 
 `split.json` already reserves the held-out set (71 of 199 cases, by collection
 group) so it is fixed before any tuning. The fetch scripts in `vouchers/scripts/`

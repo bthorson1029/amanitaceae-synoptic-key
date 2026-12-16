@@ -102,6 +102,19 @@ def conf_for(field, phrase):
     return runs[0]["conf"]
 
 
+def striation_extent(t):
+    """Largest striation length stated as a fraction of the radius ("0.4R - 0.45R", "(0.15 - 0.3R)").
+
+    Parenthetical extremes such as "((0+R-) 0.1R - 0.2R (-0.4R))" are dropped first, so the
+    usual range decides. Returns None when no R-fraction is given ("short striate (??R)").
+    """
+    t = norm_numbers(t)
+    t = re.sub(r"\(\s*-\s*[\d.]+\+?\s*R?\s*\)|\(\s*[\d.]+\+?\s*R?\s*-\s*\)", " ", t)
+    vals = [float(x) for x in re.findall(r"(?<![\d.])(\d*\.\d+|\d)\s*\+?\s*R(?![a-z])", t)]
+    vals += [float(x) for x in re.findall(r"(?<![\d.])(\d*\.\d+)\s*-\s*(?=\d*\.\d+\s*R)", t)]
+    return max(vals) if vals else None
+
+
 def words(pattern):
     return re.compile(r"(?<![a-z])(?:%s)(?![a-z])" % pattern, re.I)
 
@@ -184,7 +197,20 @@ class Coder:
     def text(self, name, sub=""):
         return self.sub.get(name, {}).get(sub, "")
 
-    def put(self, char, value, field, src, by, flag=None, conf=None):
+    def locate(self, src):
+        """Where in the source description ``src`` was read: "stipe › universal veil", "pileus"."""
+        full = re.sub(r"\s+", " ", (src or "").strip("…")).strip()
+        for n in (40, 15):
+            probe = full[:n]
+            if len(probe) < 4:
+                return None
+            for name, parts in self.sub.items():
+                for key, text in parts.items():
+                    if probe in text or probe in norm_numbers(text):
+                        return f"{name} › {key}" if key else name
+        return None
+
+    def put(self, char, value, field, src, by, flag=None, conf=None, loc=None):
         if value in (None, [], ""):
             return
         spec = self.vocab[char]
@@ -204,6 +230,9 @@ class Coder:
         cell = {"value": value,
                 "conf": conf or ("low" if UNKNOWN_MARKERS.search(src or "") else conf_for(field, src.strip("…"))),
                 "src": src, "by": by}
+        loc = loc or ("breadcrumb" if by == "breadcrumb" else self.locate(src))
+        if loc:
+            cell["loc"] = loc
         if UNKNOWN_MARKERS.search(src or "") and spec["type"] == "num":
             flag = flag or "uncertain-number"
         if flag:
@@ -314,24 +343,34 @@ class Coder:
             self.uv_pileus(fld, uv)
 
     def margin(self, fld, t):
-        if re.search(r"non-?striate|not striate|without striation|striation absent", t, re.I):
-            self.put("pileus_striation", "nonstriate", fld, snippet(t), "keyword")
+        loc = "pileus › margin"
+        neg = re.search(r"non-?striate|not striate|without striation|striation absent", t, re.I)
+        pos = re.search(r"(?<![a-z])(?<!non)(?<!non-)(sulcate|tuberculate|plicate|striate|striation)", t, re.I)
+        if neg and (not pos or neg.start() < pos.start()):
+            # "nonstriate at first, becoming short striate in age" -> nonstriate (first state)
+            self.put("pileus_striation", "nonstriate", fld, snippet(t, neg), "keyword", loc=loc)
+        elif pos:
+            m = pos
+            hi = striation_extent(t)
+            if re.search(r"(?<![a-z])(?<!non)(?<!non-)(?:sulcate|tuberculate|plicate|long-?striate)", t, re.I) or (
+                    hi is not None and hi >= 0.3):
+                self.put("pileus_striation", "long-striate/sulcate", fld, snippet(t, m), "keyword", loc=loc)
+            elif hi is not None or re.search(r"short-?striate|faintly striate|briefly striate", t, re.I):
+                self.put("pileus_striation", "short-striate", fld, snippet(t, m), "keyword", loc=loc)
+            else:
+                self.put("pileus_striation", "short-striate", fld, snippet(t, m), "keyword", "review", loc=loc)
+                self.conflict("pileus_striation", "margin striate but extent not stated; coded short-striate")
         else:
-            m = re.search(r"(sulcate|tuberculate|plicate|striate|striation)", t, re.I)
+            m = re.search(r"non-?sulcate", t, re.I)
             if m:
-                ratio = re.search(r"\(\s*(?:0?\.\d+\s*-\s*)?(0?\.\d+)\s*R\s*\)", t)
-                if re.search(r"sulcate|tuberculate|plicate|long-?striate", t, re.I) or (
-                        ratio and float(ratio.group(1)) >= 0.3):
-                    self.put("pileus_striation", "long-striate/sulcate", fld, snippet(t, m), "keyword")
-                elif ratio or re.search(r"short-?striate|faintly striate|briefly striate", t, re.I):
-                    self.put("pileus_striation", "short-striate", fld, snippet(t, m), "keyword")
-                else:
-                    self.put("pileus_striation", "short-striate", fld, snippet(t, m), "keyword", "review")
-                    self.conflict("pileus_striation", "margin striate but extent not stated; coded short-striate")
+                # Tulloss writes "nonsulcate" where other authors write "nonstriate"; it does not
+                # rule out a faint striation, so it is coded but sent to review.
+                self.put("pileus_striation", "nonstriate", fld, snippet(t, m), "keyword", "review", loc=loc)
+                self.conflict("pileus_striation", "margin 'nonsulcate' read as nonstriate; confirm")
         if re.search(r"non-?appendiculate|not appendiculate", t, re.I):
-            self.put("margin_appendiculate", False, fld, snippet(t), "keyword")
+            self.put("margin_appendiculate", False, fld, snippet(t), "keyword", loc=loc)
         elif re.search(r"appendiculate|with (?:veil )?remnants hanging", t, re.I):
-            self.put("margin_appendiculate", True, fld, snippet(t), "keyword")
+            self.put("margin_appendiculate", True, fld, snippet(t), "keyword", loc=loc)
 
     def uv_pileus(self, fld, t):
         st = []
@@ -339,7 +378,7 @@ class Coder:
             st.append("absent")
         if re.search(r"pyramid|conic(?:al)?\s+(?:to\s+\w+\s+)?warts|conic(?:al)?(?=[^;]*warts)", t, re.I):
             st.append("conical/pyramidal warts")
-        if re.search(r"patch", t, re.I):
+        if re.search(r"patch|plaque", t, re.I):
             st.append("patches")
         if re.search(r"flocc|felted|cottony|woolly|tomentose", t, re.I):
             st.append("floccose")
@@ -361,9 +400,11 @@ class Coder:
         bits = [(n, self.text(n, "context")) for n in ("pileus", "stipe")] + [("lamellae", self.text("lamellae"))]
         found = []
         for name, t in bits:
-            for state, pat in (("reddening", r"reddening|becoming (?:\w+ )?red|rubescent|staining (?:\w+ )?red|vinaceous when (?:cut|bruised)"),
+            for state, pat in (("reddening", r"reddening|becoming (?:\w+ )?red|rubescent|staining (?:\w+ )?red|vinaceous when (?:cut|bruised)|"
+                                              r"oxidizing (?:on exposure )?to (?:\w+ )?red|bruising (?:\w+ ){0,2}(?:pink|red)"),
                                ("yellowing", r"yellowing|becoming (?:\w+ )?yellow|staining (?:\w+ )?yellow"),
-                               ("other", r"bluing|blueing|browning when|darkening when|staining (?:\w+ )?brown|becoming (?:\w+ )?brown when"),
+                               ("other", r"bluing|blueing|browning when|darkening when|staining (?:\w+ )?brown|becoming (?:\w+ )?brown when|"
+                                         r"becoming (?:\w+ ){0,3}brown (?:\w+ ){0,2}on cut|(?:\w+ ){0,3}tannish when cut"),
                                ("unchanging", r"unchanging|not changing|no color change")):
                 m = re.search(pat, t, re.I)
                 if m:
@@ -434,17 +475,36 @@ class Coder:
 
     def bulb(self, fld, main, bulb):
         src_text = bulb or main
-        pats = (("marginate", r"marginate"), ("napiform", r"napiform|turnip"),
-                ("fusiform-rooting", r"fusiform|rooting|radicating|radicate"),
-                ("abrupt", r"abrupt"), ("globose/subglobose", r"subglobose|globose|ovoid|subovoid"))
-        for state, pat in pats:
-            m = re.search(pat, src_text, re.I)
-            if m and (bulb or re.search(r"bulb", src_text, re.I)):
-                self.put("bulb_form", state, fld, snippet(src_text, m), "keyword")
+        # A marginate rim is a structure, not just a shape, so it wins wherever it is mentioned;
+        # otherwise the FIRST shape the description gives is the usual one ("globose to subglobose
+        # to ovoid to subnapiform" is globose, "ovoid to subfusiform" is ovoid).
+        pats = (("fusiform-rooting", r"(?<![a-z])(?:sub)?fusiform|rooting|radicating|radicate|root-like"),
+                ("napiform", r"(?<![a-z])(?:sub)?napiform|turnip"),
+                ("abrupt", r"(?<![a-z])(?<!not )(?<!non)(?:sub)?abrupt"),
+                ("globose/subglobose", r"(?<![a-z])(?:subglobose|globose|ovoid|subovoid)"))
+        if bulb or re.search(r"bulb", src_text, re.I):
+            m = re.search(r"(?<![a-z])(?:sub)?marginate", src_text, re.I)
+            if m:
+                self.put("bulb_form", "marginate", fld, snippet(src_text, m), "keyword")
+                return
+            hits = sorted((m.start(), state, m) for state, pat in pats
+                          for m in [re.search(pat, src_text, re.I)] if m)
+            if hits:
+                _, state, m = hits[0]
+                flag = None
+                others = {h[1] for h in hits[1:]} - {state}
+                if state == "globose/subglobose" and "fusiform-rooting" in others and re.search(
+                        r"rooting|radicat|root-like", src_text, re.I):
+                    flag = "review"
+                    self.conflict("bulb_form", "first shape is globose/ovoid but the bulb is also said to root")
+                self.put("bulb_form", state, fld, snippet(src_text, m), "keyword", flag)
                 return
         m = re.search(r"(?:no|without|lacking)\s+(?:a\s+)?(?:basal\s+)?bulb|bulb\s+absent|"
                       r"not\s+bulbous|non-?bulbous", main, re.I)
-        if m:
+        mb = re.search(r"^\s*(?:not mentioned;\s*)?(?:lacking|absent|none)(?![a-z])", bulb or "", re.I)
+        if mb:   # the stipe's own "bulb" sub-heading says there is none
+            self.put("bulb_form", "none", fld, snippet(bulb, mb), "keyword")
+        elif m:
             self.put("bulb_form", "none", fld, snippet(main, m), "keyword")
         elif bulb:
             self.conflict("bulb_form", "a basal bulb is described but no shape word was found")
@@ -456,17 +516,22 @@ class Coder:
             pv = self.text("partial veil")
             fld = self.field("partial veil") or fld
             source = "partial veil field"
-        if re.search(r"exannulate|annulus absent|partial veil absent|without (?:a )?(?:ring|annulus)",
-                     main + " " + pv, re.I):
-            self.put("annulus_type", "absent", fld, snippet(main + " " + pv), "keyword")
+        whole = " ".join(self.sub.get("stipe", {}).values()) + " " + pv
+        m = re.search(r"exannulate|annulus absent|partial veil absent|without (?:a )?(?:ring|annulus)", whole, re.I)
+        if m:
+            self.put("annulus_type", "absent", fld, snippet(whole, m), "keyword")
             return
         if not pv:
             return
-        for state, pat in (("absent", r"^\s*absent"), ("double", r"double"),
-                           ("fragile/floccose", r"fragile|evanescent|fugacious|floccose|friable|"
-                                                r"cortinate|fibrillose|collapsing|soon disappearing|ephemeral"),
-                           ("membranous skirt", r"membranous|skirt|pendant|pendulous|persistent|"
-                                                r"subpersistent|flaring")):
+        # Ordered: a ring the source calls double is double; a ring it calls a skirt, pendent or
+        # membranous is a membranous skirt even if it later "collapses" or "tears"; only then do
+        # fragile / floccose words decide.
+        for state, pat in (("absent", r"^\s*absent"), ("double", r"(?<![a-z])double(?!-edged)"),
+                           ("membranous skirt", r"skirt|pendent|pendant|pendulous|(?<![a-z])membranous"),
+                           ("fragile/floccose", r"fragile|evanescent|fugacious|floccose|flocculose|friable|"
+                                                r"cortinate|fibrillose|collapsing|soon disappearing|ephemeral|"
+                                                r"easily torn|falling away|submembranous|felted"),
+                           ("membranous skirt", r"persistent|subpersistent|flaring")):
             m = re.search(pat, pv, re.I)
             if m:
                 self.put("annulus_type", state, fld, snippet(pv, m), f"keyword ({source})")
@@ -484,15 +549,26 @@ class Coder:
             return
         st = []
         for state, pat in (("absent", r"^\s*(?:usually\s+)?absent|^\s*none|not evident|lacking"),
-                           ("saccate membranous", r"saccate|sac-?like|membranous,? (?:\w+ ){0,3}(?:sac|cup)|cupulate"),
-                           ("limbate collar", r"limbate|collar|limb"),
+                           ("saccate membranous", r"saccate|sac-?like|(?<![a-z])sac(?![a-z])|"
+                                                  r"membranous,? (?:\w+ ){0,3}(?:sac|cup)|cupulate"),
+                           ("limbate collar", r"limbate|(?<!glutinous )collar|(?<![a-z])limb(?![a-z])"),
                            ("marginate-bulb rim", r"marginate|rim on (?:the )?(?:top|upper)"),
-                           ("circumscissile ring-zones", r"circumscissile|rings?|zones|girdles|concentric|belts?"),
+                           ("circumscissile ring-zones", r"circumscissile|cothurnate|(?<![a-z])rings?(?![a-z])|"
+                                                         r"concentric|girdles|belts?(?![a-z])"),
                            ("conical/pyramidal warts", r"pyramid|conic(?:al)?\s+warts"),
                            ("friable-floccose patches/warts", r"friable|flocc|patch|felted|cottony"),
-                           ("powdery-mealy", r"powder|pulverulent|mealy|farinose|farinaceous")):
+                           ("powdery-mealy", r"powder|pulverul|mealy|farinose|farinaceous")):
             if re.search(pat, t, re.I):
                 st.append(state)
+        if "saccate membranous" in st:
+            # In a sac description "limb" is the sac's free upper edge, "limbus internus" an inner
+            # layer and "cottony" the texture of its outer surface — none is a separate volva form.
+            if not re.search(r"limbate", t, re.I):
+                st = [x for x in st if x != "limbate collar"]
+            if not re.search(r"friable|patch", t, re.I):
+                st = [x for x in st if x != "friable-floccose patches/warts"]
+            if not re.search(r"circumscissile", t, re.I):
+                st = [x for x in st if x != "circumscissile ring-zones"]
         if "limbate collar" in st and "saccate membranous" in st:
             st.remove("saccate membranous")  # "limbate volva … membranous" is a limbate volva
         if st:
@@ -553,7 +629,8 @@ class Coder:
         regions = [r for r, pat in REGIONS if re.search(r"(?<![A-Za-z])(?:%s)(?![a-z])" % pat, geo, re.I)]
         if regions:
             src_field = fld or self.field("material examined")
-            self.put("region", regions, src_field, snippet(geo), "keyword")
+            self.put("region", regions, src_field, snippet(geo), "keyword",
+                     loc=" + ".join(n for n in ("ecology", "material examined") if self.text(n)))
 
     def toxicity(self):
         t = " ".join(self.text(n) for n in ("discussion", "intro", "ecology"))
@@ -646,6 +723,12 @@ def code_all(records, chars):
             "completeness": round(n_scored / len(scored), 3),
             "coded_characters": len(cells),
             "is_stub": len(cells) < 5,
+            # which parts of the description exist on the source page, so a missing cell can be
+            # told apart: "the source says nothing here" vs "the source says something we did not code"
+            "source_fields": sorted(f"{name} › {key}" if key else name
+                                    for name, fld in rec.get("fields", {}).items()
+                                    for key, text in subfields(fld).items()
+                                    if text and not UNKNOWN_MARKERS.fullmatch(text.strip())),
         })
     return matrix, taxa, conflicts
 

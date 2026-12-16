@@ -1,5 +1,5 @@
 {
-  "about": "Reviewer decisions on coded cells. Written by people, never by the pipeline, so re-running the crawl or extract.py cannot erase them. Format and meaning: pipeline/review.py. 'reviews' change the released data; 'proposals' are unreviewed suggestions and change nothing.",
+  "about": "Reviewer decisions on coded cells. Written by people, never by the pipeline, so re-running the crawl or extract.py cannot erase them. Format and meaning: pipeline/review.py. 'reviews' change the released data. 'proposals' are drafts that nobody has reviewed; they change nothing until a reviewer records a decision (the review queue, web/review_queue.html, pre-fills them).",
   "reviews": [],
   "proposals": [
     {
@@ -7,60 +7,108 @@
       "character": "pileus_striation",
       "decision": "accept",
       "basis": {
-        "value": "nonstriate"
+        "value": "nonstriate",
+        "source_sha": "8d48e351daa2"
       },
       "by": "Claude (draft, unreviewed)",
-      "note": "Source margin reads 'nonsulcate'/'non-sulcate'; for this section that is the usual way of saying the margin is not striate. Accept nonstriate unless you know of striate material."
+      "note": "Source margin reads 'nonsulcate'. In this section that is the usual way of saying the margin is not striate. Accept nonstriate unless you know of striate material.",
+      "quote": {
+        "loc": "pileus › margin",
+        "text": "nonsulcate, appendiculate"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-cokeri/ (pileus › margin)"
+      ]
     },
     {
       "taxon": "amanita_onusta",
       "character": "pileus_striation",
       "decision": "accept",
       "basis": {
-        "value": "nonstriate"
+        "value": "nonstriate",
+        "source_sha": "71cd38b84bc4"
       },
       "by": "Claude (draft, unreviewed)",
-      "note": "Source margin reads 'nonsulcate'/'non-sulcate'; for this section that is the usual way of saying the margin is not striate. Accept nonstriate unless you know of striate material."
+      "note": "Source margin reads 'nonsulcate'. In this section that is the usual way of saying the margin is not striate. Accept nonstriate unless you know of striate material.",
+      "quote": {
+        "loc": "pileus › margin",
+        "text": "nonsulcate, appendiculate"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-onusta/ (pileus › margin)"
+      ]
     },
     {
       "taxon": "amanita_thiersii",
       "character": "pileus_striation",
       "decision": "accept",
       "basis": {
-        "value": "nonstriate"
+        "value": "nonstriate",
+        "source_sha": "9c1945c85d59"
       },
       "by": "Claude (draft, unreviewed)",
-      "note": "Source margin reads 'nonsulcate'/'non-sulcate'; for this section that is the usual way of saying the margin is not striate. Accept nonstriate unless you know of striate material."
+      "note": "Source margin reads 'nonsulcate'. For a white Lepidella-type cap this means a smooth, unlined margin. Accept nonstriate unless you know of striate material.",
+      "quote": {
+        "loc": "pileus › margin",
+        "text": "nonsulcate, appendiculate with thick flocculence"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-thiersii/ (pileus › margin)"
+      ]
     },
     {
       "taxon": "amanita_vittadinii",
       "character": "pileus_striation",
       "decision": "accept",
       "basis": {
-        "value": "nonstriate"
+        "value": "nonstriate",
+        "source_sha": "38eea374707b"
       },
       "by": "Claude (draft, unreviewed)",
-      "note": "Source margin reads 'nonsulcate'/'non-sulcate'; for this section that is the usual way of saying the margin is not striate. Accept nonstriate unless you know of striate material."
+      "note": "Source margin reads 'non-sulcate'. Accept nonstriate unless you know of striate material.",
+      "quote": {
+        "loc": "pileus › margin",
+        "text": "non-sulcate, appendiculate, projecting"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-vittadinii/ (pileus › margin)"
+      ]
     },
     {
       "taxon": "amanita_grauiana",
       "character": "pileus_striation",
       "decision": "accept",
       "basis": {
-        "value": "short-striate"
+        "value": "short-striate",
+        "source_sha": "b788d71d53f6"
       },
       "by": "Claude (draft, unreviewed)",
-      "note": "Source: 'short striate, extending slightly beyond ends of lamellae' — short, though no R-fraction is given."
+      "note": "'Short striate' is stated outright; only the R-fraction is missing. Accept short-striate.",
+      "quote": {
+        "loc": "pileus › margin",
+        "text": "short striate, extending slightly beyond ends of lamellae"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-grauiana/ (pileus › margin)"
+      ]
     },
     {
       "taxon": "zhuliangomyces_subillinitus",
       "character": "pileus_striation",
       "decision": "accept",
       "basis": {
-        "value": "short-striate"
+        "value": "short-striate",
+        "source_sha": "f3eb945f4095"
       },
       "by": "Claude (draft, unreviewed)",
-      "note": "Source: 'becoming striate (up to 3 mm)' on a 20–40 mm cap, i.e. well under 0.3R."
+      "note": "Striae up to 3 mm on a 20–40 mm cap is well under 0.3R, so short-striate. The same passage also says 'profusely striate', which describes density, not length.",
+      "quote": {
+        "loc": "pileus › margin",
+        "text": "becoming striate (up to 3 mm)"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/zhuliangomyces-subillinitus/ (pileus › margin)"
+      ]
     },
     {
       "taxon": "amanita_phalloides",
@@ -70,10 +118,830 @@
         "value": [
           "saccate membranous",
           "limbate collar"
-        ]
+        ],
+        "source_sha": "9f8af31cac93"
       },
       "by": "Claude (draft, unreviewed)",
-      "note": "Source: 'as limbate volva ... membranous, persistent ... top of limb up 26 - 65 mm from base of bulb'. A field observer sees this as a sac on the bulb; keeping both states means neither answer excludes A. phalloides. Alternative: decide that 'limbate collar' is reserved for low rims and correct to saccate only."
+      "note": "Source: a membranous, persistent limbate volva whose limb reaches 26–65 mm up from the bulb base. In the field that reads as a sac on the bulb. Keeping both states means neither answer excludes the death cap (the 0.2.1 benchmark fix).",
+      "quote": {
+        "loc": "stipe › universal veil",
+        "text": "as limbate volva"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-phalloides/ (stipe › universal veil)"
+      ],
+      "depends_on": "collar-type volva vocabulary (open question: how 'limbate' and collar-like volvas map)",
+      "alternatives": [
+        {
+          "if": "you decide 'limbate collar' is only for low rims",
+          "decision": "correct",
+          "value": [
+            "saccate membranous"
+          ]
+        }
+      ]
+    },
+    {
+      "taxon": "amanita_pantherina",
+      "character": "uv_remnants_pileus",
+      "decision": "correct",
+      "value": [
+        "patches",
+        "floccose"
+      ],
+      "basis": {
+        "value": [
+          "floccose"
+        ],
+        "source_sha": "3b2c011da486"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "The cap carries many small warts (floccose, verruculose). Under the current vocabulary the help text treats fly-agaric spots as 'warts/patches', so the closest field answer is 'patches'. The machine coded only 'floccose', which would exclude A. pantherina for anyone who answers 'patches'. Correction only widens the cell, so no exclusion is added.",
+      "quote": {
+        "loc": "pileus › universal veil",
+        "text": "as densely distributed warts"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-pantherina/ (pileus › universal veil)"
+      ],
+      "depends_on": "cap-warts vocabulary (open question: add a generic 'warts' state?)",
+      "alternatives": [
+        {
+          "if": "a generic 'warts' state is added",
+          "decision": "correct",
+          "value": [
+            "warts",
+            "floccose"
+          ]
+        }
+      ]
+    },
+    {
+      "taxon": "amanita_umbrinella",
+      "character": "uv_remnants_pileus",
+      "decision": "accept",
+      "basis": {
+        "value": [
+          "patches"
+        ],
+        "source_sha": "3f09285dc694"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "'Warts or patches'; the machine kept 'patches', which is the closest current state. Accept.",
+      "quote": {
+        "loc": "pileus › universal veil",
+        "text": "as sparse grayish white warts or patches"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-umbrinella/ (pileus › universal veil)"
+      ],
+      "depends_on": "cap-warts vocabulary (open question: add a generic 'warts' state?)",
+      "alternatives": [
+        {
+          "if": "a generic 'warts' state is added",
+          "decision": "correct",
+          "value": [
+            "warts",
+            "patches"
+          ]
+        }
+      ]
+    },
+    {
+      "taxon": "amanita_ceciliae",
+      "character": "uv_remnants_pileus",
+      "decision": "correct",
+      "value": [
+        "patches",
+        "conical/pyramidal warts",
+        "absent"
+      ],
+      "basis": {
+        "value": [
+          "patches",
+          "absent"
+        ],
+        "source_sha": "68aea65e5bfd"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "The source names three forms: absent, flat patches or warts, and warts with an acute peak. Add 'conical/pyramidal warts' for the pointed warts. This widens the cell, so no exclusion is added.",
+      "quote": {
+        "loc": "pileus › universal veil",
+        "text": "absent or present as thick mouse-colored flat patches or warts or as warts with an acute peak"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-ceciliae/ (pileus › universal veil)"
+      ],
+      "depends_on": "cap-warts vocabulary (open question: add a generic 'warts' state?)",
+      "alternatives": [
+        {
+          "if": "a generic 'warts' state is added",
+          "decision": "correct",
+          "value": [
+            "patches",
+            "warts",
+            "conical/pyramidal warts",
+            "absent"
+          ]
+        }
+      ]
+    },
+    {
+      "taxon": "amanita_rubescens",
+      "character": "uv_remnants_pileus",
+      "decision": "correct",
+      "value": [
+        "patches"
+      ],
+      "basis": {
+        "value": null,
+        "source_sha": "a65e2f229fe6"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "Small irregular warts with no pointed form. The machine coded nothing, so the cell is unknown today. 'patches' is the closest current state. This creates a cell, so it can newly exclude A. rubescens (for 'pyramidal warts', 'powdery' or 'absent'), and it needs a second reviewer.",
+      "quote": {
+        "loc": "pileus › universal veil",
+        "text": "as warts, pale brownish gray, small, irregular"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-rubescens/ (pileus › universal veil)"
+      ],
+      "depends_on": "cap-warts vocabulary (open question: add a generic 'warts' state?)",
+      "alternatives": [
+        {
+          "if": "a generic 'warts' state is added",
+          "decision": "correct",
+          "value": [
+            "warts"
+          ]
+        }
+      ]
+    },
+    {
+      "taxon": "amanita_flavoconia",
+      "character": "uv_remnants_pileus",
+      "decision": "correct",
+      "value": [
+        "patches",
+        "absent"
+      ],
+      "basis": {
+        "value": [
+          "patches"
+        ],
+        "source_sha": "6a97351d2b2f"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "Patches and warts, 'often absent or nearly so'. Add 'absent' so a bald cap (common in this species) does not exclude it. This only widens the cell.",
+      "quote": {
+        "loc": "pileus › universal veil",
+        "text": "in rather thin small patches and warts, irregularly distributed, verruculose (10× lens), often absent or nearly so"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-flavoconia/ (pileus › universal veil)"
+      ],
+      "depends_on": "cap-warts vocabulary (open question: add a generic 'warts' state?)",
+      "alternatives": [
+        {
+          "if": "a generic 'warts' state is added",
+          "decision": "correct",
+          "value": [
+            "patches",
+            "warts",
+            "absent"
+          ]
+        }
+      ]
+    },
+    {
+      "taxon": "amanita_onusta",
+      "character": "volva_form",
+      "decision": "correct",
+      "value": [
+        "friable-floccose patches/warts",
+        "circumscissile ring-zones"
+      ],
+      "basis": {
+        "value": null,
+        "source_sha": "1a1893589d9f"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "Warts or recurved scales on the lower stipe and bulb top, 'in circles or scattered'. Scattered warts fit 'friable-floccose patches/warts' (the volva vocabulary already includes generic warts), and 'in circles' fits ring-zones. This creates a cell, so it needs a second reviewer.",
+      "quote": {
+        "loc": "stipe › universal veil",
+        "text": "as rather conspicuous warts or recurved scales, dark gray to brownish gray, in circles or scattered"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-onusta/ (stipe › universal veil)"
+      ],
+      "depends_on": "cap-warts vocabulary (open question: add a generic 'warts' state?)"
+    },
+    {
+      "taxon": "amanita_grauiana",
+      "character": "bulb_form",
+      "decision": "reject",
+      "basis": {
+        "value": null,
+        "source_sha": "204af2e77f37"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "The base is 'only slightly broader than stipe'. That is not a bulb shape, and calling it 'none' would exclude the taxon for observers who call it a slight swelling. Leave unknown.",
+      "quote": {
+        "loc": "stipe › bulb",
+        "text": "only slightly broader than stipe at maturity"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-grauiana/ (stipe › bulb)"
+      ],
+      "alternatives": [
+        {
+          "if": "you read 'slightly broader' as no bulb",
+          "decision": "correct",
+          "value": "none"
+        }
+      ]
+    },
+    {
+      "taxon": "amanita_umbrinella",
+      "character": "bulb_form",
+      "decision": "reject",
+      "basis": {
+        "value": null,
+        "source_sha": "3cf603dfeb6c"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "Only a width and 'occasionally pointed below', with no shape word. Pointed below could be napiform or fusiform. Leave unknown.",
+      "quote": {
+        "loc": "stipe › bulb",
+        "text": "up to 25 mm wide,occasionally pointed [below]"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-umbrinella/ (stipe › bulb)"
+      ],
+      "alternatives": [
+        {
+          "if": "you know the bulb as turnip-shaped",
+          "decision": "correct",
+          "value": "napiform"
+        }
+      ]
+    },
+    {
+      "taxon": "zhuliangomyces_subillinitus",
+      "character": "bulb_form",
+      "decision": "confirm-missing",
+      "basis": {
+        "value": null,
+        "source_sha": "2225e7dda110"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "The bulb clause holds only the source's own unknown marker '??'. The source is silent; confirm missing.",
+      "quote": {
+        "loc": "stipe › bulb",
+        "text": "??"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/zhuliangomyces-subillinitus/ (stipe › bulb)"
+      ]
+    },
+    {
+      "taxon": "amanita_muscaria",
+      "character": "context_color_change",
+      "decision": "confirm-missing",
+      "basis": {
+        "value": null,
+        "source_sha": "894b52c58aba"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "The context passages give colour but not a cut/bruise reaction. Browning in larva tunnels is insect damage, not a bruising reaction. The source is silent on this character.",
+      "quote": {
+        "loc": "stipe › context",
+        "text": "becoming brown slowly in larva tunnels"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-muscaria/ (stipe › context)"
+      ]
+    },
+    {
+      "taxon": "amanita_caesarea",
+      "character": "context_color_change",
+      "decision": "confirm-missing",
+      "basis": {
+        "value": null,
+        "source_sha": "8e5a93c2bc8b"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "Colour of the flesh only; nothing about change on cutting or bruising. Confirm missing.",
+      "quote": {
+        "loc": "pileus › context",
+        "text": "white to yellow, with orange region below pileipellis"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-caesarea/ (pileus › context)"
+      ]
+    },
+    {
+      "taxon": "amanita_grauiana",
+      "character": "context_color_change",
+      "decision": "confirm-missing",
+      "basis": {
+        "value": null,
+        "source_sha": "43bc56548e4a"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "Colour only ('white'); no cut/bruise reaction stated. Confirm missing.",
+      "quote": {
+        "loc": "pileus › context",
+        "text": "white, thinning evenly to margin"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-grauiana/ (pileus › context)"
+      ]
+    },
+    {
+      "taxon": "amanita_umbrinella",
+      "character": "context_color_change",
+      "decision": "confirm-missing",
+      "basis": {
+        "value": null,
+        "source_sha": "60ccf28ca337"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "Context 'not described'. Confirm missing.",
+      "quote": {
+        "loc": "pileus › context",
+        "text": "not described"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-umbrinella/ (pileus › context)"
+      ]
+    },
+    {
+      "taxon": "amanita_umbrinella",
+      "character": "margin_appendiculate",
+      "decision": "confirm-missing",
+      "basis": {
+        "value": null,
+        "source_sha": "105f127dde66"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "The margin passage says only 'briefly striate' and 'not described'; nothing about hanging veil fragments. Confirm missing.",
+      "quote": {
+        "loc": "pileus › margin",
+        "text": "briefly striate; not described"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-umbrinella/ (pileus › margin)"
+      ]
+    },
+    {
+      "taxon": "amanita_bisporigera",
+      "character": "context_color_change",
+      "decision": "confirm-missing",
+      "basis": {
+        "value": null,
+        "source_sha": "02b764e53c3b"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "The only context text is microscopic. The page has no macroscopic description (it covers a mixture of taxa). Confirm missing; this gap needs a better source, not review.",
+      "quote": {
+        "loc": "stipe context",
+        "text": "longitudinally acrophysalidic"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-bisporigera/ (stipe context)"
+      ]
+    },
+    {
+      "taxon": "amanita_onusta",
+      "character": "context_color_change",
+      "decision": "confirm-missing",
+      "basis": {
+        "value": null,
+        "source_sha": "4a5c795e251c"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "Pileus context 'not described'; stipe context gives colour only. Confirm missing.",
+      "quote": {
+        "loc": "stipe › context",
+        "text": "whitish to pale buff or gray"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-onusta/ (stipe › context)"
+      ]
+    },
+    {
+      "taxon": "amanita_vittadinii",
+      "character": "volva_form",
+      "decision": "correct",
+      "value": [
+        "friable-floccose patches/warts"
+      ],
+      "basis": {
+        "value": null,
+        "source_sha": "f3105fe45b89"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "The universal veil survives only as small bits on the tips of the stipe's recurved scales: friable remnants, no sac and no bulb (the bulb is 'lacking'). This creates a cell, so it needs a second reviewer.",
+      "quote": {
+        "loc": "stipe › universal veil",
+        "text": "in small bits on tips of stipe's recurved scales"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-vittadinii/ (stipe › universal veil)"
+      ]
+    },
+    {
+      "taxon": "limacella_glischra",
+      "character": "margin_appendiculate",
+      "decision": "confirm-missing",
+      "basis": {
+        "value": null,
+        "source_sha": "0ab1428f282b"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "The margin passage covers gluten, a 'marginal veil' continuous with the stipe gluten, and striation. Nothing says that fragments hang from the margin. Confirm missing rather than guess.",
+      "quote": {
+        "loc": "pileus › margin",
+        "text": "continuous with \"marginal veil\""
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/limacella-glischra/ (pileus › margin)"
+      ]
+    },
+    {
+      "taxon": "zhuliangomyces_subillinitus",
+      "character": "annulus_type",
+      "decision": "reject",
+      "basis": {
+        "value": null,
+        "source_sha": "b0f57c90459a"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "The stipe clause describes a 'hardly evident' glutinous collar, and the separate partial-veil field says 'absent'. No ring state fits a slime collar, and an observer could answer either 'absent' or 'fragile'. Leave unknown so neither answer excludes it.",
+      "quote": {
+        "loc": "stipe › partial veil",
+        "text": "as superior glutinous collar, hardly evident"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/zhuliangomyces-subillinitus/ (stipe › partial veil)"
+      ]
+    },
+    {
+      "taxon": "zhuliangomyces_subillinitus",
+      "character": "volva_form",
+      "decision": "reject",
+      "basis": {
+        "value": null,
+        "source_sha": "a59e43c261e6"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "The universal veil is a gluten layer on the stipe, which no volva state describes. Leave unknown. If limacelloid taxa grow in the key, a 'glutinous' state may be worth adding.",
+      "quote": {
+        "loc": "stipe › universal veil",
+        "text": "as gluten layer covering stipe below last point of contact"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/zhuliangomyces-subillinitus/ (stipe › universal veil)"
+      ]
+    },
+    {
+      "taxon": "zhuliangomyces_subillinitus",
+      "character": "uv_remnants_pileus",
+      "decision": "reject",
+      "basis": {
+        "value": null,
+        "source_sha": "473ee5a1b421"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "A colourless gluten layer. A field observer would probably call the cap bald and slimy, but 'absent' would be a guess. Leave unknown.",
+      "quote": {
+        "loc": "pileus › universal veil",
+        "text": "as colorless gluten pile"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/zhuliangomyces-subillinitus/ (pileus › universal veil)"
+      ],
+      "alternatives": [
+        {
+          "if": "you want slimy caps to answer as bald",
+          "decision": "correct",
+          "value": [
+            "absent"
+          ]
+        }
+      ]
+    },
+    {
+      "taxon": "zhuliangomyces_subillinitus",
+      "character": "context_color_change",
+      "decision": "confirm-missing",
+      "basis": {
+        "value": null,
+        "source_sha": "aca98248dd8e"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "Colour only, plus the unknown marker '??'. Confirm missing.",
+      "quote": {
+        "loc": "pileus › context",
+        "text": "white; ??"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/zhuliangomyces-subillinitus/ (pileus › context)"
+      ]
+    },
+    {
+      "taxon": "zhuliangomyces_subillinitus",
+      "character": "margin_appendiculate",
+      "decision": "confirm-missing",
+      "basis": {
+        "value": null,
+        "source_sha": "f3eb945f4095"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "The margin passage covers striation only. Confirm missing.",
+      "quote": {
+        "loc": "pileus › margin",
+        "text": "profusely striate; smooth at first, becoming striate"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/zhuliangomyces-subillinitus/ (pileus › margin)"
+      ]
+    },
+    {
+      "taxon": "amanita_abrupta",
+      "character": "context_color_change",
+      "decision": "reject",
+      "basis": {
+        "value": "yellowing",
+        "source_sha": "efaeabab0712"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "The source gives two states joined by 'or' / 'becoming', and this character takes only one state. Coding either one would exclude the taxon for observers who see the other, so the draft rejects the machine value and leaves the cell unknown (missing data never excludes). The pileus is 'unchanging'; the stipe is 'unchanging … or yellowing' in the central cylinder.",
+      "quote": {
+        "loc": "stipe › context",
+        "text": "unchanging when cut or bruised or yellowing in tissue of central cylinder"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-abrupta/ (stipe › context)"
+      ],
+      "alternatives": [
+        {
+          "if": "you judge yellowing too rare to matter",
+          "decision": "correct",
+          "value": "unchanging"
+        }
+      ]
+    },
+    {
+      "taxon": "amanita_thiersii",
+      "character": "context_color_change",
+      "decision": "reject",
+      "basis": {
+        "value": "yellowing",
+        "source_sha": "9ac6b45e7e37"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "The source gives two states joined by 'or' / 'becoming', and this character takes only one state. Coding either one would exclude the taxon for observers who see the other, so the draft rejects the machine value and leaves the cell unknown (missing data never excludes). The stipe flesh is 'unchanging … (or yellowing …)', and the cap surface bruises yellowish.",
+      "quote": {
+        "loc": "stipe › context",
+        "text": "unchanging when cut or bruised (or yellowing except in central cylinder"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-thiersii/ (stipe › context)"
+      ],
+      "alternatives": [
+        {
+          "if": "you judge yellowing too rare to matter",
+          "decision": "correct",
+          "value": "unchanging"
+        }
+      ]
+    },
+    {
+      "taxon": "amanita_ceciliae",
+      "character": "volva_form",
+      "decision": "reject",
+      "basis": {
+        "value": [
+          "saccate membranous"
+        ],
+        "source_sha": "59bcbf89bd84"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "The machine coded a sac, but the passage says the volva is 'by no means vaginate [i.e., not saccate]': thick, splitting irregularly, leaving a cupulate base. No single state fits. Rejecting leaves the cell unknown, which removes exclusions and so needs no second reviewer. If you know the friable gray rings on the stipe base from your own material, correct to 'friable-floccose patches/warts' instead.",
+      "quote": {
+        "loc": "stipe › universal veil",
+        "text": "\"by no means vaginate\" [i.e., not saccate—ed.]"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-ceciliae/ (stipe › universal veil)"
+      ],
+      "alternatives": [
+        {
+          "if": "you know it leaves friable gray rings",
+          "decision": "correct",
+          "value": [
+            "friable-floccose patches/warts",
+            "circumscissile ring-zones"
+          ]
+        }
+      ]
+    },
+    {
+      "taxon": "amanita_ceciliae",
+      "character": "pileus_color",
+      "decision": "reject",
+      "basis": {
+        "value": [
+          "yellow"
+        ],
+        "source_sha": "d5252e567250"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "The only cap colour in the source is the protolog's young colour ('dingy yellow [at first]'). Coding 'yellow' alone would exclude A. ceciliae for anyone describing a mature cap. Leave unknown until a mature colour is sourced.",
+      "quote": {
+        "loc": "pileus",
+        "text": "dingy yellow [at first —ed.]"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-ceciliae/ (pileus)"
+      ]
+    },
+    {
+      "taxon": "amanita_jacksonii",
+      "character": "volva_form",
+      "decision": "correct",
+      "value": [
+        "saccate membranous"
+      ],
+      "basis": {
+        "value": [
+          "saccate membranous",
+          "friable-floccose patches/warts"
+        ],
+        "source_sha": "b18174d4ec08"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "A thick saccate volva. 'Cottony on exterior' describes the sac's surface, not friable patches, so drop 'friable-floccose patches/warts'. This removes a state, so it can newly exclude A. jacksonii (for 'patches/warts') and needs a second reviewer.",
+      "quote": {
+        "loc": "stipe › universal veil",
+        "text": "as saccate volva, often with two lobes, white, soft, cottony on exterior"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-jacksonii/ (stipe › universal veil)"
+      ]
+    },
+    {
+      "taxon": "amanita_grauiana",
+      "character": "volva_form",
+      "decision": "correct",
+      "value": [
+        "friable-floccose patches/warts",
+        "limbate collar"
+      ],
+      "basis": {
+        "value": [
+          "limbate collar"
+        ],
+        "source_sha": "83cfa5c08969"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "The source says 'warts … or brief weak limb'. The machine kept only the limb. Add the warts so the taxon is not excluded for 'patches/warts'. This only widens the cell.",
+      "quote": {
+        "loc": "stipe › universal veil",
+        "text": "as scattered warts near stipe base, “poorly developed,” as warts (Garrido 1988: fig. 77) or as brief weak limb"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-grauiana/ (stipe › universal veil)"
+      ],
+      "depends_on": "collar-type volva vocabulary (open question: how 'limbate' and collar-like volvas map)"
+    },
+    {
+      "taxon": "amanita_grauiana",
+      "character": "margin_appendiculate",
+      "decision": "reject",
+      "basis": {
+        "value": true,
+        "source_sha": "b788d71d53f6"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "'Not truly appendiculate, but sometimes bearing parts of veils' supports neither yes nor no firmly. Rejecting leaves it unknown.",
+      "quote": {
+        "loc": "pileus › margin",
+        "text": "not truly appendiculate, but sometimes bearing parts of partial and universal veils"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-grauiana/ (pileus › margin)"
+      ]
+    },
+    {
+      "taxon": "amanita_sagittaria",
+      "character": "pileus_striation",
+      "decision": "reject",
+      "basis": {
+        "value": "nonstriate",
+        "source_sha": "053bb0b41ff5"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "The source gives two states joined by 'or' / 'becoming', and this character takes only one state. Coding either one would exclude the taxon for observers who see the other, so the draft rejects the machine value and leaves the cell unknown (missing data never excludes). A. sagittaria is one of the three leave-one-out regression cases, so this cell matters to the item-1 work.",
+      "quote": {
+        "loc": "pileus › margin",
+        "text": "nonstriate at first, becoming short striate in age"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-sagittaria/ (pileus › margin)"
+      ]
+    },
+    {
+      "taxon": "amanita_vittadinii",
+      "character": "context_color_change",
+      "decision": "reject",
+      "basis": {
+        "value": "unchanging",
+        "source_sha": "0ca18bee568a"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "The source gives two states joined by 'or' / 'becoming', and this character takes only one state. Coding either one would exclude the taxon for observers who see the other, so the draft rejects the machine value and leaves the cell unknown (missing data never excludes).",
+      "quote": {
+        "loc": "stipe › context",
+        "text": "unchanging or turning slightly yellowish"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-vittadinii/ (stipe › context)"
+      ]
+    },
+    {
+      "taxon": "amanita_sagittaria",
+      "character": "annulus_type",
+      "decision": "accept",
+      "basis": {
+        "value": "absent",
+        "source_sha": "a706cef22f52"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "'Not found in material examined' is weaker than 'absent', but the stipe context adds 'exannulate, but in early development with fugacious zone'. Mature material has no ring. Accept absent.",
+      "quote": {
+        "loc": "partial veil",
+        "text": "not found in material examined"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-sagittaria/ (partial veil)"
+      ]
+    },
+    {
+      "taxon": "amanita_umbrinella",
+      "character": "annulus_type",
+      "decision": "accept",
+      "basis": {
+        "value": "membranous skirt",
+        "source_sha": "d410be711ce2"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "Membranous and persistent in the main description. The protolog quote adds 'soon disappearing', so a missing ring on old material is possible. Accept the skirt; note the conflict.",
+      "quote": {
+        "loc": "stipe › partial veil",
+        "text": "membranous, ample, white or rather sordid, lightly striate, persistent"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-umbrinella/ (stipe › partial veil)"
+      ]
+    },
+    {
+      "taxon": "amanita_crocea",
+      "character": "pileus_striation",
+      "decision": "accept",
+      "basis": {
+        "value": "long-striate/sulcate",
+        "source_sha": "ff6c3548a1f2"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "0.15–0.3R sits on the 0.3R boundary between short and long. Grisettes are normally described as long-striate, and the coder's rule (upper value ≥ 0.3R) gives long. Accept, but this is a borderline cell.",
+      "quote": {
+        "loc": "pileus › margin",
+        "text": "striate (0.15 - 0.3R)"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-crocea/ (pileus › margin)"
+      ]
+    },
+    {
+      "taxon": "amanita_pantherina",
+      "character": "bulb_form",
+      "decision": "accept",
+      "basis": {
+        "value": "globose/subglobose",
+        "source_sha": "6c3f51400197"
+      },
+      "by": "Claude (draft, unreviewed)",
+      "note": "'Ovoid to subfusiform' was coded globose/subglobose. Ovoid is close to subglobose; subfusiform is not, so this is a weak match. Accept, or reject if you think observers would call it fusiform.",
+      "quote": {
+        "loc": "stipe › bulb",
+        "text": "ovoid to subfusiform"
+      },
+      "refs": [
+        "https://dikarya.us/amanitaceae/pages/amanita-pantherina/ (stipe › bulb)"
+      ]
     }
   ]
 }

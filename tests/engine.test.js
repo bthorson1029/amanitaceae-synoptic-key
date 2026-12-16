@@ -268,3 +268,95 @@ test('section evidence is independent of species description coverage', () => {
   assert.deepEqual(a.map((x) => [x.s.id, x.support, x.conflict, x.neutral]),
                    b.map((x) => [x.s.id, x.support, x.conflict, x.neutral]));
 });
+
+// ------------------------------------------- single-candidate regressions
+// Phase 2, v0.3 item 1. Frozen on dataset 0.2.1 exactly as released (commit
+// 90ebcb5): the full-input leave-one-out cases for A. sagittaria, A. bisporigera
+// and A. thiersii each left A. vaginata — a stub with nothing coded but its
+// placement — as the only candidate. Inputs and the recorded trace come from
+// benchmark/trace_single_candidate.js; see docs/single-candidate-regressions.md.
+const { loadBundle, withoutTaxa, BASELINE_021 } = require('./engine_loader.js');
+const REG = require('./fixtures/regressions/single_candidate.json');
+const B021 = loadBundle(BASELINE_021);
+
+test('baseline 0.2.1 fixture is the released dataset', () => {
+  assert.equal(B021.release.dataset_version, '0.2.1');
+  assert.equal(B021.taxa.length, 30);
+  assert.deepEqual(REG.cases.map((c) => c.case_id),
+    ['loo-amanita_sagittaria', 'loo-amanita_bisporigera', 'loo-amanita_thiersii']);
+});
+
+for (const c of REG.cases) {
+  test(`regression ${c.case_id}: the lone survivor has zero documented support`, () => {
+    const E2 = makeEngineFrom(withoutTaxa(B021, c.withhold_taxa));
+    const v = E2.run(S(c.observations));
+    // candidate count and evidence are reported separately
+    assert.equal(v.inc.length, 1);
+    assert.equal(v.summary.kind, 'single_zero_support');
+    assert.equal(v.summary.insufficient, true);
+    assert.equal(v.summary.nSupported, 0);
+    const r = v.summary.row;
+    assert.equal(r.t.id, 'amanita_vaginata');
+    assert.equal(r.label, 'insufficient');
+    assert.equal(r.matched.length, 0);
+    assert.equal(r.conflicting.length, 0);
+    assert.equal(r.undocumented.length, v.act.length);
+    assert.equal(v.act.length, c.recorded.answers);
+    // the recorded trace still describes this engine on this data
+    assert.deepEqual(v.inc.map((x) => x.t.id), c.recorded.survivors.map((s) => s.taxon));
+    assert.deepEqual(v.rows.filter((x) => x.status === 'excluded' && x.conflicting.length === 1)
+      .map((x) => ({ taxon: x.t.id, answer: x.conflicting[0].char.id })), c.recorded.one_conflict_competitors);
+    // the survivor's own section is flagged as holding only undocumented candidates
+    assert.equal(v.coverage.Vaginatae.state, 'undocumented_only');
+  });
+}
+
+test('result summary: a lone survivor with documented matches is "single", never "insufficient"', () => {
+  const v = E.run(S({ section: ['Vaginatae'], region: ['Asia'] }));
+  assert.equal(v.inc.length, 1);
+  assert.equal(v.summary.kind, 'single');
+  assert.equal(v.summary.insufficient, false);
+  assert.equal(v.summary.row.matched.length, 1);
+});
+
+test('result summary: kinds for no answers, no candidates and several candidates', () => {
+  const E21 = makeEngineFrom(B021);
+  assert.equal(E21.run({}).summary.kind, 'unanswered');
+  // 0.2.1: A. jacksonii matches the Caesareae answers, so support exists
+  assert.equal(E21.run(S(CAESAREAE)).summary.kind, 'several');
+  // the frozen pilot predates that coding: nine candidates, none with a match
+  const pv = E.run(S(CAESAREAE));
+  assert.equal(pv.summary.kind, 'several_zero_support');
+  assert.equal(pv.summary.nSupported, 0);
+  assert.equal(pv.summary.row, null);
+  // derived placement contradicts every Amanita; the three segregate genera have
+  // no subgenus or section coded, so they remain with zero support
+  const g = E21.run(S({ section: ['Vaginatae'], subgenus: ['Lepidella'] }));
+  assert.equal(g.summary.kind, 'several_zero_support');
+  assert.equal(g.inc.length, 3);
+  // every remaining taxon contradicted -> 'none'
+  const one = makeEngineFrom(withoutTaxa(B021, B021.taxa.map((t) => t.id).filter((id) => id !== 'amanita_caesarea')));
+  assert.equal(one.run(S({ section: ['Vaginatae'] })).summary.kind, 'none');
+});
+
+test('section coverage separates unrepresented, all-conflict and undocumented-only sections', () => {
+  const c = REG.cases[0];                       // A. sagittaria withheld
+  const E2 = makeEngineFrom(withoutTaxa(B021, [...c.withhold_taxa, 'amanita_arenaria']));
+  const v = E2.run(S(c.observations));
+  // Arenariae's only pilot taxon removed: nothing represents it
+  assert.equal(v.coverage.Arenariae.state, 'unrepresented');
+  assert.equal(v.coverage.Arenariae.represented, 0);
+  // Amidella leads on section evidence, but its remaining pilot taxon conflicts
+  assert.equal(v.scored[0].s.id, 'Amidella');
+  assert.equal(v.coverage.Amidella.state, 'all_conflict');
+  assert.ok(v.coverage.Amidella.represented > 0);
+  assert.equal(v.coverage.Amidella.excluded, v.coverage.Amidella.represented);
+  // Vaginatae keeps a candidate, with no documented match
+  assert.equal(v.coverage.Vaginatae.state, 'undocumented_only');
+  // with a documented match the state is "documented"
+  const w = makeEngineFrom(B021).run(S(CAESAREAE));
+  assert.equal(w.coverage.Caesareae.state, 'documented');
+  // no answers: represented sections are "unanswered", never "all_conflict"
+  const z = makeEngineFrom(B021).run({});
+  assert.ok(Object.values(z.coverage).every((x) => x.state === 'unanswered'));
+});

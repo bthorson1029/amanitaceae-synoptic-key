@@ -2,8 +2,8 @@
  "dataset_version": "self_consistency_v0",
  "kind": "engine-self-consistency",
  "run_date": "2026-12-16",
- "build_sha256_12": "719c827b83c4",
- "git_commit": "f3e9dee",
+ "build_sha256_12": "b87dd8502487",
+ "git_commit": "ed13aba",
  "n_cases": 60,
  "conditions": [
   "field",
@@ -46,10 +46,10 @@
  "summary": {
   "field": {
    "n_section": 27,
-   "top1": 0.18518518518518517,
+   "top1": 0.48148148148148145,
    "top1_tie": 0.2962962962962963,
-   "top3": 0.5555555555555556,
-   "top3_tie": 0.3333333333333333,
+   "top3": 0.7037037037037037,
+   "top3_tie": 0.2962962962962963,
    "n_species": 30,
    "retained": 1.0,
    "eliminated": 0.0,
@@ -59,10 +59,10 @@
   },
   "full": {
    "n_section": 27,
-   "top1": 0.25925925925925924,
-   "top1_tie": 0.2222222222222222,
-   "top3": 0.7037037037037037,
-   "top3_tie": 0.25925925925925924,
+   "top1": 0.48148148148148145,
+   "top1_tie": 0.14814814814814814,
+   "top3": 0.7777777777777778,
+   "top3_tie": 0.18518518518518517,
    "n_species": 30,
    "retained": 1.0,
    "eliminated": 0.0,
@@ -72,10 +72,10 @@
   },
   "field_base_masked": {
    "n_section": 27,
-   "top1": 0.25925925925925924,
-   "top1_tie": 0.2962962962962963,
-   "top3": 0.4444444444444444,
-   "top3_tie": 0.3333333333333333,
+   "top1": 0.37037037037037035,
+   "top1_tie": 0.37037037037037035,
+   "top3": 0.6666666666666666,
+   "top3_tie": 0.25925925925925924,
    "n_species": 30,
    "retained": 1.0,
    "eliminated": 0.0,
@@ -85,10 +85,10 @@
   },
   "field_annulus_masked": {
    "n_section": 27,
-   "top1": 0.2222222222222222,
-   "top1_tie": 0.2962962962962963,
-   "top3": 0.6666666666666666,
-   "top3_tie": 0.2962962962962963,
+   "top1": 0.4074074074074074,
+   "top1_tie": 0.25925925925925924,
+   "top3": 0.7037037037037037,
+   "top3_tie": 0.25925925925925924,
    "n_species": 30,
    "retained": 1.0,
    "eliminated": 0.0,
@@ -134,7 +134,7 @@
     "thin": true,
     "field": {
      "n_section": 3,
-     "top1": 0.0,
+     "top1": 0.6666666666666666,
      "top1_tie": 0.3333333333333333,
      "top3": 0.6666666666666666,
      "top3_tie": 0.3333333333333333,
@@ -147,7 +147,7 @@
     },
     "full": {
      "n_section": 3,
-     "top1": 0.3333333333333333,
+     "top1": 0.6666666666666666,
      "top1_tie": 0.0,
      "top3": 0.6666666666666666,
      "top3_tie": 0.3333333333333333,
@@ -194,9 +194,9 @@
     "thin": true,
     "field": {
      "n_section": 2,
-     "top1": 0.5,
+     "top1": 1.0,
      "top1_tie": 0.0,
-     "top3": 0.5,
+     "top3": 1.0,
      "top3_tie": 0.0,
      "n_species": 2,
      "retained": 1.0,
@@ -207,10 +207,10 @@
     },
     "full": {
      "n_section": 2,
-     "top1": 0.5,
+     "top1": 1.0,
      "top1_tie": 0.0,
-     "top3": 0.5,
-     "top3_tie": 0.5,
+     "top3": 1.0,
+     "top3_tie": 0.0,
      "n_species": 2,
      "retained": 1.0,
      "eliminated": 0.0,
@@ -254,9 +254,9 @@
     "thin": true,
     "field": {
      "n_section": 3,
-     "top1": 0.0,
+     "top1": 0.6666666666666666,
      "top1_tie": 0.3333333333333333,
-     "top3": 0.3333333333333333,
+     "top3": 0.6666666666666666,
      "top3_tie": 0.3333333333333333,
      "n_species": 3,
      "retained": 1.0,
@@ -267,7 +267,7 @@
     },
     "full": {
      "n_section": 3,
-     "top1": 0.0,
+     "top1": 0.6666666666666666,
      "top1_tie": 0.3333333333333333,
      "top3": 0.6666666666666666,
      "top3_tie": 0.3333333333333333,
@@ -286,7 +286,7 @@
      "n_section": 2,
      "top1": 0.0,
      "top1_tie": 0.5,
-     "top3": 0.5,
+     "top3": 1.0,
      "top3_tie": 0.0,
      "n_species": 2,
      "retained": 1.0,
@@ -297,7 +297,7 @@
     },
     "full": {
      "n_section": 2,
-     "top1": 0.5,
+     "top1": 0.0,
      "top1_tie": 0.0,
      "top3": 1.0,
      "top3_tie": 0.0,
@@ -376,8 +376,8 @@
      "n_section": 2,
      "top1": 0.0,
      "top1_tie": 0.5,
-     "top3": 0.0,
-     "top3_tie": 1.0,
+     "top3": 0.5,
+     "top3_tie": 0.5,
      "n_species": 2,
      "retained": 1.0,
      "eliminated": 0.0,
@@ -389,8 +389,8 @@
      "n_section": 2,
      "top1": 0.0,
      "top1_tie": 0.0,
-     "top3": 0.0,
-     "top3_tie": 1.0,
+     "top3": 0.5,
+     "top3_tie": 0.5,
      "n_species": 2,
      "retained": 1.0,
      "eliminated": 0.0,
@@ -434,7 +434,7 @@
     "thin": true,
     "field": {
      "n_section": 3,
-     "top1": 0.0,
+     "top1": 1.0,
      "top1_tie": 0.0,
      "top3": 1.0,
      "top3_tie": 0.0,
@@ -447,8 +447,8 @@
     },
     "full": {
      "n_section": 3,
-     "top1": 0.0,
-     "top1_tie": 0.6666666666666666,
+     "top1": 1.0,
+     "top1_tie": 0.0,
      "top3": 1.0,
      "top3_tie": 0.0,
      "n_species": 3,
@@ -466,10 +466,10 @@
     "thin": false,
     "field": {
      "n_section": 27,
-     "top1": 0.18518518518518517,
+     "top1": 0.48148148148148145,
      "top1_tie": 0.2962962962962963,
-     "top3": 0.5555555555555556,
-     "top3_tie": 0.3333333333333333,
+     "top3": 0.7037037037037037,
+     "top3_tie": 0.2962962962962963,
      "n_species": 30,
      "retained": 1.0,
      "eliminated": 0.0,
@@ -479,10 +479,10 @@
     },
     "full": {
      "n_section": 27,
-     "top1": 0.25925925925925924,
-     "top1_tie": 0.2222222222222222,
-     "top3": 0.7037037037037037,
-     "top3_tie": 0.25925925925925924,
+     "top1": 0.48148148148148145,
+     "top1_tie": 0.14814814814814814,
+     "top3": 0.7777777777777778,
+     "top3_tie": 0.18518518518518517,
      "n_species": 30,
      "retained": 1.0,
      "eliminated": 0.0,
@@ -495,31 +495,13 @@
  },
  "robustness": {
   "field_base_masked": {
-   "delta_top1": 0.07407407407407407,
-   "delta_top3": -0.11111111111111116,
+   "delta_top1": -0.1111111111111111,
+   "delta_top3": -0.03703703703703709,
    "delta_retained": 0.0,
-   "cases_with_mask_applied": 20,
+   "cases_with_mask_applied": 21,
    "changed_top1": [
     {
      "case_id": "sc-amanita_phalloides",
-     "field_top1": false,
-     "masked_top1": true,
-     "masked_chars": [
-      "volva_form",
-      "bulb_form"
-     ]
-    },
-    {
-     "case_id": "sc-amanita_muscaria",
-     "field_top1": false,
-     "masked_top1": true,
-     "masked_chars": [
-      "volva_form",
-      "bulb_form"
-     ]
-    },
-    {
-     "case_id": "sc-amanita_pantherina",
      "field_top1": false,
      "masked_top1": true,
      "masked_chars": [
@@ -536,9 +518,9 @@
      ]
     },
     {
-     "case_id": "sc-amanita_jacksonii",
-     "field_top1": false,
-     "masked_top1": true,
+     "case_id": "sc-amanita_sagittaria",
+     "field_top1": true,
+     "masked_top1": false,
      "masked_chars": [
       "volva_form"
      ]
@@ -550,14 +532,23 @@
      "masked_chars": [
       "bulb_form"
      ]
+    },
+    {
+     "case_id": "sc-amanita_flavoconia",
+     "field_top1": true,
+     "masked_top1": false,
+     "masked_chars": [
+      "volva_form",
+      "bulb_form"
+     ]
     }
    ]
   },
   "field_annulus_masked": {
-   "delta_top1": 0.037037037037037035,
-   "delta_top3": 0.11111111111111105,
+   "delta_top1": -0.07407407407407407,
+   "delta_top3": 0.0,
    "delta_retained": 0.0,
-   "cases_with_mask_applied": 21,
+   "cases_with_mask_applied": 22,
    "changed_top1": [
     {
      "case_id": "sc-amanita_cokeri",
@@ -592,60 +583,26 @@
       "annulus_type",
       "annulus_position"
      ]
-    },
-    {
-     "case_id": "sc-amanita_rubescens",
-     "field_top1": false,
-     "masked_top1": true,
-     "masked_chars": [
-      "annulus_type",
-      "annulus_position"
-     ]
-    },
-    {
-     "case_id": "sc-amanita_flavoconia",
-     "field_top1": false,
-     "masked_top1": true,
-     "masked_chars": [
-      "annulus_type",
-      "annulus_position"
-     ]
-    },
-    {
-     "case_id": "sc-amanita_porphyria",
-     "field_top1": false,
-     "masked_top1": true,
-     "masked_chars": [
-      "annulus_type",
-      "annulus_position"
-     ]
     }
    ]
   }
  },
  "efficiency": {
   "n": 27,
-  "median_answers": 2.5,
+  "median_answers": 3,
   "never_reached": [
    "sc-amanita_phalloides",
-   "sc-amanita_caesarea",
    "sc-amanita_vaginata",
    "sc-amanita_gemmata",
    "sc-amanita_umbrinella",
-   "sc-amanita_jacksonii",
    "sc-amanita_hemibapha",
-   "sc-amanita_sagittaria",
    "sc-amanita_arenaria",
    "sc-amanita_bisporigera",
    "sc-amanita_virosa",
    "sc-amanita_abrupta",
    "sc-amanita_strobiliformis",
    "sc-amanita_ravenelii",
-   "sc-amanita_rubescens",
-   "sc-amanita_flavoconia",
-   "sc-amanita_thiersii",
-   "sc-amanita_vittadinii",
-   "sc-amanita_porphyria"
+   "sc-amanita_thiersii"
   ]
  },
  "failures": [
@@ -671,76 +628,27 @@
    "provisional": true
   },
   {
-   "case_id": "sc-amanita_muscaria",
+   "case_id": "sc-amanita_cokeri",
    "input": "field",
    "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: bulb_form",
+   "detail": "the reference taxon's own coded value contradicts its section's profile on: annulus_type",
    "provisional": true
   },
   {
-   "case_id": "sc-amanita_muscaria",
+   "case_id": "sc-amanita_cokeri",
    "input": "full",
    "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: bulb_form",
+   "detail": "the reference taxon's own coded value contradicts its section's profile on: annulus_type",
    "provisional": true
   },
   {
-   "case_id": "sc-amanita_muscaria",
-   "input": "field_annulus_masked",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: bulb_form",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_caesarea",
-   "input": "field",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: volva_form, annulus_type",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_caesarea",
-   "input": "full",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: volva_form, annulus_type",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_caesarea",
+   "case_id": "sc-amanita_cokeri",
    "input": "field_base_masked",
    "class": "source data or section profile",
    "detail": "the reference taxon's own coded value contradicts its section's profile on: annulus_type",
    "provisional": true
   },
   {
-   "case_id": "sc-amanita_caesarea",
-   "input": "field_annulus_masked",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: volva_form",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_cokeri",
-   "input": "field",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: pileus_striation, annulus_type",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_cokeri",
-   "input": "full",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: pileus_striation, annulus_type",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_cokeri",
-   "input": "field_base_masked",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: pileus_striation, annulus_type",
-   "provisional": true
-  },
-  {
    "case_id": "sc-amanita_vaginata",
    "input": "field",
    "class": "coverage",
@@ -766,20 +674,6 @@
    "input": "field_annulus_masked",
    "class": "coverage",
    "detail": "no observed character touches the reference section's profile (10 sections tied)",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_pantherina",
-   "input": "field",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: bulb_form, annulus_type",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_pantherina",
-   "input": "field_annulus_masked",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: bulb_form",
    "provisional": true
   },
   {
@@ -846,27 +740,6 @@
    "provisional": true
   },
   {
-   "case_id": "sc-amanita_jacksonii",
-   "input": "field",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: volva_form",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_jacksonii",
-   "input": "full",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: volva_form",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_jacksonii",
-   "input": "field_annulus_masked",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: volva_form",
-   "provisional": true
-  },
-  {
    "case_id": "sc-amanita_hemibapha",
    "input": "field",
    "class": "coverage",
@@ -897,8 +770,8 @@
   {
    "case_id": "sc-amanita_crocea",
    "input": "field_annulus_masked",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: volva_form",
+   "class": "ranking logic",
+   "detail": "reference section not sole first (1 ranked above, 0 tied) while the reference species survives",
    "provisional": true
   },
   {
@@ -910,30 +783,9 @@
   },
   {
    "case_id": "sc-amanita_sagittaria",
-   "input": "field",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: volva_form",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_sagittaria",
-   "input": "full",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: volva_form",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_sagittaria",
    "input": "field_base_masked",
    "class": "ranking logic",
-   "detail": "reference section not sole first (5 ranked above, 0 tied) while the reference species survives",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_sagittaria",
-   "input": "field_annulus_masked",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: volva_form",
+   "detail": "reference section not sole first (1 ranked above, 0 tied) while the reference species survives",
    "provisional": true
   },
   {
@@ -1065,15 +917,15 @@
   {
    "case_id": "sc-amanita_onusta",
    "input": "field_base_masked",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: pileus_striation",
+   "class": "ranking logic",
+   "detail": "reference section not sole first (0 ranked above, 1 tied) while the reference species survives",
    "provisional": true
   },
   {
    "case_id": "sc-amanita_onusta",
    "input": "field_annulus_masked",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: pileus_striation",
+   "class": "ranking logic",
+   "detail": "reference section not sole first (0 ranked above, 1 tied) while the reference species survives",
    "provisional": true
   },
   {
@@ -1107,22 +959,22 @@
   {
    "case_id": "sc-amanita_ravenelii",
    "input": "field",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: annulus_type",
+   "class": "ranking logic",
+   "detail": "reference section not sole first (1 ranked above, 0 tied) while the reference species survives",
    "provisional": true
   },
   {
    "case_id": "sc-amanita_ravenelii",
    "input": "full",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: annulus_type",
+   "class": "ranking logic",
+   "detail": "reference section not sole first (1 ranked above, 0 tied) while the reference species survives",
    "provisional": true
   },
   {
    "case_id": "sc-amanita_ravenelii",
    "input": "field_base_masked",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: annulus_type",
+   "class": "ranking logic",
+   "detail": "reference section not sole first (0 ranked above, 1 tied) while the reference species survives",
    "provisional": true
   },
   {
@@ -1133,73 +985,38 @@
    "provisional": true
   },
   {
-   "case_id": "sc-amanita_rubescens",
-   "input": "field",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: annulus_type",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_rubescens",
-   "input": "full",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: annulus_type",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_rubescens",
-   "input": "field_base_masked",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: annulus_type",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_flavoconia",
-   "input": "field",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: annulus_type",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_flavoconia",
-   "input": "full",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: annulus_type",
-   "provisional": true
-  },
-  {
    "case_id": "sc-amanita_flavoconia",
    "input": "field_base_masked",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: annulus_type",
+   "class": "ranking logic",
+   "detail": "reference section not sole first (0 ranked above, 1 tied) while the reference species survives",
    "provisional": true
   },
   {
    "case_id": "sc-amanita_thiersii",
    "input": "field",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: pileus_striation",
+   "class": "ranking logic",
+   "detail": "reference section not sole first (2 ranked above, 0 tied) while the reference species survives",
    "provisional": true
   },
   {
    "case_id": "sc-amanita_thiersii",
    "input": "full",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: pileus_striation",
+   "class": "ranking logic",
+   "detail": "reference section not sole first (2 ranked above, 0 tied) while the reference species survives",
    "provisional": true
   },
   {
    "case_id": "sc-amanita_thiersii",
    "input": "field_base_masked",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: pileus_striation",
+   "class": "ranking logic",
+   "detail": "reference section not sole first (2 ranked above, 0 tied) while the reference species survives",
    "provisional": true
   },
   {
    "case_id": "sc-amanita_thiersii",
    "input": "field_annulus_masked",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: pileus_striation",
+   "class": "ranking logic",
+   "detail": "reference section not sole first (3 ranked above, 1 tied) while the reference species survives",
    "provisional": true
   },
   {
@@ -1213,42 +1030,28 @@
    "case_id": "sc-amanita_vittadinii",
    "input": "field",
    "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: pileus_striation, annulus_type",
+   "detail": "the reference taxon's own coded value contradicts its section's profile on: annulus_type",
+   "provisional": true
+  },
+  {
+   "case_id": "sc-amanita_vittadinii",
+   "input": "full",
+   "class": "source data or section profile",
+   "detail": "the reference taxon's own coded value contradicts its section's profile on: annulus_type",
    "provisional": true
   },
   {
    "case_id": "sc-amanita_vittadinii",
    "input": "field_base_masked",
    "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: pileus_striation, annulus_type",
+   "detail": "the reference taxon's own coded value contradicts its section's profile on: annulus_type",
    "provisional": true
   },
   {
    "case_id": "sc-amanita_vittadinii",
    "input": "field_annulus_masked",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: pileus_striation",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_porphyria",
-   "input": "field",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: volva_form, annulus_type",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_porphyria",
-   "input": "full",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: spore_shape, volva_form, annulus_type",
-   "provisional": true
-  },
-  {
-   "case_id": "sc-amanita_porphyria",
-   "input": "field_base_masked",
-   "class": "source data or section profile",
-   "detail": "the reference taxon's own coded value contradicts its section's profile on: annulus_type",
+   "class": "ranking logic",
+   "detail": "reference section not sole first (1 ranked above, 0 tied) while the reference species survives",
    "provisional": true
   }
  ],
@@ -1504,13 +1307,11 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 1,
+     "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "bulb_form"
-     ],
-     "top1": false,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
      "top3": true,
      "top3_tie": false,
@@ -1522,28 +1323,21 @@
      "n_inputs": 18,
      "simulated_mask": [],
      "top_sections": [
-      "Amarrendiae",
       "Amanita",
-      "Lepidella"
+      "Amarrendiae",
+      "Validae"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: bulb_form"
-      ]
-     ]
+     "failures": []
     },
     "full": {
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 1,
+     "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "bulb_form"
-     ],
-     "top1": false,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
      "top3": true,
      "top3_tie": false,
@@ -1555,16 +1349,11 @@
      "n_inputs": 28,
      "simulated_mask": [],
      "top_sections": [
-      "Amarrendiae",
       "Amanita",
-      "Lepidella"
+      "Amarrendiae",
+      "Validae"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: bulb_form"
-      ]
-     ]
+     "failures": []
     },
     "field_base_masked": {
      "section_scored": true,
@@ -1591,7 +1380,7 @@
      "top_sections": [
       "Amanita",
       "Amarrendiae",
-      "Amidella"
+      "Caesareae"
      ],
      "failures": []
     },
@@ -1599,13 +1388,11 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 1,
+     "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "bulb_form"
-     ],
-     "top1": false,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
      "top3": true,
      "top3_tie": false,
@@ -1620,19 +1407,14 @@
       "annulus_position"
      ],
      "top_sections": [
-      "Amarrendiae",
       "Amanita",
+      "Amarrendiae",
       "Validae"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: bulb_form"
-      ]
-     ]
+     "failures": []
     }
    },
-   "efficiency": 2
+   "efficiency": 3
   },
   {
    "case_id": "loo-amanita_muscaria",
@@ -1651,15 +1433,15 @@
      "section_scored": false,
      "species_scored": false,
      "oos": true,
-     "n_candidates": 9,
+     "n_candidates": 8,
      "definitive": false,
      "sole_candidate": null,
      "n_inputs": 18,
      "simulated_mask": [],
      "top_sections": [
-      "Amarrendiae",
       "Amanita",
-      "Lepidella"
+      "Amarrendiae",
+      "Validae"
      ],
      "failures": []
     },
@@ -1673,9 +1455,9 @@
      "n_inputs": 28,
      "simulated_mask": [],
      "top_sections": [
-      "Amarrendiae",
       "Amanita",
-      "Lepidella"
+      "Amarrendiae",
+      "Validae"
      ],
      "failures": []
     },
@@ -1694,7 +1476,7 @@
      "top_sections": [
       "Amanita",
       "Amarrendiae",
-      "Amidella"
+      "Caesareae"
      ],
      "failures": []
     },
@@ -1702,7 +1484,7 @@
      "section_scored": false,
      "species_scored": false,
      "oos": true,
-     "n_candidates": 10,
+     "n_candidates": 8,
      "definitive": false,
      "sole_candidate": null,
      "n_inputs": 16,
@@ -1711,8 +1493,8 @@
       "annulus_position"
      ],
      "top_sections": [
-      "Amarrendiae",
       "Amanita",
+      "Amarrendiae",
       "Validae"
      ],
      "failures": []
@@ -1737,16 +1519,13 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 3,
-     "tied": 1,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "volva_form",
-      "annulus_type"
-     ],
-     "top1": false,
+     "better": 0,
+     "tied": 0,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
-     "top3": false,
+     "top3": true,
      "top3_tie": false,
      "retained": true,
      "eliminated": false,
@@ -1756,29 +1535,21 @@
      "n_inputs": 13,
      "simulated_mask": [],
      "top_sections": [
-      "Amanita",
-      "Lepidella",
-      "Amidella"
+      "Caesareae",
+      "Amidella",
+      "Phalloideae"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: volva_form, annulus_type"
-      ]
-     ]
+     "failures": []
     },
     "full": {
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 1,
-     "tied": 1,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "volva_form",
-      "annulus_type"
-     ],
-     "top1": false,
+     "better": 0,
+     "tied": 0,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
      "top3": true,
      "top3_tie": false,
@@ -1790,28 +1561,21 @@
      "n_inputs": 22,
      "simulated_mask": [],
      "top_sections": [
-      "Amanita",
       "Caesareae",
-      "Amarrendiae"
+      "Amanita",
+      "Amidella"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: volva_form, annulus_type"
-      ]
-     ]
+     "failures": []
     },
     "field_base_masked": {
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 2,
+     "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "annulus_type"
-     ],
-     "top1": false,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
      "top3": true,
      "top3_tie": false,
@@ -1825,28 +1589,21 @@
       "volva_form"
      ],
      "top_sections": [
+      "Caesareae",
       "Amanita",
-      "Amidella",
-      "Caesareae"
+      "Amidella"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: annulus_type"
-      ]
-     ]
+     "failures": []
     },
     "field_annulus_masked": {
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 1,
-     "tied": 1,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "volva_form"
-     ],
-     "top1": false,
+     "better": 0,
+     "tied": 0,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
      "top3": true,
      "top3_tie": false,
@@ -1861,19 +1618,14 @@
       "annulus_position"
      ],
      "top_sections": [
-      "Amanita",
       "Caesareae",
-      "Lepidella"
+      "Amidella",
+      "Amanita"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: volva_form"
-      ]
-     ]
+     "failures": []
     }
    },
-   "efficiency": "never"
+   "efficiency": 3
   },
   {
    "case_id": "loo-amanita_caesarea",
@@ -1892,15 +1644,15 @@
      "section_scored": false,
      "species_scored": false,
      "oos": true,
-     "n_candidates": 7,
+     "n_candidates": 6,
      "definitive": false,
      "sole_candidate": null,
      "n_inputs": 13,
      "simulated_mask": [],
      "top_sections": [
-      "Amanita",
-      "Lepidella",
-      "Amidella"
+      "Caesareae",
+      "Amidella",
+      "Phalloideae"
      ],
      "failures": []
     },
@@ -1914,9 +1666,9 @@
      "n_inputs": 22,
      "simulated_mask": [],
      "top_sections": [
-      "Amanita",
       "Caesareae",
-      "Amarrendiae"
+      "Amanita",
+      "Amidella"
      ],
      "failures": []
     },
@@ -1932,9 +1684,9 @@
       "volva_form"
      ],
      "top_sections": [
+      "Caesareae",
       "Amanita",
-      "Amidella",
-      "Caesareae"
+      "Amidella"
      ],
      "failures": []
     },
@@ -1942,7 +1694,7 @@
      "section_scored": false,
      "species_scored": false,
      "oos": true,
-     "n_candidates": 7,
+     "n_candidates": 6,
      "definitive": false,
      "sole_candidate": null,
      "n_inputs": 11,
@@ -1951,9 +1703,9 @@
       "annulus_position"
      ],
      "top_sections": [
-      "Amanita",
       "Caesareae",
-      "Lepidella"
+      "Amidella",
+      "Amanita"
      ],
      "failures": []
     }
@@ -1981,7 +1733,6 @@
      "tied": 1,
      "ref_section_status": "partial",
      "ref_section_conflicts": [
-      "pileus_striation",
       "annulus_type"
      ],
      "top1": false,
@@ -2003,7 +1754,7 @@
      "failures": [
       [
        "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: pileus_striation, annulus_type"
+       "the reference taxon's own coded value contradicts its section's profile on: annulus_type"
       ]
      ]
     },
@@ -2015,7 +1766,6 @@
      "tied": 1,
      "ref_section_status": "partial",
      "ref_section_conflicts": [
-      "pileus_striation",
       "annulus_type"
      ],
      "top1": false,
@@ -2037,7 +1787,7 @@
      "failures": [
       [
        "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: pileus_striation, annulus_type"
+       "the reference taxon's own coded value contradicts its section's profile on: annulus_type"
       ]
      ]
     },
@@ -2045,11 +1795,10 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 4,
+     "better": 3,
      "tied": 1,
-     "ref_section_status": "atypical",
+     "ref_section_status": "partial",
      "ref_section_conflicts": [
-      "pileus_striation",
       "annulus_type"
      ],
      "top1": false,
@@ -2069,12 +1818,12 @@
      "top_sections": [
       "Arenariae",
       "Strobiliformes",
-      "Lepidella"
+      "Validae"
      ],
      "failures": [
       [
        "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: pileus_striation, annulus_type"
+       "the reference taxon's own coded value contradicts its section's profile on: annulus_type"
       ]
      ]
     },
@@ -2084,10 +1833,8 @@
      "oos": false,
      "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "pileus_striation"
-     ],
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": true,
      "top1_tie": false,
      "top3": true,
@@ -2172,7 +1919,7 @@
      "top_sections": [
       "Arenariae",
       "Strobiliformes",
-      "Lepidella"
+      "Validae"
      ],
      "failures": []
     },
@@ -2180,7 +1927,7 @@
      "section_scored": false,
      "species_scored": false,
      "oos": true,
-     "n_candidates": 4,
+     "n_candidates": 5,
      "definitive": false,
      "sole_candidate": null,
      "n_inputs": 17,
@@ -2603,14 +2350,11 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 1,
+     "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "bulb_form",
-      "annulus_type"
-     ],
-     "top1": false,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
      "top3": true,
      "top3_tie": false,
@@ -2622,16 +2366,11 @@
      "n_inputs": 19,
      "simulated_mask": [],
      "top_sections": [
-      "Lepidella",
       "Amanita",
-      "Arenariae"
+      "Validae",
+      "Lepidella"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: bulb_form, annulus_type"
-      ]
-     ]
+     "failures": []
     },
     "full": {
      "section_scored": true,
@@ -2639,11 +2378,8 @@
      "oos": false,
      "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "bulb_form",
-      "annulus_type"
-     ],
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": true,
      "top1_tie": false,
      "top3": true,
@@ -2657,8 +2393,8 @@
      "simulated_mask": [],
      "top_sections": [
       "Amanita",
-      "Lepidella",
-      "Amarrendiae"
+      "Validae",
+      "Lepidella"
      ],
      "failures": []
     },
@@ -2668,10 +2404,8 @@
      "oos": false,
      "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "annulus_type"
-     ],
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": true,
      "top1_tie": false,
      "top3": true,
@@ -2689,7 +2423,7 @@
      "top_sections": [
       "Amanita",
       "Lepidella",
-      "Arenariae"
+      "Validae"
      ],
      "failures": []
     },
@@ -2698,13 +2432,11 @@
      "species_scored": true,
      "oos": false,
      "better": 0,
-     "tied": 1,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "bulb_form"
-     ],
-     "top1": false,
-     "top1_tie": true,
+     "tied": 0,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
+     "top1_tie": false,
      "top3": true,
      "top3_tie": false,
      "retained": true,
@@ -2718,15 +2450,10 @@
      ],
      "top_sections": [
       "Amanita",
-      "Lepidella",
-      "Validae"
+      "Validae",
+      "Lepidella"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: bulb_form"
-      ]
-     ]
+     "failures": []
     }
    },
    "efficiency": 3
@@ -2754,9 +2481,9 @@
      "n_inputs": 19,
      "simulated_mask": [],
      "top_sections": [
-      "Lepidella",
       "Amanita",
-      "Arenariae"
+      "Validae",
+      "Lepidella"
      ],
      "failures": []
     },
@@ -2771,8 +2498,8 @@
      "simulated_mask": [],
      "top_sections": [
       "Amanita",
-      "Lepidella",
-      "Amarrendiae"
+      "Validae",
+      "Lepidella"
      ],
      "failures": []
     },
@@ -2791,7 +2518,7 @@
      "top_sections": [
       "Amanita",
       "Lepidella",
-      "Arenariae"
+      "Validae"
      ],
      "failures": []
     },
@@ -2808,8 +2535,8 @@
      ],
      "top_sections": [
       "Amanita",
-      "Lepidella",
-      "Validae"
+      "Validae",
+      "Lepidella"
      ],
      "failures": []
     }
@@ -3064,14 +2791,14 @@
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 13,
+     "support": 14,
      "conflicts": [],
-     "n_inputs": 13,
+     "n_inputs": 14,
      "simulated_mask": [],
      "top_sections": [
       "Amarrendiae",
       "Amanita",
-      "Amidella"
+      "Strobiliformes"
      ],
      "failures": []
     },
@@ -3090,9 +2817,9 @@
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 19,
+     "support": 20,
      "conflicts": [],
-     "n_inputs": 19,
+     "n_inputs": 20,
      "simulated_mask": [],
      "top_sections": [
       "Amarrendiae",
@@ -3116,9 +2843,9 @@
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 12,
+     "support": 13,
      "conflicts": [],
-     "n_inputs": 12,
+     "n_inputs": 13,
      "simulated_mask": [
       "volva_form"
      ],
@@ -3149,9 +2876,9 @@
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 12,
+     "support": 13,
      "conflicts": [],
-     "n_inputs": 12,
+     "n_inputs": 13,
      "simulated_mask": [
       "annulus_type"
      ],
@@ -3185,12 +2912,12 @@
      "n_candidates": 2,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 13,
+     "n_inputs": 14,
      "simulated_mask": [],
      "top_sections": [
       "Amarrendiae",
       "Amanita",
-      "Amidella"
+      "Strobiliformes"
      ],
      "failures": []
     },
@@ -3201,7 +2928,7 @@
      "n_candidates": 2,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 19,
+     "n_inputs": 20,
      "simulated_mask": [],
      "top_sections": [
       "Amarrendiae",
@@ -3217,7 +2944,7 @@
      "n_candidates": 2,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 12,
+     "n_inputs": 13,
      "simulated_mask": [
       "volva_form"
      ],
@@ -3235,7 +2962,7 @@
      "n_candidates": 2,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 12,
+     "n_inputs": 13,
      "simulated_mask": [
       "annulus_type"
      ],
@@ -3284,7 +3011,7 @@
      "top_sections": [
       "Amanita",
       "Amarrendiae",
-      "Strobiliformes"
+      "Validae"
      ],
      "failures": [
       [
@@ -3315,7 +3042,7 @@
      "top_sections": [
       "Amanita",
       "Amarrendiae",
-      "Roanokenses"
+      "Validae"
      ],
      "failures": [
       [
@@ -3419,7 +3146,7 @@
      "top_sections": [
       "Amanita",
       "Amarrendiae",
-      "Strobiliformes"
+      "Validae"
      ],
      "failures": []
     },
@@ -3435,7 +3162,7 @@
      "top_sections": [
       "Amanita",
       "Amarrendiae",
-      "Roanokenses"
+      "Validae"
      ],
      "failures": []
     },
@@ -3496,13 +3223,11 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 1,
-     "tied": 1,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "volva_form"
-     ],
-     "top1": false,
+     "better": 0,
+     "tied": 0,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
      "top3": true,
      "top3_tie": false,
@@ -3514,28 +3239,21 @@
      "n_inputs": 18,
      "simulated_mask": [],
      "top_sections": [
-      "Amanita",
       "Caesareae",
-      "Validae"
+      "Amanita",
+      "Phalloideae"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: volva_form"
-      ]
-     ]
+     "failures": []
     },
     "full": {
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 1,
+     "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "volva_form"
-     ],
-     "top1": false,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
      "top3": true,
      "top3_tie": false,
@@ -3547,16 +3265,11 @@
      "n_inputs": 25,
      "simulated_mask": [],
      "top_sections": [
-      "Amanita",
       "Caesareae",
-      "Validae"
+      "Amanita",
+      "Vaginatae"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: volva_form"
-      ]
-     ]
+     "failures": []
     },
     "field_base_masked": {
      "section_scored": true,
@@ -3590,13 +3303,11 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 1,
-     "tied": 1,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "volva_form"
-     ],
-     "top1": false,
+     "better": 0,
+     "tied": 0,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
      "top3": true,
      "top3_tie": false,
@@ -3611,19 +3322,14 @@
       "annulus_position"
      ],
      "top_sections": [
-      "Amanita",
       "Caesareae",
-      "Validae"
+      "Vaginatae",
+      "Amanita"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: volva_form"
-      ]
-     ]
+     "failures": []
     }
    },
-   "efficiency": "never"
+   "efficiency": 3
   },
   {
    "case_id": "loo-amanita_jacksonii",
@@ -3648,9 +3354,9 @@
      "n_inputs": 18,
      "simulated_mask": [],
      "top_sections": [
-      "Amanita",
       "Caesareae",
-      "Validae"
+      "Amanita",
+      "Phalloideae"
      ],
      "failures": []
     },
@@ -3664,9 +3370,9 @@
      "n_inputs": 25,
      "simulated_mask": [],
      "top_sections": [
-      "Amanita",
       "Caesareae",
-      "Validae"
+      "Amanita",
+      "Vaginatae"
      ],
      "failures": []
     },
@@ -3692,7 +3398,7 @@
      "section_scored": false,
      "species_scored": false,
      "oos": true,
-     "n_candidates": 5,
+     "n_candidates": 4,
      "definitive": false,
      "sole_candidate": null,
      "n_inputs": 16,
@@ -3701,9 +3407,9 @@
       "annulus_position"
      ],
      "top_sections": [
-      "Amanita",
       "Caesareae",
-      "Validae"
+      "Vaginatae",
+      "Amanita"
      ],
      "failures": []
     }
@@ -3949,10 +3655,8 @@
      "oos": false,
      "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "volva_form"
-     ],
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": true,
      "top1_tie": false,
      "top3": true,
@@ -3967,7 +3671,7 @@
      "top_sections": [
       "Vaginatae",
       "Caesareae",
-      "Amarrendiae"
+      "Phalloideae"
      ],
      "failures": []
     },
@@ -3977,10 +3681,8 @@
      "oos": false,
      "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "volva_form"
-     ],
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": true,
      "top1_tie": false,
      "top3": true,
@@ -4033,10 +3735,8 @@
      "oos": false,
      "better": 1,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "volva_form"
-     ],
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": false,
      "top1_tie": false,
      "top3": true,
@@ -4057,13 +3757,13 @@
      ],
      "failures": [
       [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: volva_form"
+       "ranking logic",
+       "reference section not sole first (1 ranked above, 0 tied) while the reference species survives"
       ]
      ]
     }
    },
-   "efficiency": 17
+   "efficiency": 2
   },
   {
    "case_id": "loo-amanita_crocea",
@@ -4090,7 +3790,7 @@
      "top_sections": [
       "Vaginatae",
       "Caesareae",
-      "Amarrendiae"
+      "Phalloideae"
      ],
      "failures": []
     },
@@ -4381,10 +4081,8 @@
      "oos": false,
      "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "volva_form"
-     ],
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": true,
      "top1_tie": false,
      "top3": true,
@@ -4392,14 +4090,14 @@
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 17,
+     "support": 18,
      "conflicts": [],
-     "n_inputs": 17,
+     "n_inputs": 18,
      "simulated_mask": [],
      "top_sections": [
       "Amidella",
-      "Roanokenses",
-      "Amanita"
+      "Vaginatae",
+      "Caesareae"
      ],
      "failures": []
     },
@@ -4409,10 +4107,8 @@
      "oos": false,
      "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "volva_form"
-     ],
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": true,
      "top1_tie": false,
      "top3": true,
@@ -4420,14 +4116,14 @@
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 27,
+     "support": 28,
      "conflicts": [],
-     "n_inputs": 27,
+     "n_inputs": 28,
      "simulated_mask": [],
      "top_sections": [
       "Amidella",
-      "Roanokenses",
-      "Lepidella"
+      "Lepidella",
+      "Vaginatae"
      ],
      "failures": []
     },
@@ -4450,7 +4146,8 @@
      "conflicts": [],
      "n_inputs": 16,
      "simulated_mask": [
-      "volva_form"
+      "volva_form",
+      "bulb_form"
      ],
      "top_sections": [
       "Amidella",
@@ -4465,10 +4162,8 @@
      "oos": false,
      "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "volva_form"
-     ],
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": true,
      "top1_tie": false,
      "top3": true,
@@ -4476,21 +4171,21 @@
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 16,
+     "support": 17,
      "conflicts": [],
-     "n_inputs": 16,
+     "n_inputs": 17,
      "simulated_mask": [
       "annulus_type"
      ],
      "top_sections": [
       "Amidella",
-      "Amanita",
-      "Lepidella"
+      "Caesareae",
+      "Phalloideae"
      ],
      "failures": []
     }
    },
-   "efficiency": 16
+   "efficiency": 3
   },
   {
    "case_id": "loo-amanita_pseudovolvata",
@@ -4512,12 +4207,12 @@
      "n_candidates": 5,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 17,
+     "n_inputs": 18,
      "simulated_mask": [],
      "top_sections": [
       "Amidella",
-      "Roanokenses",
-      "Amanita"
+      "Vaginatae",
+      "Caesareae"
      ],
      "failures": []
     },
@@ -4528,12 +4223,12 @@
      "n_candidates": 2,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 27,
+     "n_inputs": 28,
      "simulated_mask": [],
      "top_sections": [
       "Amidella",
-      "Roanokenses",
-      "Lepidella"
+      "Lepidella",
+      "Vaginatae"
      ],
      "failures": []
     },
@@ -4546,7 +4241,8 @@
      "sole_candidate": null,
      "n_inputs": 16,
      "simulated_mask": [
-      "volva_form"
+      "volva_form",
+      "bulb_form"
      ],
      "top_sections": [
       "Amidella",
@@ -4562,14 +4258,14 @@
      "n_candidates": 5,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 16,
+     "n_inputs": 17,
      "simulated_mask": [
       "annulus_type"
      ],
      "top_sections": [
       "Amidella",
-      "Amanita",
-      "Lepidella"
+      "Caesareae",
+      "Phalloideae"
      ],
      "failures": []
     }
@@ -4593,98 +4289,84 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 5,
+     "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "volva_form"
-     ],
-     "top1": false,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
-     "top3": false,
+     "top3": true,
      "top3_tie": false,
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 14,
+     "support": 16,
      "conflicts": [],
-     "n_inputs": 14,
+     "n_inputs": 16,
      "simulated_mask": [],
      "top_sections": [
-      "Strobiliformes",
-      "Lepidella",
+      "Amidella",
+      "Roanokenses",
       "Phalloideae"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: volva_form"
-      ]
-     ]
+     "failures": []
     },
     "full": {
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 2,
-     "tied": 1,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "volva_form"
-     ],
-     "top1": false,
+     "better": 0,
+     "tied": 0,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
-     "top3": false,
-     "top3_tie": true,
+     "top3": true,
+     "top3_tie": false,
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 25,
+     "support": 27,
      "conflicts": [],
-     "n_inputs": 25,
+     "n_inputs": 27,
      "simulated_mask": [],
      "top_sections": [
-      "Strobiliformes",
-      "Lepidella",
-      "Amidella"
+      "Amidella",
+      "Roanokenses",
+      "Phalloideae"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: volva_form"
-      ]
-     ]
+     "failures": []
     },
     "field_base_masked": {
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 5,
+     "better": 1,
      "tied": 0,
      "ref_section_status": "fits",
      "ref_section_conflicts": [],
      "top1": false,
      "top1_tie": false,
-     "top3": false,
+     "top3": true,
      "top3_tie": false,
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 13,
+     "support": 15,
      "conflicts": [],
-     "n_inputs": 13,
+     "n_inputs": 15,
      "simulated_mask": [
       "volva_form"
      ],
      "top_sections": [
-      "Strobiliformes",
-      "Phalloideae",
-      "Lepidella"
+      "Roanokenses",
+      "Amidella",
+      "Strobiliformes"
      ],
      "failures": [
       [
        "ranking logic",
-       "reference section not sole first (5 ranked above, 0 tied) while the reference species survives"
+       "reference section not sole first (1 ranked above, 0 tied) while the reference species survives"
       ]
      ]
     },
@@ -4692,37 +4374,32 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 5,
+     "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "volva_form"
-     ],
-     "top1": false,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
-     "top3": false,
+     "top3": true,
      "top3_tie": false,
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 14,
+     "support": 15,
      "conflicts": [],
-     "n_inputs": 14,
-     "simulated_mask": [],
-     "top_sections": [
-      "Strobiliformes",
-      "Lepidella",
-      "Phalloideae"
+     "n_inputs": 15,
+     "simulated_mask": [
+      "annulus_type"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: volva_form"
-      ]
-     ]
+     "top_sections": [
+      "Amidella",
+      "Phalloideae",
+      "Strobiliformes"
+     ],
+     "failures": []
     }
    },
-   "efficiency": "never"
+   "efficiency": 3
   },
   {
    "case_id": "loo-amanita_sagittaria",
@@ -4744,11 +4421,11 @@
      "n_candidates": 4,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 14,
+     "n_inputs": 16,
      "simulated_mask": [],
      "top_sections": [
-      "Strobiliformes",
-      "Lepidella",
+      "Amidella",
+      "Roanokenses",
       "Phalloideae"
      ],
      "failures": []
@@ -4760,12 +4437,12 @@
      "n_candidates": 1,
      "definitive": true,
      "sole_candidate": "amanita_vaginata",
-     "n_inputs": 25,
+     "n_inputs": 27,
      "simulated_mask": [],
      "top_sections": [
-      "Strobiliformes",
-      "Lepidella",
-      "Amidella"
+      "Amidella",
+      "Roanokenses",
+      "Phalloideae"
      ],
      "failures": [
       [
@@ -4781,14 +4458,14 @@
      "n_candidates": 4,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 13,
+     "n_inputs": 15,
      "simulated_mask": [
       "volva_form"
      ],
      "top_sections": [
-      "Strobiliformes",
-      "Phalloideae",
-      "Lepidella"
+      "Roanokenses",
+      "Amidella",
+      "Strobiliformes"
      ],
      "failures": []
     },
@@ -4799,12 +4476,14 @@
      "n_candidates": 4,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 14,
-     "simulated_mask": [],
+     "n_inputs": 15,
+     "simulated_mask": [
+      "annulus_type"
+     ],
      "top_sections": [
-      "Strobiliformes",
-      "Lepidella",
-      "Phalloideae"
+      "Amidella",
+      "Phalloideae",
+      "Strobiliformes"
      ],
      "failures": []
     }
@@ -5496,7 +5175,7 @@
      "species_scored": true,
      "oos": false,
      "better": 2,
-     "tied": 1,
+     "tied": 2,
      "ref_section_status": "partial",
      "ref_section_conflicts": [
       "annulus_type"
@@ -5515,7 +5194,7 @@
      "top_sections": [
       "Validae",
       "Arenariae",
-      "Roanokenses"
+      "Amanita"
      ],
      "failures": [
       [
@@ -5655,7 +5334,7 @@
      "top_sections": [
       "Validae",
       "Arenariae",
-      "Strobiliformes"
+      "Amanita"
      ],
      "failures": []
     },
@@ -5735,10 +5414,8 @@
      "oos": false,
      "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "pileus_striation"
-     ],
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": true,
      "top1_tie": false,
      "top3": true,
@@ -5763,10 +5440,8 @@
      "oos": false,
      "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "pileus_striation"
-     ],
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": true,
      "top1_tie": false,
      "top3": true,
@@ -5790,11 +5465,9 @@
      "species_scored": true,
      "oos": false,
      "better": 0,
-     "tied": 2,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "pileus_striation"
-     ],
+     "tied": 1,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": false,
      "top1_tie": true,
      "top3": true,
@@ -5809,14 +5482,14 @@
       "bulb_form"
      ],
      "top_sections": [
-      "Lepidella",
       "Roanokenses",
-      "Strobiliformes"
+      "Strobiliformes",
+      "Lepidella"
      ],
      "failures": [
       [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: pileus_striation"
+       "ranking logic",
+       "reference section not sole first (0 ranked above, 1 tied) while the reference species survives"
       ]
      ]
     },
@@ -5826,10 +5499,8 @@
      "oos": false,
      "better": 0,
      "tied": 1,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "pileus_striation"
-     ],
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": false,
      "top1_tie": true,
      "top3": true,
@@ -5851,8 +5522,8 @@
      ],
      "failures": [
       [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: pileus_striation"
+       "ranking logic",
+       "reference section not sole first (0 ranked above, 1 tied) while the reference species survives"
       ]
      ]
     }
@@ -5916,9 +5587,9 @@
       "bulb_form"
      ],
      "top_sections": [
-      "Lepidella",
       "Strobiliformes",
-      "Roanokenses"
+      "Roanokenses",
+      "Lepidella"
      ],
      "failures": []
     },
@@ -5935,8 +5606,8 @@
       "annulus_position"
      ],
      "top_sections": [
-      "Strobiliformes",
       "Roanokenses",
+      "Strobiliformes",
       "Lepidella"
      ],
      "failures": []
@@ -6181,32 +5852,30 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 2,
-     "tied": 1,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "annulus_type"
-     ],
+     "better": 1,
+     "tied": 0,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": false,
      "top1_tie": false,
-     "top3": false,
-     "top3_tie": true,
+     "top3": true,
+     "top3_tie": false,
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 18,
+     "support": 19,
      "conflicts": [],
-     "n_inputs": 18,
+     "n_inputs": 19,
      "simulated_mask": [],
      "top_sections": [
-      "Lepidella",
-      "Arenariae",
-      "Strobiliformes"
+      "Roanokenses",
+      "Strobiliformes",
+      "Lepidella"
      ],
      "failures": [
       [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: annulus_type"
+       "ranking logic",
+       "reference section not sole first (1 ranked above, 0 tied) while the reference species survives"
       ]
      ]
     },
@@ -6214,32 +5883,30 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 2,
-     "tied": 2,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "annulus_type"
-     ],
+     "better": 1,
+     "tied": 0,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": false,
      "top1_tie": false,
-     "top3": false,
-     "top3_tie": true,
+     "top3": true,
+     "top3_tie": false,
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 24,
+     "support": 25,
      "conflicts": [],
-     "n_inputs": 24,
+     "n_inputs": 25,
      "simulated_mask": [],
      "top_sections": [
-      "Lepidella",
-      "Arenariae",
-      "Strobiliformes"
+      "Roanokenses",
+      "Strobiliformes",
+      "Lepidella"
      ],
      "failures": [
       [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: annulus_type"
+       "ranking logic",
+       "reference section not sole first (1 ranked above, 0 tied) while the reference species survives"
       ]
      ]
     },
@@ -6247,35 +5914,33 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 3,
-     "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "annulus_type"
-     ],
+     "better": 0,
+     "tied": 1,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": false,
-     "top1_tie": false,
-     "top3": false,
+     "top1_tie": true,
+     "top3": true,
      "top3_tie": false,
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 16,
+     "support": 17,
      "conflicts": [],
-     "n_inputs": 16,
+     "n_inputs": 17,
      "simulated_mask": [
       "volva_form",
       "bulb_form"
      ],
      "top_sections": [
-      "Validae",
-      "Lepidella",
-      "Arenariae"
+      "Strobiliformes",
+      "Roanokenses",
+      "Lepidella"
      ],
      "failures": [
       [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: annulus_type"
+       "ranking logic",
+       "reference section not sole first (0 ranked above, 1 tied) while the reference species survives"
       ]
      ]
     },
@@ -6294,9 +5959,9 @@
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 17,
+     "support": 18,
      "conflicts": [],
-     "n_inputs": 17,
+     "n_inputs": 18,
      "simulated_mask": [
       "annulus_type"
      ],
@@ -6335,12 +6000,12 @@
      "n_candidates": 4,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 18,
+     "n_inputs": 19,
      "simulated_mask": [],
      "top_sections": [
-      "Lepidella",
-      "Arenariae",
-      "Strobiliformes"
+      "Roanokenses",
+      "Strobiliformes",
+      "Lepidella"
      ],
      "failures": []
     },
@@ -6351,12 +6016,12 @@
      "n_candidates": 2,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 24,
+     "n_inputs": 25,
      "simulated_mask": [],
      "top_sections": [
-      "Lepidella",
-      "Arenariae",
-      "Strobiliformes"
+      "Roanokenses",
+      "Strobiliformes",
+      "Lepidella"
      ],
      "failures": []
     },
@@ -6367,15 +6032,15 @@
      "n_candidates": 4,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 16,
+     "n_inputs": 17,
      "simulated_mask": [
       "volva_form",
       "bulb_form"
      ],
      "top_sections": [
-      "Validae",
-      "Lepidella",
-      "Arenariae"
+      "Strobiliformes",
+      "Roanokenses",
+      "Lepidella"
      ],
      "failures": []
     },
@@ -6386,7 +6051,7 @@
      "n_candidates": 4,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 17,
+     "n_inputs": 18,
      "simulated_mask": [
       "annulus_type"
      ],
@@ -6417,13 +6082,11 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 1,
+     "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "annulus_type"
-     ],
-     "top1": false,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
      "top3": true,
      "top3_tie": false,
@@ -6435,29 +6098,22 @@
      "n_inputs": 18,
      "simulated_mask": [],
      "top_sections": [
-      "Roanokenses",
       "Validae",
-      "Strobiliformes"
+      "Lepidella",
+      "Phalloideae"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: annulus_type"
-      ]
-     ]
+     "failures": []
     },
     "full": {
      "section_scored": true,
      "species_scored": true,
      "oos": false,
      "better": 0,
-     "tied": 1,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "annulus_type"
-     ],
-     "top1": false,
-     "top1_tie": true,
+     "tied": 0,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
+     "top1_tie": false,
      "top3": true,
      "top3_tie": false,
      "retained": true,
@@ -6469,29 +6125,22 @@
      "simulated_mask": [],
      "top_sections": [
       "Validae",
-      "Roanokenses",
-      "Strobiliformes"
+      "Amidella",
+      "Lepidella"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: annulus_type"
-      ]
-     ]
+     "failures": []
     },
     "field_base_masked": {
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 3,
+     "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "annulus_type"
-     ],
-     "top1": false,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
-     "top3": false,
+     "top3": true,
      "top3_tie": false,
      "retained": true,
      "eliminated": false,
@@ -6504,16 +6153,11 @@
       "bulb_form"
      ],
      "top_sections": [
+      "Validae",
       "Amidella",
-      "Lepidella",
-      "Roanokenses"
+      "Phalloideae"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: annulus_type"
-      ]
-     ]
+     "failures": []
     },
     "field_annulus_masked": {
      "section_scored": true,
@@ -6545,7 +6189,7 @@
      "failures": []
     }
    },
-   "efficiency": "never"
+   "efficiency": 2
   },
   {
    "case_id": "loo-amanita_rubescens",
@@ -6570,9 +6214,9 @@
      "n_inputs": 18,
      "simulated_mask": [],
      "top_sections": [
-      "Roanokenses",
       "Validae",
-      "Strobiliformes"
+      "Lepidella",
+      "Phalloideae"
      ],
      "failures": []
     },
@@ -6586,9 +6230,9 @@
      "n_inputs": 28,
      "simulated_mask": [],
      "top_sections": [
-      "Roanokenses",
       "Validae",
-      "Strobiliformes"
+      "Amidella",
+      "Lepidella"
      ],
      "failures": []
     },
@@ -6605,9 +6249,9 @@
       "bulb_form"
      ],
      "top_sections": [
+      "Validae",
       "Amidella",
-      "Lepidella",
-      "Roanokenses"
+      "Phalloideae"
      ],
      "failures": []
     },
@@ -6650,13 +6294,11 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 1,
+     "better": 0,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "annulus_type"
-     ],
-     "top1": false,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
      "top3": true,
      "top3_tie": false,
@@ -6668,29 +6310,22 @@
      "n_inputs": 19,
      "simulated_mask": [],
      "top_sections": [
-      "Roanokenses",
       "Validae",
-      "Strobiliformes"
+      "Phalloideae",
+      "Amanita"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: annulus_type"
-      ]
-     ]
+     "failures": []
     },
     "full": {
      "section_scored": true,
      "species_scored": true,
      "oos": false,
      "better": 0,
-     "tied": 1,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "annulus_type"
-     ],
-     "top1": false,
-     "top1_tie": true,
+     "tied": 0,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
+     "top1_tie": false,
      "top3": true,
      "top3_tie": false,
      "retained": true,
@@ -6702,30 +6337,23 @@
      "simulated_mask": [],
      "top_sections": [
       "Validae",
-      "Roanokenses",
-      "Strobiliformes"
+      "Phalloideae",
+      "Roanokenses"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: annulus_type"
-      ]
-     ]
+     "failures": []
     },
     "field_base_masked": {
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 1,
-     "tied": 2,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "annulus_type"
-     ],
+     "better": 0,
+     "tied": 1,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": false,
-     "top1_tie": false,
-     "top3": false,
-     "top3_tie": true,
+     "top1_tie": true,
+     "top3": true,
+     "top3_tie": false,
      "retained": true,
      "eliminated": false,
      "zero_support": false,
@@ -6737,14 +6365,14 @@
       "bulb_form"
      ],
      "top_sections": [
-      "Roanokenses",
-      "Amanita",
-      "Phalloideae"
+      "Phalloideae",
+      "Validae",
+      "Amanita"
      ],
      "failures": [
       [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: annulus_type"
+       "ranking logic",
+       "reference section not sole first (0 ranked above, 1 tied) while the reference species survives"
       ]
      ]
     },
@@ -6778,7 +6406,7 @@
      "failures": []
     }
    },
-   "efficiency": "never"
+   "efficiency": 2
   },
   {
    "case_id": "loo-amanita_flavoconia",
@@ -6803,9 +6431,9 @@
      "n_inputs": 19,
      "simulated_mask": [],
      "top_sections": [
-      "Roanokenses",
       "Validae",
-      "Strobiliformes"
+      "Phalloideae",
+      "Amanita"
      ],
      "failures": []
     },
@@ -6819,9 +6447,9 @@
      "n_inputs": 23,
      "simulated_mask": [],
      "top_sections": [
-      "Roanokenses",
       "Validae",
-      "Strobiliformes"
+      "Phalloideae",
+      "Roanokenses"
      ],
      "failures": []
     },
@@ -6838,9 +6466,9 @@
       "bulb_form"
      ],
      "top_sections": [
-      "Roanokenses",
-      "Amanita",
-      "Phalloideae"
+      "Phalloideae",
+      "Validae",
+      "Amanita"
      ],
      "failures": []
     },
@@ -6883,15 +6511,13 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 3,
+     "better": 2,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "pileus_striation"
-     ],
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": false,
      "top1_tie": false,
-     "top3": false,
+     "top3": true,
      "top3_tie": false,
      "retained": true,
      "eliminated": false,
@@ -6903,12 +6529,12 @@
      "top_sections": [
       "Roanokenses",
       "Strobiliformes",
-      "Amanita"
+      "Lepidella"
      ],
      "failures": [
       [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: pileus_striation"
+       "ranking logic",
+       "reference section not sole first (2 ranked above, 0 tied) while the reference species survives"
       ]
      ]
     },
@@ -6918,10 +6544,8 @@
      "oos": false,
      "better": 2,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "pileus_striation"
-     ],
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": false,
      "top1_tie": false,
      "top3": true,
@@ -6940,8 +6564,8 @@
      ],
      "failures": [
       [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: pileus_striation"
+       "ranking logic",
+       "reference section not sole first (2 ranked above, 0 tied) while the reference species survives"
       ]
      ]
     },
@@ -6949,15 +6573,13 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 3,
-     "tied": 1,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "pileus_striation"
-     ],
+     "better": 2,
+     "tied": 0,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": false,
      "top1_tie": false,
-     "top3": false,
+     "top3": true,
      "top3_tie": false,
      "retained": true,
      "eliminated": false,
@@ -6971,12 +6593,12 @@
      "top_sections": [
       "Roanokenses",
       "Strobiliformes",
-      "Caesareae"
+      "Lepidella"
      ],
      "failures": [
       [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: pileus_striation"
+       "ranking logic",
+       "reference section not sole first (2 ranked above, 0 tied) while the reference species survives"
       ]
      ]
     },
@@ -6984,16 +6606,14 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 2,
-     "tied": 4,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "pileus_striation"
-     ],
+     "better": 3,
+     "tied": 1,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": false,
      "top1_tie": false,
      "top3": false,
-     "top3_tie": true,
+     "top3_tie": false,
      "retained": true,
      "eliminated": false,
      "zero_support": false,
@@ -7005,14 +6625,14 @@
       "annulus_position"
      ],
      "top_sections": [
+      "Validae",
       "Roanokenses",
-      "Strobiliformes",
-      "Amanita"
+      "Strobiliformes"
      ],
      "failures": [
       [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: pileus_striation"
+       "ranking logic",
+       "reference section not sole first (3 ranked above, 1 tied) while the reference species survives"
       ]
      ]
     }
@@ -7044,7 +6664,7 @@
      "top_sections": [
       "Roanokenses",
       "Strobiliformes",
-      "Amanita"
+      "Lepidella"
      ],
      "failures": []
     },
@@ -7083,7 +6703,7 @@
      "top_sections": [
       "Roanokenses",
       "Strobiliformes",
-      "Caesareae"
+      "Lepidella"
      ],
      "failures": []
     },
@@ -7100,9 +6720,9 @@
       "annulus_position"
      ],
      "top_sections": [
+      "Validae",
       "Roanokenses",
-      "Strobiliformes",
-      "Amanita"
+      "Strobiliformes"
      ],
      "failures": []
     }
@@ -7130,7 +6750,6 @@
      "tied": 1,
      "ref_section_status": "partial",
      "ref_section_conflicts": [
-      "pileus_striation",
       "annulus_type"
      ],
      "top1": false,
@@ -7140,19 +6759,19 @@
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 16,
+     "support": 17,
      "conflicts": [],
-     "n_inputs": 16,
+     "n_inputs": 17,
      "simulated_mask": [],
      "top_sections": [
+      "Phalloideae",
       "Lepidella",
-      "Vaginatae",
       "Strobiliformes"
      ],
      "failures": [
       [
        "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: pileus_striation, annulus_type"
+       "the reference taxon's own coded value contradicts its section's profile on: annulus_type"
       ]
      ]
     },
@@ -7160,40 +6779,43 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 0,
+     "better": 1,
      "tied": 0,
      "ref_section_status": "partial",
      "ref_section_conflicts": [
-      "pileus_striation",
       "annulus_type"
      ],
-     "top1": true,
+     "top1": false,
      "top1_tie": false,
      "top3": true,
      "top3_tie": false,
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 23,
+     "support": 24,
      "conflicts": [],
-     "n_inputs": 23,
+     "n_inputs": 24,
      "simulated_mask": [],
      "top_sections": [
+      "Phalloideae",
       "Lepidella",
-      "Strobiliformes",
-      "Phalloideae"
+      "Strobiliformes"
      ],
-     "failures": []
+     "failures": [
+      [
+       "source data or section profile",
+       "the reference taxon's own coded value contradicts its section's profile on: annulus_type"
+      ]
+     ]
     },
     "field_base_masked": {
      "section_scored": true,
      "species_scored": true,
      "oos": false,
      "better": 0,
-     "tied": 1,
+     "tied": 2,
      "ref_section_status": "partial",
      "ref_section_conflicts": [
-      "pileus_striation",
       "annulus_type"
      ],
      "top1": false,
@@ -7206,16 +6828,18 @@
      "support": 16,
      "conflicts": [],
      "n_inputs": 16,
-     "simulated_mask": [],
+     "simulated_mask": [
+      "bulb_form"
+     ],
      "top_sections": [
+      "Phalloideae",
       "Lepidella",
-      "Vaginatae",
       "Strobiliformes"
      ],
      "failures": [
       [
        "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: pileus_striation, annulus_type"
+       "the reference taxon's own coded value contradicts its section's profile on: annulus_type"
       ]
      ]
     },
@@ -7225,10 +6849,8 @@
      "oos": false,
      "better": 1,
      "tied": 0,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "pileus_striation"
-     ],
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
      "top1": false,
      "top1_tie": false,
      "top3": true,
@@ -7236,26 +6858,26 @@
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 15,
+     "support": 16,
      "conflicts": [],
-     "n_inputs": 15,
+     "n_inputs": 16,
      "simulated_mask": [
       "annulus_type"
      ],
      "top_sections": [
-      "Vaginatae",
+      "Phalloideae",
       "Lepidella",
       "Strobiliformes"
      ],
      "failures": [
       [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: pileus_striation"
+       "ranking logic",
+       "reference section not sole first (1 ranked above, 0 tied) while the reference species survives"
       ]
      ]
     }
    },
-   "efficiency": "never"
+   "efficiency": 15
   },
   {
    "case_id": "loo-amanita_vittadinii",
@@ -7277,10 +6899,10 @@
      "n_candidates": 6,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 16,
+     "n_inputs": 17,
      "simulated_mask": [],
      "top_sections": [
-      "Vaginatae",
+      "Phalloideae",
       "Lepidella",
       "Strobiliformes"
      ],
@@ -7293,12 +6915,12 @@
      "n_candidates": 4,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 23,
+     "n_inputs": 24,
      "simulated_mask": [],
      "top_sections": [
+      "Phalloideae",
       "Lepidella",
-      "Strobiliformes",
-      "Phalloideae"
+      "Strobiliformes"
      ],
      "failures": []
     },
@@ -7310,11 +6932,13 @@
      "definitive": false,
      "sole_candidate": null,
      "n_inputs": 16,
-     "simulated_mask": [],
+     "simulated_mask": [
+      "bulb_form"
+     ],
      "top_sections": [
-      "Vaginatae",
-      "Lepidella",
-      "Strobiliformes"
+      "Phalloideae",
+      "Strobiliformes",
+      "Lepidella"
      ],
      "failures": []
     },
@@ -7322,15 +6946,15 @@
      "section_scored": false,
      "species_scored": false,
      "oos": true,
-     "n_candidates": 7,
+     "n_candidates": 6,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 15,
+     "n_inputs": 16,
      "simulated_mask": [
       "annulus_type"
      ],
      "top_sections": [
-      "Vaginatae",
+      "Phalloideae",
       "Lepidella",
       "Strobiliformes"
      ],
@@ -7359,14 +6983,14 @@
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 15,
+     "support": 16,
      "conflicts": [],
-     "n_inputs": 15,
+     "n_inputs": 16,
      "simulated_mask": [],
      "top_sections": [
-      "Roanokenses",
-      "Strobiliformes",
-      "Validae"
+      "Phalloideae",
+      "Amidella",
+      "Strobiliformes"
      ],
      "failures": []
     },
@@ -7377,14 +7001,14 @@
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 22,
+     "support": 23,
      "conflicts": [],
-     "n_inputs": 22,
+     "n_inputs": 23,
      "simulated_mask": [],
      "top_sections": [
       "Amanita",
       "Amarrendiae",
-      "Roanokenses"
+      "Vaginatae"
      ],
      "failures": []
     },
@@ -7398,7 +7022,9 @@
      "support": 15,
      "conflicts": [],
      "n_inputs": 15,
-     "simulated_mask": [],
+     "simulated_mask": [
+      "bulb_form"
+     ],
      "top_sections": [
       "Roanokenses",
       "Strobiliformes",
@@ -7413,17 +7039,17 @@
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 13,
+     "support": 14,
      "conflicts": [],
-     "n_inputs": 13,
+     "n_inputs": 14,
      "simulated_mask": [
       "annulus_type",
       "annulus_position"
      ],
      "top_sections": [
-      "Validae",
       "Phalloideae",
-      "Strobiliformes"
+      "Validae",
+      "Amidella"
      ],
      "failures": []
     }
@@ -7450,12 +7076,12 @@
      "n_candidates": 4,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 15,
+     "n_inputs": 16,
      "simulated_mask": [],
      "top_sections": [
-      "Roanokenses",
-      "Strobiliformes",
-      "Validae"
+      "Phalloideae",
+      "Amidella",
+      "Strobiliformes"
      ],
      "failures": []
     },
@@ -7466,12 +7092,12 @@
      "n_candidates": 2,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 22,
+     "n_inputs": 23,
      "simulated_mask": [],
      "top_sections": [
       "Amanita",
       "Amarrendiae",
-      "Roanokenses"
+      "Vaginatae"
      ],
      "failures": []
     },
@@ -7483,7 +7109,9 @@
      "definitive": false,
      "sole_candidate": null,
      "n_inputs": 15,
-     "simulated_mask": [],
+     "simulated_mask": [
+      "bulb_form"
+     ],
      "top_sections": [
       "Roanokenses",
       "Strobiliformes",
@@ -7498,15 +7126,15 @@
      "n_candidates": 4,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 13,
+     "n_inputs": 14,
      "simulated_mask": [
       "annulus_type",
       "annulus_position"
      ],
      "top_sections": [
-      "Validae",
       "Phalloideae",
-      "Strobiliformes"
+      "Validae",
+      "Amidella"
      ],
      "failures": []
     }
@@ -7533,14 +7161,14 @@
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 12,
+     "support": 11,
      "conflicts": [],
-     "n_inputs": 12,
+     "n_inputs": 11,
      "simulated_mask": [],
      "top_sections": [
+      "Caesareae",
       "Amanita",
-      "Amarrendiae",
-      "Caesareae"
+      "Amidella"
      ],
      "failures": []
     },
@@ -7551,14 +7179,14 @@
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 17,
+     "support": 16,
      "conflicts": [],
-     "n_inputs": 17,
+     "n_inputs": 16,
      "simulated_mask": [],
      "top_sections": [
+      "Caesareae",
       "Amanita",
-      "Amarrendiae",
-      "Caesareae"
+      "Amarrendiae"
      ],
      "failures": []
     },
@@ -7572,9 +7200,7 @@
      "support": 11,
      "conflicts": [],
      "n_inputs": 11,
-     "simulated_mask": [
-      "volva_form"
-     ],
+     "simulated_mask": [],
      "top_sections": [
       "Caesareae",
       "Amanita",
@@ -7589,16 +7215,16 @@
      "retained": true,
      "eliminated": false,
      "zero_support": false,
-     "support": 11,
+     "support": 10,
      "conflicts": [],
-     "n_inputs": 11,
+     "n_inputs": 10,
      "simulated_mask": [
       "annulus_position"
      ],
      "top_sections": [
+      "Caesareae",
       "Amanita",
-      "Amarrendiae",
-      "Caesareae"
+      "Amidella"
      ],
      "failures": []
     }
@@ -7625,12 +7251,12 @@
      "n_candidates": 5,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 12,
+     "n_inputs": 11,
      "simulated_mask": [],
      "top_sections": [
+      "Caesareae",
       "Amanita",
-      "Amarrendiae",
-      "Caesareae"
+      "Amidella"
      ],
      "failures": []
     },
@@ -7641,12 +7267,12 @@
      "n_candidates": 2,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 17,
+     "n_inputs": 16,
      "simulated_mask": [],
      "top_sections": [
+      "Caesareae",
       "Amanita",
-      "Amarrendiae",
-      "Caesareae"
+      "Amarrendiae"
      ],
      "failures": []
     },
@@ -7658,9 +7284,7 @@
      "definitive": false,
      "sole_candidate": null,
      "n_inputs": 11,
-     "simulated_mask": [
-      "volva_form"
-     ],
+     "simulated_mask": [],
      "top_sections": [
       "Caesareae",
       "Amanita",
@@ -7675,14 +7299,14 @@
      "n_candidates": 5,
      "definitive": false,
      "sole_candidate": null,
-     "n_inputs": 11,
+     "n_inputs": 10,
      "simulated_mask": [
       "annulus_position"
      ],
      "top_sections": [
+      "Caesareae",
       "Amanita",
-      "Amarrendiae",
-      "Caesareae"
+      "Amidella"
      ],
      "failures": []
     }
@@ -7706,14 +7330,13 @@
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 1,
+     "better": 0,
      "tied": 0,
      "ref_section_status": "partial",
      "ref_section_conflicts": [
-      "volva_form",
-      "annulus_type"
+      "volva_form"
      ],
-     "top1": false,
+     "top1": true,
      "top1_tie": false,
      "top3": true,
      "top3_tie": false,
@@ -7725,30 +7348,24 @@
      "n_inputs": 20,
      "simulated_mask": [],
      "top_sections": [
-      "Strobiliformes",
       "Validae",
+      "Phalloideae",
       "Amanita"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: volva_form, annulus_type"
-      ]
-     ]
+     "failures": []
     },
     "full": {
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 1,
+     "better": 0,
      "tied": 0,
      "ref_section_status": "partial",
      "ref_section_conflicts": [
       "spore_shape",
-      "volva_form",
-      "annulus_type"
+      "volva_form"
      ],
-     "top1": false,
+     "top1": true,
      "top1_tie": false,
      "top3": true,
      "top3_tie": false,
@@ -7760,31 +7377,24 @@
      "n_inputs": 28,
      "simulated_mask": [],
      "top_sections": [
-      "Strobiliformes",
       "Validae",
-      "Roanokenses"
+      "Phalloideae",
+      "Strobiliformes"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: spore_shape, volva_form, annulus_type"
-      ]
-     ]
+     "failures": []
     },
     "field_base_masked": {
      "section_scored": true,
      "species_scored": true,
      "oos": false,
-     "better": 2,
-     "tied": 1,
-     "ref_section_status": "partial",
-     "ref_section_conflicts": [
-      "annulus_type"
-     ],
-     "top1": false,
+     "better": 0,
+     "tied": 0,
+     "ref_section_status": "fits",
+     "ref_section_conflicts": [],
+     "top1": true,
      "top1_tie": false,
-     "top3": false,
-     "top3_tie": true,
+     "top3": true,
+     "top3_tie": false,
      "retained": true,
      "eliminated": false,
      "zero_support": false,
@@ -7796,16 +7406,11 @@
       "bulb_form"
      ],
      "top_sections": [
-      "Roanokenses",
-      "Strobiliformes",
-      "Amanita"
+      "Validae",
+      "Phalloideae",
+      "Caesareae"
      ],
-     "failures": [
-      [
-       "source data or section profile",
-       "the reference taxon's own coded value contradicts its section's profile on: annulus_type"
-      ]
-     ]
+     "failures": []
     },
     "field_annulus_masked": {
      "section_scored": true,
@@ -7839,7 +7444,7 @@
      "failures": []
     }
    },
-   "efficiency": "never"
+   "efficiency": 19
   },
   {
    "case_id": "loo-amanita_porphyria",
@@ -7864,8 +7469,8 @@
      "n_inputs": 20,
      "simulated_mask": [],
      "top_sections": [
-      "Strobiliformes",
       "Validae",
+      "Phalloideae",
       "Amanita"
      ],
      "failures": []
@@ -7880,9 +7485,9 @@
      "n_inputs": 28,
      "simulated_mask": [],
      "top_sections": [
-      "Strobiliformes",
       "Validae",
-      "Roanokenses"
+      "Phalloideae",
+      "Strobiliformes"
      ],
      "failures": []
     },
@@ -7899,9 +7504,9 @@
       "bulb_form"
      ],
      "top_sections": [
-      "Roanokenses",
-      "Strobiliformes",
-      "Amanita"
+      "Validae",
+      "Phalloideae",
+      "Caesareae"
      ],
      "failures": []
     },

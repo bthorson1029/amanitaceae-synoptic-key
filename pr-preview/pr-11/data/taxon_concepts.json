@@ -1,0 +1,1046 @@
+{
+  "schema": "taxon-concepts/1",
+  "status": "EDITORIAL — hand-curated, not source-derived. Validated by pipeline/concepts.py.",
+  "revised": "2026-12-16",
+  "note": "Taxon concepts, names and the relationships between them, kept apart so that a name change, a split or a merge never overwrites history. Identifiers are opaque and permanent: never derive one from a name, never reuse a retired one. A relationship is recorded only when a cited source states it; similar names or similar appearance are never grounds for one.",
+  "id_policy": {
+    "concept": "TC-#### — one per taxon concept (a name as circumscribed by a particular source).",
+    "name": "TN-#### — one per name string with its authorship, whatever its status.",
+    "relationship": "TR-#### — one per sourced assertion between two records.",
+    "event": "TE-#### — one per published or editorial revision.",
+    "voucher": "the collector's or herbarium's own number, verbatim (e.g. RET 453-1).",
+    "retired": []
+  },
+  "vocab": {
+    "concept_kind": [
+      "species",
+      "complex",
+      "lineage"
+    ],
+    "concept_status": [
+      "accepted",
+      "provisional",
+      "unresolved",
+      "superseded"
+    ],
+    "name_type": {
+      "formal": "validly published Linnaean name",
+      "provisional": "nomen provisorium — a proposed binomial, not yet validly published",
+      "temporary_code": "cryptonomen temporarium — a working code such as sp-T31; not a name and not stable across authors",
+      "lineage_code": "a label for a molecular lineage in one study (e.g. sp. jack5); means nothing outside that study",
+      "informal": "an informal group label such as 'A. jacksonii complex'",
+      "synonym": "a formal name the source treats as a synonym of the accepted one",
+      "misapplied": "a name used for this concept in error (sensu auct.)"
+    },
+    "predicates": {
+      "has_name": "concept -> name; qualifier 'role' says how the source uses it",
+      "part_of": "concept -> complex; the source places this concept inside the complex",
+      "narrower_than": "concept -> concept; same name, narrower circumscription in a later source",
+      "merged_into": "lineage/concept -> concept; a later source unites them",
+      "split_into": "concept -> concept; a later source divides the earlier concept",
+      "renamed_to": "name -> name; the same concept now goes by a different name (the concept id does not change)",
+      "compared_with": "concept -> concept; the source compares them as SIMILAR. Never read as equivalence.",
+      "placed_in": "concept -> section id in data/sections.json"
+    },
+    "assertion": {
+      "published": "stated in the cited source",
+      "provisional": "stated by the cited source, but as working placement awaiting study",
+      "unverified": "plausible and worth checking, NOT stated by any source we hold — shown to experts, never used by the key"
+    }
+  },
+  "sources": [
+    {
+      "id": "dikarya:amanita-jacksonii",
+      "kind": "description",
+      "title": "Amanita jacksonii — technical tab",
+      "by": "R. E. Tulloss et al., amanitaceae.org (dikarya.us mirror)",
+      "url": "https://dikarya.us/amanitaceae/pages/amanita-jacksonii/",
+      "retrieved": "2026-12-16"
+    },
+    {
+      "id": "dikarya:amanita-sp-t31",
+      "kind": "description",
+      "title": "Amanita sp-T31 — brief and technical tabs",
+      "by": "R. E. Tulloss, amanitaceae.org (dikarya.us mirror)",
+      "url": "https://dikarya.us/amanitaceae/pages/amanita-sp-t31/",
+      "retrieved": "2026-12-16"
+    },
+    {
+      "id": "dikarya:amanita-sp-s10",
+      "kind": "description",
+      "title": "Amanita sp-S10 — technical tab",
+      "by": "R. E. Tulloss, amanitaceae.org (dikarya.us mirror)",
+      "url": "https://dikarya.us/amanitaceae/pages/amanita-sp-s10/",
+      "retrieved": "2026-12-16"
+    },
+    {
+      "id": "dikarya:amanita-sp-f11",
+      "kind": "description",
+      "title": "Amanita sp-F11 — technical tab",
+      "by": "R. E. Tulloss, amanitaceae.org (dikarya.us mirror)",
+      "url": "https://dikarya.us/amanitaceae/pages/amanita-sp-f11/",
+      "retrieved": "2026-12-16"
+    },
+    {
+      "id": "dikarya:amanita-sp-ar01",
+      "kind": "description",
+      "title": "Amanita sp-AR01 — technical tab",
+      "by": "R. E. Tulloss, amanitaceae.org (dikarya.us mirror)",
+      "url": "https://dikarya.us/amanitaceae/pages/amanita-sp-ar01/",
+      "retrieved": "2026-12-16"
+    },
+    {
+      "id": "doi:10.1111/mec.13413",
+      "kind": "paper",
+      "title": "In and out of refugia: historical patterns of diversity and demography in the North American Caesar's mushroom species complex",
+      "by": "Sánchez-Ramírez S, Tulloss RE, et al.",
+      "published": "2015-11-20",
+      "container": "Molecular Ecology 24(23): 5938–5956",
+      "url": "https://doi.org/10.1111/mec.13413",
+      "read": "abstract only"
+    },
+    {
+      "id": "doi:10.1016/j.ympev.2026.108575",
+      "kind": "paper",
+      "title": "Phylogenomic species delimitation reveals distinct pace and mode of lineage evolution in Amanita jacksonii",
+      "by": "Sánchez-Ramírez S, Tulloss RE, Margaritescu S, Piñero D, Moncalvo JM",
+      "published": "2026-02-19",
+      "container": "Molecular Phylogenetics and Evolution 218: 108575",
+      "url": "https://doi.org/10.1016/j.ympev.2026.108575",
+      "read": "abstract only — the full lineage table has not been reviewed"
+    },
+    {
+      "id": "doi:10.1007/s13225-018-0405-9",
+      "kind": "paper",
+      "title": "The family Amanitaceae: molecular phylogeny, higher-rank taxonomy and the species in China",
+      "by": "Cui Y-Y, Cai Q, Tang L-P, Liu J-W, Yang ZL",
+      "published": "2018",
+      "container": "Fungal Diversity 91: 5–230",
+      "url": "https://doi.org/10.1007/s13225-018-0405-9",
+      "read": "framework only"
+    },
+    {
+      "id": "inat:taxon:1679149",
+      "kind": "taxonomy",
+      "title": "Amanita sp. 'S10' (inactive; current synonym: taxon 204589)",
+      "by": "iNaturalist taxonomy",
+      "url": "https://www.inaturalist.org/taxa/1679149",
+      "retrieved": "2026-12-16",
+      "read": "API record; the swap that inactivated it is inat:swap:175788."
+    },
+    {
+      "id": "inat:taxon:204589",
+      "kind": "taxonomy",
+      "title": "Amanita jacksonii (taxon 204589)",
+      "by": "iNaturalist taxonomy",
+      "url": "https://www.inaturalist.org/taxa/204589",
+      "retrieved": "2026-12-16",
+      "read": "API record; lists Amanita sp. 'S10' as an invalid provisional name and A. tullossii as an invalid scientific name"
+    },
+    {
+      "id": "inat:taxon:1679152",
+      "kind": "taxonomy",
+      "title": "Amanita sp. 'T31' (taxon 1679152, active, sect. Caesareae)",
+      "by": "iNaturalist taxonomy",
+      "url": "https://www.inaturalist.org/taxa/1679152",
+      "retrieved": "2026-12-16",
+      "read": "API record"
+    },
+    {
+      "id": "inat:swap:175788",
+      "kind": "taxonomy",
+      "title": "iNaturalist Taxonomic Swap 175788: Amanita sp. 'S10' (1679149) replaced with Amanita jacksonii (204589)",
+      "by": "iNaturalist curators (added and committed by bthorson)",
+      "published": "2026-08-03",
+      "url": "https://www.inaturalist.org/taxon_changes/175788",
+      "read": "Screenshot supplied by Bryce, 2026-12-16. Stated basis: 'Available genomic data shows conspecificity'. Cites iNaturalist flag 823308 and a dikarya.us job page (https://dikarya.us/job/7741261c-2764-4c55-bf0b-e93490d797db/view), neither of which has been read here."
+    }
+  ],
+  "names": [
+    {
+      "id": "TN-0001",
+      "string": "Amanita jacksonii",
+      "authorship": "Pomerl. 1984",
+      "type": "formal",
+      "nomenclatural_status": "nomen acceptum",
+      "source": "dikarya:amanita-jacksonii"
+    },
+    {
+      "id": "TN-0002",
+      "string": "Amanita umbonata",
+      "authorship": "Pomerl. 1980, non (Sumst.) Sartory & L. Maire 1923",
+      "type": "synonym",
+      "nomenclatural_status": "illegitimate later homonym; replaced by A. jacksonii",
+      "source": "dikarya:amanita-jacksonii"
+    },
+    {
+      "id": "TN-0003",
+      "string": "Amanita tullossii",
+      "authorship": "Guzmán & Ram.-Guill. 2001",
+      "type": "synonym",
+      "nomenclatural_status": "heterotypic synonym per source",
+      "source": "dikarya:amanita-jacksonii"
+    },
+    {
+      "id": "TN-0004",
+      "string": "Amanita caesarea sensu auct. amer.",
+      "authorship": "non (Scop. : Fr.) Pers.",
+      "type": "misapplied",
+      "nomenclatural_status": "misapplication",
+      "source": "dikarya:amanita-jacksonii"
+    },
+    {
+      "id": "TN-0005",
+      "string": "Amanita sp-T31",
+      "authorship": "Tulloss & D. P. Lewis",
+      "type": "temporary_code",
+      "nomenclatural_status": "cryptonomen temporarium",
+      "source": "dikarya:amanita-sp-t31"
+    },
+    {
+      "id": "TN-0006",
+      "string": "Amanita sp-S10",
+      "authorship": "Tulloss",
+      "type": "temporary_code",
+      "nomenclatural_status": "cryptonomen temporarium",
+      "source": "dikarya:amanita-sp-s10"
+    },
+    {
+      "id": "TN-0007",
+      "string": "Amanita sp-F11",
+      "authorship": "Tulloss",
+      "type": "temporary_code",
+      "nomenclatural_status": "cryptonomen temporarium",
+      "source": "dikarya:amanita-sp-f11"
+    },
+    {
+      "id": "TN-0008",
+      "string": "Amanita sp-AR01",
+      "authorship": "Tulloss",
+      "type": "temporary_code",
+      "nomenclatural_status": "cryptonomen temporarium",
+      "source": "dikarya:amanita-sp-ar01"
+    },
+    {
+      "id": "TN-0009",
+      "string": "Amanita jacksonii s.l.",
+      "authorship": "sensu Sánchez-Ramírez et al. 2026",
+      "type": "informal",
+      "nomenclatural_status": "informal group label",
+      "source": "doi:10.1016/j.ympev.2026.108575"
+    },
+    {
+      "id": "TN-0010",
+      "string": "Amanita sp. jack5",
+      "authorship": "Sánchez-Ramírez et al.",
+      "type": "lineage_code",
+      "nomenclatural_status": "lineage label within one study",
+      "source": "doi:10.1016/j.ympev.2026.108575"
+    },
+    {
+      "id": "TN-0011",
+      "string": "Amanita sp. jack6",
+      "authorship": "Sánchez-Ramírez et al.",
+      "type": "lineage_code",
+      "nomenclatural_status": "lineage label within one study",
+      "source": "doi:10.1016/j.ympev.2026.108575"
+    },
+    {
+      "id": "TN-0012",
+      "string": "North American Caesar's mushroom species complex",
+      "authorship": "sensu Sánchez-Ramírez et al. 2015",
+      "type": "informal",
+      "nomenclatural_status": "informal group label",
+      "source": "doi:10.1111/mec.13413"
+    },
+    {
+      "id": "TN-0013",
+      "string": "Amanita sp. 'S10'",
+      "authorship": "",
+      "type": "temporary_code",
+      "nomenclatural_status": "iNaturalist provisional name for Tulloss's sp-S10; invalid since its merge into A. jacksonii",
+      "source": "inat:taxon:1679149"
+    },
+    {
+      "id": "TN-0014",
+      "string": "Amanita sp. 'T31'",
+      "authorship": "",
+      "type": "temporary_code",
+      "nomenclatural_status": "iNaturalist provisional name for Tulloss's sp-T31; active",
+      "source": "inat:taxon:1679152"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "TC-0001",
+      "kind": "complex",
+      "status": "unresolved",
+      "label": "Amanita jacksonii complex",
+      "circumscription": "A. jacksonii s.l. as delimited by Sánchez-Ramírez et al. 2026: seven species supported by exon-capture phylogenomics of 63 North American specimens. Which of Tulloss's temporary codes correspond to which of those seven has NOT been established in this registry.",
+      "field_resolvable": false,
+      "published_species_count": 7,
+      "why_unresolved": "The 2026 study reports that traditional morphological characters and standard molecular markers were insufficient to separate these species; it resolved them with exon-targeted sequencing of more than 100 loci. The characters this key codes (cap colour, striation, ring, volva, spore size) overlap across the described members.",
+      "to_go_further": [
+        "a DNA sequence (nrITS at minimum) compared against the study's reference specimens",
+        "spore length/width ratio (Q) from a mature, well-sporulated fruiting body — useful for some pairs, overlapping for others",
+        "collection locality — the 2026 study restricts A. jacksonii s.s. to the Appalachian region and eastern Canada"
+      ],
+      "section": "Caesareae",
+      "stirps": "Hemibapha"
+    },
+    {
+      "id": "TC-0002",
+      "kind": "species",
+      "status": "accepted",
+      "label": "Amanita jacksonii sensu Tulloss (source page)",
+      "circumscription": "The concept the key's matrix row amanita_jacksonii is coded from: the source page's description, which pools material from Québec, New England, New York, North Carolina and Hidalgo (Mexico) and treats A. tullossii as a synonym. Broader than A. jacksonii s.s. of the 2026 study.",
+      "key_taxon": "amanita_jacksonii",
+      "source": "dikarya:amanita-jacksonii",
+      "section": "Caesareae",
+      "stirps": "Hemibapha"
+    },
+    {
+      "id": "TC-0003",
+      "kind": "species",
+      "status": "accepted",
+      "label": "Amanita jacksonii s.s. (Sánchez-Ramírez et al. 2026)",
+      "circumscription": "Restricted to the Appalachian region and eastern Canada; likely the product of post-glacial expansion.",
+      "source": "doi:10.1016/j.ympev.2026.108575",
+      "section": "Caesareae"
+    },
+    {
+      "id": "TC-0004",
+      "kind": "species",
+      "status": "provisional",
+      "label": "Amanita sp-T31",
+      "circumscription": "Segregated morphologically from Texas collections of D. P. Lewis (late 1990s); also known from Ste. Genevieve Co., Missouri. Sequenced (nrITS) by S. Sánchez-Ramírez.",
+      "source": "dikarya:amanita-sp-t31",
+      "section": "Caesareae",
+      "stirps": "Hemibapha"
+    },
+    {
+      "id": "TC-0005",
+      "kind": "species",
+      "status": "superseded",
+      "label": "Amanita sp-S10",
+      "circumscription": "Known from one immature and one overmature collection plus a third from Raleigh, NC (nrITS and nrLSU sequenced). The source warns its spore data are truncated and may be distorted by immaturity. Merged into A. jacksonii on iNaturalist (TC-0012); see event TE-0003.",
+      "source": "dikarya:amanita-sp-s10",
+      "section": "Caesareae",
+      "stirps": "Hemibapha"
+    },
+    {
+      "id": "TC-0006",
+      "kind": "species",
+      "status": "provisional",
+      "label": "Amanita sp-F11",
+      "circumscription": "'Tequila Sunrise Slender Caesar'. Reddish to yellowish orange disc, yellow over striations, volva lacking an obvious limbus internus; proportionately narrow spores (Q' 1.69).",
+      "source": "dikarya:amanita-sp-f11",
+      "section": "Caesareae",
+      "stirps": "Hemibapha"
+    },
+    {
+      "id": "TC-0007",
+      "kind": "species",
+      "status": "provisional",
+      "label": "Amanita sp-AR01",
+      "circumscription": "Scarlet to dark rust-red cap; separable in the field from A. jacksonii by the absence of red-orange fibrils and squamules on the stipe.",
+      "source": "dikarya:amanita-sp-ar01",
+      "section": "Caesareae",
+      "stirps": "Hemibapha"
+    },
+    {
+      "id": "TC-0008",
+      "kind": "species",
+      "status": "unresolved",
+      "label": "Amanita sp. jack5 + jack6 (united)",
+      "circumscription": "One structured species formed by uniting two lineages that earlier analyses separated.",
+      "source": "doi:10.1016/j.ympev.2026.108575"
+    },
+    {
+      "id": "TC-0009",
+      "kind": "lineage",
+      "status": "superseded",
+      "label": "Amanita sp. jack5",
+      "source": "doi:10.1016/j.ympev.2026.108575"
+    },
+    {
+      "id": "TC-0010",
+      "kind": "lineage",
+      "status": "superseded",
+      "label": "Amanita sp. jack6",
+      "source": "doi:10.1016/j.ympev.2026.108575"
+    },
+    {
+      "id": "TC-0011",
+      "kind": "complex",
+      "status": "unresolved",
+      "label": "North American Caesar's mushroom species complex (2015)",
+      "circumscription": "The group delimited by multilocus coalescent methods in Sánchez-Ramírez et al. 2015. Related to TC-0001 but NOT asserted equivalent: the two studies used different data and may differ in scope.",
+      "source": "doi:10.1111/mec.13413"
+    },
+    {
+      "id": "TC-0012",
+      "kind": "species",
+      "status": "accepted",
+      "label": "Amanita jacksonii sensu iNaturalist (taxon 204589)",
+      "circumscription": "iNaturalist's concept (taxon 204589, ~11,200 observations, mapped from eastern Canada and the eastern U.S.A. through Mexico to Central America). It absorbed Amanita sp. 'S10' by Taxonomic Swap 175788 (2026-08-03) and lists A. tullossii as a synonym. Its range is broader than A. jacksonii s.s. of the 2026 study (TC-0003); it is not asserted to match the source page's concept (TC-0002) either.",
+      "source": "inat:taxon:204589",
+      "section": "Caesareae"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "TR-0001",
+      "subject": "TC-0001",
+      "predicate": "has_name",
+      "object": "TN-0009",
+      "role": "informal",
+      "assertion": "published",
+      "source": "doi:10.1016/j.ympev.2026.108575",
+      "revised": "2026-02-19"
+    },
+    {
+      "id": "TR-0002",
+      "subject": "TC-0002",
+      "predicate": "has_name",
+      "object": "TN-0001",
+      "role": "accepted",
+      "assertion": "published",
+      "source": "dikarya:amanita-jacksonii",
+      "revised": "2026-12-16"
+    },
+    {
+      "id": "TR-0003",
+      "subject": "TC-0002",
+      "predicate": "has_name",
+      "object": "TN-0002",
+      "role": "synonym",
+      "assertion": "published",
+      "source": "dikarya:amanita-jacksonii",
+      "revised": "2026-12-16"
+    },
+    {
+      "id": "TR-0004",
+      "subject": "TC-0002",
+      "predicate": "has_name",
+      "object": "TN-0003",
+      "role": "synonym",
+      "assertion": "published",
+      "source": "dikarya:amanita-jacksonii",
+      "revised": "2026-12-16"
+    },
+    {
+      "id": "TR-0005",
+      "subject": "TC-0002",
+      "predicate": "has_name",
+      "object": "TN-0004",
+      "role": "misapplied",
+      "assertion": "published",
+      "source": "dikarya:amanita-jacksonii",
+      "revised": "2026-12-16"
+    },
+    {
+      "id": "TR-0006",
+      "subject": "TC-0003",
+      "predicate": "has_name",
+      "object": "TN-0001",
+      "role": "accepted",
+      "assertion": "published",
+      "source": "doi:10.1016/j.ympev.2026.108575",
+      "revised": "2026-02-19"
+    },
+    {
+      "id": "TR-0007",
+      "subject": "TC-0004",
+      "predicate": "has_name",
+      "object": "TN-0005",
+      "role": "temporary",
+      "assertion": "published",
+      "source": "dikarya:amanita-sp-t31",
+      "revised": "2026-12-16"
+    },
+    {
+      "id": "TR-0008",
+      "subject": "TC-0005",
+      "predicate": "has_name",
+      "object": "TN-0006",
+      "role": "temporary",
+      "assertion": "published",
+      "source": "dikarya:amanita-sp-s10",
+      "revised": "2026-12-16"
+    },
+    {
+      "id": "TR-0009",
+      "subject": "TC-0006",
+      "predicate": "has_name",
+      "object": "TN-0007",
+      "role": "temporary",
+      "assertion": "published",
+      "source": "dikarya:amanita-sp-f11",
+      "revised": "2026-12-16"
+    },
+    {
+      "id": "TR-0010",
+      "subject": "TC-0007",
+      "predicate": "has_name",
+      "object": "TN-0008",
+      "role": "temporary",
+      "assertion": "published",
+      "source": "dikarya:amanita-sp-ar01",
+      "revised": "2026-12-16"
+    },
+    {
+      "id": "TR-0011",
+      "subject": "TC-0009",
+      "predicate": "has_name",
+      "object": "TN-0010",
+      "role": "lineage",
+      "assertion": "published",
+      "source": "doi:10.1016/j.ympev.2026.108575",
+      "revised": "2026-02-19"
+    },
+    {
+      "id": "TR-0012",
+      "subject": "TC-0010",
+      "predicate": "has_name",
+      "object": "TN-0011",
+      "role": "lineage",
+      "assertion": "published",
+      "source": "doi:10.1016/j.ympev.2026.108575",
+      "revised": "2026-02-19"
+    },
+    {
+      "id": "TR-0013",
+      "subject": "TC-0011",
+      "predicate": "has_name",
+      "object": "TN-0012",
+      "role": "informal",
+      "assertion": "published",
+      "source": "doi:10.1111/mec.13413",
+      "revised": "2015-11-20"
+    },
+    {
+      "id": "TR-0020",
+      "subject": "TC-0003",
+      "predicate": "narrower_than",
+      "object": "TC-0002",
+      "assertion": "published",
+      "source": "doi:10.1016/j.ympev.2026.108575",
+      "revised": "2026-02-19",
+      "note": "The 2026 study restricts A. jacksonii s.s. to the Appalachian region and eastern Canada. The source page's concept also covers Mexican (Hidalgo) material."
+    },
+    {
+      "id": "TR-0021",
+      "subject": "TC-0002",
+      "predicate": "part_of",
+      "object": "TC-0001",
+      "assertion": "published",
+      "source": "doi:10.1016/j.ympev.2026.108575",
+      "revised": "2026-02-19",
+      "note": "The 2026 study takes A. jacksonii in the broad sense as its study group. Which of its seven species each collection pooled on the source page belongs to is not resolved here."
+    },
+    {
+      "id": "TR-0022",
+      "subject": "TC-0003",
+      "predicate": "part_of",
+      "object": "TC-0001",
+      "assertion": "published",
+      "source": "doi:10.1016/j.ympev.2026.108575",
+      "revised": "2026-02-19"
+    },
+    {
+      "id": "TR-0023",
+      "subject": "TC-0008",
+      "predicate": "part_of",
+      "object": "TC-0001",
+      "assertion": "published",
+      "source": "doi:10.1016/j.ympev.2026.108575",
+      "revised": "2026-02-19"
+    },
+    {
+      "id": "TR-0024",
+      "subject": "TC-0009",
+      "predicate": "merged_into",
+      "object": "TC-0008",
+      "assertion": "published",
+      "source": "doi:10.1016/j.ympev.2026.108575",
+      "revised": "2026-02-19",
+      "event": "TE-0002"
+    },
+    {
+      "id": "TR-0025",
+      "subject": "TC-0010",
+      "predicate": "merged_into",
+      "object": "TC-0008",
+      "assertion": "published",
+      "source": "doi:10.1016/j.ympev.2026.108575",
+      "revised": "2026-02-19",
+      "event": "TE-0002"
+    },
+    {
+      "id": "TR-0030",
+      "subject": "TC-0004",
+      "predicate": "part_of",
+      "object": "TC-0001",
+      "assertion": "provisional",
+      "source": "dikarya:amanita-sp-t31",
+      "revised": "2026-12-16",
+      "note": "The source places sp-T31 in stirps Hemibapha, cites Sánchez-Ramírez's sequencing and compares it with A. jacksonii. It does not say which 2026 lineage it is. EXPERT REVIEW: confirm membership and map to a lineage."
+    },
+    {
+      "id": "TR-0031",
+      "subject": "TC-0005",
+      "predicate": "part_of",
+      "object": "TC-0001",
+      "assertion": "provisional",
+      "source": "dikarya:amanita-sp-s10",
+      "revised": "2026-12-16",
+      "note": "The source distinguishes sp-S10 from A. jacksonii by morphology but cites no lineage. EXPERT REVIEW: confirm membership and map to a lineage."
+    },
+    {
+      "id": "TR-0032",
+      "subject": "TC-0006",
+      "predicate": "part_of",
+      "object": "TC-0001",
+      "assertion": "unverified",
+      "source": "dikarya:amanita-sp-f11",
+      "revised": "2026-12-16",
+      "note": "Only a comparison on the source page. Not used by the key."
+    },
+    {
+      "id": "TR-0033",
+      "subject": "TC-0007",
+      "predicate": "part_of",
+      "object": "TC-0001",
+      "assertion": "unverified",
+      "source": "dikarya:amanita-sp-ar01",
+      "revised": "2026-12-16",
+      "note": "Only a comparison on the source page. Not used by the key."
+    },
+    {
+      "id": "TR-0040",
+      "subject": "TC-0004",
+      "predicate": "compared_with",
+      "object": "TC-0002",
+      "assertion": "published",
+      "source": "dikarya:amanita-sp-t31",
+      "revised": "2026-12-16",
+      "note": "'morphologically similar to Amanita sp-AR01, Amanita sp-F11, and Amanita jacksonii'"
+    },
+    {
+      "id": "TR-0041",
+      "subject": "TC-0004",
+      "predicate": "compared_with",
+      "object": "TC-0006",
+      "assertion": "published",
+      "source": "dikarya:amanita-sp-t31",
+      "revised": "2026-12-16"
+    },
+    {
+      "id": "TR-0042",
+      "subject": "TC-0004",
+      "predicate": "compared_with",
+      "object": "TC-0007",
+      "assertion": "published",
+      "source": "dikarya:amanita-sp-t31",
+      "revised": "2026-12-16"
+    },
+    {
+      "id": "TR-0043",
+      "subject": "TC-0005",
+      "predicate": "compared_with",
+      "object": "TC-0002",
+      "assertion": "published",
+      "source": "dikarya:amanita-sp-s10",
+      "revised": "2026-12-16",
+      "note": "distinguished by the bicoloured cap, proportionately narrower spores and the decurved margin of the half-opened cap"
+    },
+    {
+      "id": "TR-0044",
+      "subject": "TC-0005",
+      "predicate": "compared_with",
+      "object": "TC-0006",
+      "assertion": "published",
+      "source": "dikarya:amanita-sp-s10",
+      "revised": "2026-12-16",
+      "note": "sp-F11 has proportionately narrower spores, so far as is known"
+    },
+    {
+      "id": "TR-0045",
+      "subject": "TC-0005",
+      "predicate": "compared_with",
+      "object": "TC-0007",
+      "assertion": "published",
+      "source": "dikarya:amanita-sp-s10",
+      "revised": "2026-12-16",
+      "note": "more yellow on the cap margin than sp-AR01, whose disc is brownish red"
+    },
+    {
+      "id": "TR-0046",
+      "subject": "TC-0007",
+      "predicate": "compared_with",
+      "object": "TC-0002",
+      "assertion": "published",
+      "source": "dikarya:amanita-sp-ar01",
+      "revised": "2026-12-16",
+      "note": "no red-orange fibrils or squamules on the stipe"
+    },
+    {
+      "id": "TR-0047",
+      "subject": "TC-0011",
+      "predicate": "compared_with",
+      "object": "TC-0001",
+      "assertion": "published",
+      "source": "doi:10.1016/j.ympev.2026.108575",
+      "revised": "2026-02-19",
+      "note": "Same research group, overlapping material. Equivalence not asserted."
+    },
+    {
+      "id": "TR-0050",
+      "subject": "TC-0001",
+      "predicate": "placed_in",
+      "object": "Caesareae",
+      "assertion": "published",
+      "source": "doi:10.1007/s13225-018-0405-9",
+      "revised": "2018"
+    },
+    {
+      "id": "TR-0051",
+      "subject": "TC-0002",
+      "predicate": "placed_in",
+      "object": "Caesareae",
+      "assertion": "published",
+      "source": "dikarya:amanita-jacksonii",
+      "revised": "2026-12-16"
+    },
+    {
+      "id": "TR-0052",
+      "subject": "TC-0004",
+      "predicate": "placed_in",
+      "object": "Caesareae",
+      "assertion": "published",
+      "source": "dikarya:amanita-sp-t31",
+      "revised": "2026-12-16"
+    },
+    {
+      "id": "TR-0053",
+      "subject": "TC-0005",
+      "predicate": "placed_in",
+      "object": "Caesareae",
+      "assertion": "published",
+      "source": "dikarya:amanita-sp-s10",
+      "revised": "2026-12-16"
+    },
+    {
+      "id": "TR-0014",
+      "subject": "TC-0012",
+      "predicate": "has_name",
+      "object": "TN-0001",
+      "role": "accepted",
+      "assertion": "published",
+      "source": "inat:taxon:204589",
+      "revised": "2026-12-16"
+    },
+    {
+      "id": "TR-0015",
+      "subject": "TC-0012",
+      "predicate": "has_name",
+      "object": "TN-0003",
+      "role": "synonym",
+      "assertion": "published",
+      "source": "inat:taxon:204589",
+      "revised": "2026-12-16"
+    },
+    {
+      "id": "TR-0016",
+      "subject": "TC-0012",
+      "predicate": "has_name",
+      "object": "TN-0013",
+      "role": "synonym",
+      "assertion": "published",
+      "source": "inat:taxon:204589",
+      "revised": "2026-12-16"
+    },
+    {
+      "id": "TR-0017",
+      "subject": "TC-0005",
+      "predicate": "has_name",
+      "object": "TN-0013",
+      "role": "former",
+      "assertion": "published",
+      "source": "inat:swap:175788",
+      "revised": "2026-08-03",
+      "note": "Bryce confirmed (2026-12-16) that iNaturalist's Amanita sp. 'S10' is Tulloss's sp-S10."
+    },
+    {
+      "id": "TR-0018",
+      "subject": "TC-0004",
+      "predicate": "has_name",
+      "object": "TN-0014",
+      "role": "temporary",
+      "assertion": "published",
+      "source": "inat:taxon:1679152",
+      "revised": "2026-12-16",
+      "note": "iNaturalist spelling of Tulloss's sp-T31; still an active taxon there."
+    },
+    {
+      "id": "TR-0026",
+      "subject": "TC-0005",
+      "predicate": "merged_into",
+      "object": "TC-0012",
+      "assertion": "published",
+      "source": "inat:swap:175788",
+      "revised": "2026-08-03",
+      "event": "TE-0003",
+      "note": "Taxonomic Swap 175788, committed 2026-08-03: 'Available genomic data shows conspecificity between Amanita sp. 'S10' and Amanita jacksonii.' The genomic data it cites (flag 823308; a dikarya.us job) has not been reviewed here."
+    },
+    {
+      "id": "TR-0054",
+      "subject": "TC-0012",
+      "predicate": "placed_in",
+      "object": "Caesareae",
+      "assertion": "published",
+      "source": "inat:taxon:204589",
+      "revised": "2026-12-16"
+    }
+  ],
+  "events": [
+    {
+      "id": "TE-0001",
+      "date": "2015-11-20",
+      "kind": "delimitation",
+      "source": "doi:10.1111/mec.13413",
+      "summary": "Multilocus coalescent delimitation of the North American Caesar's mushroom species complex reveals cryptic lineages."
+    },
+    {
+      "id": "TE-0002",
+      "date": "2026-02-19",
+      "kind": "delimitation",
+      "source": "doi:10.1016/j.ympev.2026.108575",
+      "summary": "Phylogenomics supports seven species in A. jacksonii s.l.; A. sp. jack5 and jack6 united into one structured species; A. jacksonii s.s. restricted to the Appalachian region and eastern Canada.",
+      "affects": [
+        "TC-0001",
+        "TC-0002",
+        "TC-0003",
+        "TC-0008",
+        "TC-0009",
+        "TC-0010"
+      ]
+    },
+    {
+      "id": "TE-0003",
+      "date": "2026-08-03",
+      "kind": "merge",
+      "source": "inat:swap:175788",
+      "summary": "iNaturalist Taxonomic Swap 175788: Amanita sp. 'S10' replaced with A. jacksonii (204589) on the basis of available genomic data.",
+      "affects": [
+        "TC-0005",
+        "TC-0012"
+      ],
+      "prior_status": {
+        "TC-0005": "provisional"
+      }
+    }
+  ],
+  "vouchers": [
+    {
+      "id": "RET 453-1",
+      "locality": "U.S.A., Missouri, Ste. Genevieve Co., Hawn St. Pk.",
+      "collected": "2010-09-27",
+      "links": [
+        "https://mushroomobserver.org/53888"
+      ],
+      "sequenced": [],
+      "determinations": [
+        {
+          "concept": "TC-0004",
+          "by": "R. E. Tulloss",
+          "date": null,
+          "basis": "morphology",
+          "source": "dikarya:amanita-sp-t31"
+        }
+      ]
+    },
+    {
+      "id": "RET 516-3",
+      "locality": "U.S.A., Missouri, Ste. Genevieve Co., Hawn St. Pk.",
+      "collected": "2012-09-15",
+      "links": [
+        "https://mushroomobserver.org/109726"
+      ],
+      "sequenced": [],
+      "determinations": [
+        {
+          "concept": "TC-0004",
+          "by": "R. E. Tulloss",
+          "date": null,
+          "basis": "morphology",
+          "source": "dikarya:amanita-sp-t31"
+        }
+      ]
+    },
+    {
+      "id": "RET 552-4",
+      "locality": "U.S.A., Missouri, Ste. Genevieve Co., Hawn St. Pk.",
+      "collected": "2013-07-07",
+      "links": [
+        "https://mushroomobserver.org/138910"
+      ],
+      "sequenced": [],
+      "determinations": [
+        {
+          "concept": "TC-0004",
+          "by": "R. E. Tulloss",
+          "date": null,
+          "basis": "morphology",
+          "source": "dikarya:amanita-sp-t31"
+        }
+      ]
+    },
+    {
+      "id": "RET 637-9",
+      "locality": "U.S.A., Missouri, Ste. Genevieve Co., Hawn St. Pk.",
+      "collected": "2014-08-30",
+      "links": [
+        "https://mushroomobserver.org/175619"
+      ],
+      "sequenced": [
+        "nrITS"
+      ],
+      "determinations": [
+        {
+          "concept": "TC-0004",
+          "by": "R. E. Tulloss",
+          "date": null,
+          "basis": "morphology + nrITS",
+          "source": "dikarya:amanita-sp-t31"
+        }
+      ]
+    },
+    {
+      "id": "RET 285-1",
+      "locality": "U.S.A., Texas, Jasper Co., Evadale",
+      "collected": "1997-10-03",
+      "links": [],
+      "sequenced": [],
+      "determinations": [
+        {
+          "concept": "TC-0004",
+          "by": "R. E. Tulloss",
+          "date": null,
+          "basis": "morphology",
+          "source": "dikarya:amanita-sp-t31"
+        }
+      ]
+    },
+    {
+      "id": "RET 290-1",
+      "locality": "U.S.A., Texas, Jasper Co., Evadale",
+      "collected": "1998-08-27",
+      "links": [],
+      "sequenced": [],
+      "determinations": [
+        {
+          "concept": "TC-0004",
+          "by": "R. E. Tulloss",
+          "date": null,
+          "basis": "morphology",
+          "source": "dikarya:amanita-sp-t31"
+        }
+      ]
+    },
+    {
+      "id": "RET 365-1",
+      "locality": "U.S.A., Texas, Jasper Co., Evadale",
+      "collected": "1999-06-22",
+      "links": [],
+      "sequenced": [],
+      "determinations": [
+        {
+          "concept": "TC-0004",
+          "by": "R. E. Tulloss",
+          "date": null,
+          "basis": "morphology",
+          "source": "dikarya:amanita-sp-t31"
+        }
+      ]
+    },
+    {
+      "id": "RET 477-1",
+      "locality": "U.S.A., Missouri, Ste. Genevieve Co., Hawn St. Pk.",
+      "collected": "2011-07-09",
+      "links": [
+        "https://mushroomobserver.org/71269"
+      ],
+      "sequenced": [],
+      "determinations": [
+        {
+          "concept": "TC-0005",
+          "by": "R. E. Tulloss",
+          "date": null,
+          "basis": "morphology",
+          "source": "dikarya:amanita-sp-s10"
+        }
+      ]
+    },
+    {
+      "id": "RET 797-7",
+      "locality": "U.S.A., North Carolina, Wake Co., Umstead St. Pk.",
+      "collected": "2017-05-25",
+      "links": [
+        "https://mushroomobserver.org/277352"
+      ],
+      "sequenced": [
+        "nrITS",
+        "nrLSU"
+      ],
+      "determinations": [
+        {
+          "concept": "TC-0005",
+          "by": "R. E. Tulloss",
+          "date": null,
+          "basis": "morphology + nrITS + nrLSU",
+          "source": "dikarya:amanita-sp-s10"
+        }
+      ]
+    },
+    {
+      "id": "RET 343-6",
+      "locality": "U.S.A., South Carolina, Clarendon Co., Lk. Marion",
+      "collected": "2001-08",
+      "links": [],
+      "sequenced": [],
+      "determinations": [
+        {
+          "concept": "TC-0005",
+          "by": "R. E. Tulloss",
+          "date": null,
+          "basis": "morphology",
+          "source": "dikarya:amanita-sp-s10"
+        }
+      ]
+    },
+    {
+      "id": "RET 393-6",
+      "locality": "not stated on the source page",
+      "collected": null,
+      "links": [],
+      "sequenced": [
+        "nrITS"
+      ],
+      "determinations": [
+        {
+          "concept": "TC-0002",
+          "by": "R. E. Tulloss",
+          "date": null,
+          "basis": "site + nrITS (immature specimen)",
+          "source": "dikarya:amanita-jacksonii"
+        }
+      ]
+    }
+  ],
+  "key_policy": {
+    "note": "How the key reports a candidate whose concept sits in an unresolved group. The key never silently picks a member; when its evidence stops at the group it says so and says why.",
+    "rule": "If a candidate taxon's concept is part_of a complex with field_resolvable=false, by an assertion of 'published' or 'provisional', the key reports the complex as the finest defensible result and lists the members it cannot separate. 'unverified' relationships are never used."
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "conflicts": [
+    {
+      "taxon": "amanita_muscaria",
+      "character": "pileus_striation",
+      "detail": "margin striate but extent not stated; coded short-striate"
+    },
+    {
+      "taxon": "amanita_pantherina",
+      "character": "pileus_striation",
+      "detail": "margin striate but extent not stated; coded short-striate"
+    },
+    {
+      "taxon": "amanita_pantherina",
+      "character": "uv_remnants_pileus",
+      "detail": "generic 'warts' with no conical/pyramidal qualifier; no generic-warts state in vocab"
+    },
+    {
+      "taxon": "amanita_grauiana",
+      "character": "pileus_striation",
+      "detail": "margin striate but extent not stated; coded short-striate"
+    },
+    {
+      "taxon": "amanita_grauiana",
+      "character": "bulb_form",
+      "detail": "a basal bulb is described but no shape word was found"
+    },
+    {
+      "taxon": "amanita_umbrinella",
+      "character": "uv_remnants_pileus",
+      "detail": "generic 'warts' with no conical/pyramidal qualifier; no generic-warts state in vocab"
+    },
+    {
+      "taxon": "amanita_umbrinella",
+      "character": "bulb_form",
+      "detail": "a basal bulb is described but no shape word was found"
+    },
+    {
+      "taxon": "amanita_jacksonii",
+      "character": "pileus_striation",
+      "detail": "margin striate but extent not stated; coded short-striate"
+    },
+    {
+      "taxon": "amanita_ceciliae",
+      "character": "uv_remnants_pileus",
+      "detail": "generic 'warts' with no conical/pyramidal qualifier; no generic-warts state in vocab"
+    },
+    {
+      "taxon": "amanita_pseudovolvata",
+      "character": "pileus_striation",
+      "detail": "margin striate but extent not stated; coded short-striate"
+    },
+    {
+      "taxon": "amanita_pseudovolvata",
+      "character": "bulb_form",
+      "detail": "a basal bulb is described but no shape word was found"
+    },
+    {
+      "taxon": "amanita_onusta",
+      "character": "volva_form",
+      "detail": "generic 'warts' on stipe base; no generic-warts state in vocab"
+    },
+    {
+      "taxon": "amanita_rubescens",
+      "character": "uv_remnants_pileus",
+      "detail": "generic 'warts' with no conical/pyramidal qualifier; no generic-warts state in vocab"
+    },
+    {
+      "taxon": "amanita_flavoconia",
+      "character": "uv_remnants_pileus",
+      "detail": "generic 'warts' with no conical/pyramidal qualifier; no generic-warts state in vocab"
+    },
+    {
+      "taxon": "amanita_vittadinii",
+      "character": "bulb_form",
+      "detail": "a basal bulb is described but no shape word was found"
+    },
+    {
+      "taxon": "limacella_glischra",
+      "character": "bulb_form",
+      "detail": "a basal bulb is described but no shape word was found"
+    },
+    {
+      "taxon": "zhuliangomyces_subillinitus",
+      "character": "pileus_striation",
+      "detail": "margin striate but extent not stated; coded short-striate"
+    },
+    {
+      "taxon": "zhuliangomyces_subillinitus",
+      "character": "bulb_form",
+      "detail": "a basal bulb is described but no shape word was found"
+    }
+  ]
+}

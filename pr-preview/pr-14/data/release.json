@@ -1,0 +1,48 @@
+{
+  "dataset_version": "0.2.1",
+  "released": "2026-12-16",
+  "data_sha256": "a0cd1a4d0ea4",
+  "source": "https://dikarya.us/amanitaceae/",
+  "taxonomy": "Cui et al. 2018",
+  "counts": {
+    "taxa": 30,
+    "taxa_with_usable_field_data": 21,
+    "usable_field_data_rule": "at least 3 of the 8 field characters hold a clean or reviewed value",
+    "characters": 33,
+    "field_characters": 8,
+    "sections": 11,
+    "subgenera": 3,
+    "field_cells": 240,
+    "field_cells_usable": 135,
+    "field_cells_by_machine_status": {
+      "documented": 100,
+      "documented-absent": 35,
+      "ambiguous": 2,
+      "conflicting": 16,
+      "missing-not-coded": 14,
+      "missing-no-source-text": 73
+    },
+    "field_cells_by_review_status": {
+      "unreviewed": 240,
+      "accepted": 0,
+      "corrected": 0,
+      "rejected": 0,
+      "confirmed-missing": 0,
+      "deferred": 0,
+      "needs-re-review": 0
+    },
+    "extraction_conflicts": 16,
+    "reviewer_decisions": 0,
+    "open_proposals": 43
+  },
+  "field_character_ids": [
+    "annulus_type",
+    "volva_form",
+    "pileus_striation",
+    "uv_remnants_pileus",
+    "bulb_form",
+    "context_color_change",
+    "margin_appendiculate",
+    "pileus_color"
+  ]
+}

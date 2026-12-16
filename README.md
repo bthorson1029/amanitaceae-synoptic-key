@@ -211,6 +211,18 @@ crawl-delay, identifies itself, and caches every page so each taxon is fetched o
 
 ---
 
+## Live site and PR previews
+
+GitHub Pages serves the `gh-pages` branch, which two workflows write to:
+
+- `.github/workflows/deploy-pages.yml` publishes `main` to the site root on every merge:
+  https://bthorson1029.github.io/amanitaceae-synoptic-key/
+- `.github/workflows/pr-preview.yml` publishes each open pull request to
+  `.../amanitaceae-synoptic-key/pr-preview/pr-<number>/`, posts that link on the PR, and
+  removes it when the PR closes. Try a change in the browser there before merging.
+
+Pages settings: *Source = Deploy from a branch*, *Branch = gh-pages / (root)*.
+
 ## Data model
 
 `matrix.json` — `taxonId → { characterId → cell }`, where a cell is:

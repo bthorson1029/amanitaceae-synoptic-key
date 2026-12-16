@@ -49,7 +49,7 @@ with sync_playwright() as pw:
     p.evaluate(SET, CAES)
     key = p.evaluate("""()=>[...document.querySelectorAll('#sections .cxnote')].map(n=>n.innerText)""")
     check(len(key) == 1 and "Amanita jacksonii s.l." in key[0] and "sp-T31" in key[0]
-          and "sp-S10" in key[0], "full key: complex-level result names the uncoded members")
+          and "sp-S10" not in key[0], "full key: names uncoded members; merged sp-S10 is not one")
     badge = p.evaluate("""()=>[...document.querySelectorAll('#sections .card')]
         .filter(c=>c.querySelector('h4').textContent==='Amanita jacksonii')
         .map(c=>c.querySelector('.badge.tcx')?.textContent)""")

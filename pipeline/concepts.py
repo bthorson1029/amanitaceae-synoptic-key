@@ -214,7 +214,11 @@ def complex_of(reg, concept_id):
 
 
 def members(reg, complex_id, usable_only=True):
-    return sorted({r["subject"] for r in _rels(reg, "part_of", obj=complex_id, usable_only=usable_only)})
+    """Current members: superseded concepts (merged or split away) are left out; their
+    history is still reachable through resolve_voucher and the relationships."""
+    concepts, _, _ = _index(reg)
+    return sorted({r["subject"] for r in _rels(reg, "part_of", obj=complex_id, usable_only=usable_only)
+                   if concepts[r["subject"]]["status"] != "superseded"})
 
 
 def concept_for_taxon(reg, taxon_id):

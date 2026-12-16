@@ -1188,7 +1188,7 @@ function tcDisplay(cid){
 }
 function tcConceptOfTaxon(tid){ const c=TCX.concepts.find(c=>c.key_taxon===tid); return c?c.id:null; }
 function tcComplexOf(cid){ const r=tcRels('part_of',cid); return r.length? r[r.length-1].object : null; }
-function tcMembers(cx){ return [...new Set(tcRels('part_of',null,cx).map(r=>r.subject))].sort(); }
+function tcMembers(cx){ return [...new Set(tcRels('part_of',null,cx).map(r=>r.subject))].filter(m=>TC[m].status!=='superseded').sort(); }
 function tcSrc(id){
   const s=TSRC[id]; if(!s) return esc(id);
   const label = s.kind==='paper' ? s.by.split(',')[0]+(s.published?' '+s.published.slice(0,4):'')
@@ -1241,7 +1241,7 @@ function complexNote(cands){
         ${others.map(m=>esc(tcDisplay(m))+(prov.has(m)?' <span style="opacity:.7">(placement provisional)</span>':'')).join(' · ')}</div>`:''}
       ${narrower.map(r=>`<div style="margin-top:4px">${esc(r.note||'')}</div>`).join('')}
       ${(c.to_go_further||[]).length?`<div style="margin-top:4px"><b>To go further:</b><ul>${c.to_go_further.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
-      <div class="src">Sources: ${[...new Set([TC[g.cx].source, ...tcRels('part_of',null,g.cx).map(r=>r.source)].filter(Boolean))].map(tcSrc).join(' · ')}</div>
+      <div class="src">Sources: ${[...new Set([TC[g.cx].source, ...tcRels('part_of',null,g.cx).filter(r=>TC[r.subject].status!=='superseded').map(r=>r.source)].filter(Boolean))].map(tcSrc).join(' · ')}</div>
     </div>`;
   }).join('');
   return box;

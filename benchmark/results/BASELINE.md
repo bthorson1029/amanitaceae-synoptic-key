@@ -9,7 +9,7 @@ Where a description codes several states for one character, the case selects all
 | | |
 |---|---|
 | Dataset version | `self_consistency_v0` |
-| App build | `web/amanita_key.html` sha256 `bed5f27c9008`, commit `90ebcb5` |
+| App build | `web/amanita_key.html` sha256 `bed5f27c9008`, commit `47c243b` |
 | Run date | 2026-12-16 |
 | Cases | 60 (30 in-key, 30 simulated out-of-scope by leave-one-out) |
 | Filtering | strict (no mismatch tolerance), all taxa (no completeness filter) |

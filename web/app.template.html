@@ -205,6 +205,15 @@
   .nextq .acts .btn.go{background:var(--accent2);border-color:var(--accent2);color:#06101c;font-weight:600}
   .nextq .note{font-size:11.5px;color:var(--muted);margin-top:7px}
   .linkbtn{background:none;border:none;padding:0;color:var(--accent2);text-decoration:underline;cursor:pointer;font:inherit}
+  /* taxon concepts: provisional names and complex-level results (data/taxon_concepts.json) */
+  .badge.tname{border-color:var(--warn);color:var(--warn)}
+  .badge.tcx{border-color:var(--accent2);color:var(--accent2)}
+  .cxnote{border:1px solid var(--accent2);border-radius:8px;padding:9px 11px;margin:10px 0;font-size:12.5px;background:#4ea3ff10}
+  .cxnote h4{margin:0 0 4px;font-size:13px;color:var(--accent2)}
+  .cxnote ul{margin:4px 0 0 18px;padding:0}
+  .cxnote .src{opacity:.75;margin-top:6px;font-size:11.5px}
+  .concepts{margin:10px 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:12.5px}
+  .concepts .k{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -528,7 +537,8 @@ function makeEngine(D){
 <script>
 const DATA = /*__DATA__*/null;
 // ---- data shape: DATA.characters[], DATA.taxa[], DATA.matrix{tid:{cid:cell}},
-//                  DATA.conflicts[], DATA.sections{sections:[...]}
+//                  DATA.conflicts[], DATA.sections{sections:[...]},
+//                  DATA.concepts{concepts,names,relationships,sources,...} (taxon_concepts.json)
 const CH = DATA.characters, TAXA = DATA.taxa, M = DATA.matrix;
 const SECDATA = DATA.sections || {sections:[]};
 const SECS = SECDATA.sections.filter(s=>s.status==='prior');
@@ -991,6 +1001,7 @@ function renderSimple({act, inc, excl, bySec, limacella, unplaced, scored}){
     }
     big.appendChild(whyPlain(top, extra));
     out.appendChild(big);
+    const cxn=complexNote(cands); if(cxn) out.appendChild(cxn);
 
     // full candidate species list — the user asked for every one, not examples
     const h=document.createElement('div');
@@ -1181,6 +1192,7 @@ function sectionCard(sc, cands, exclRows, act){
       : 'No taxon from this section is in the pilot dataset yet.';
     body.appendChild(e);
   } else {
+    const cxn=complexNote(cands); if(cxn) body.appendChild(cxn);
     const hdr=document.createElement('div'); hdr.className='meta';
     hdr.style.cssText='font-size:11.5px;color:var(--muted);margin-top:8px';
     hdr.textContent = act.length
@@ -1221,13 +1233,125 @@ function card(r,act){
     if(incomplete && r.status!=='excluded')
       b+='<span class="badge kept" title="Its description says nothing about at least one of your answers">Incomplete description</span>';
   }
-  d.innerHTML=`<h4>${esc(t.name)}</h4><div class="meta">${esc(sub||t.genus)}</div>${b}
+  d.innerHTML=`<h4>${esc(t.name)}</h4><div class="meta">${esc(sub||t.genus)}</div>${b}${conceptBadges(t)}
     ${evidenceCounts(r)}
     ${r.status==='excluded'||r.status==='tol'?`<div class="why">✕ ${r.conflicting.map(conflictText).join('<br>✕ ')}</div>`:''}
     <div class="cov">Description coverage: ${Math.round(t.completeness*100)}% · ${t.coded_characters} characters coded${t.is_stub?' · stub':''}</div>
     <div class="meter"><i style="width:${Math.round(t.completeness*100)}%"></i></div>`;
   d.onclick=(e)=>{e.stopPropagation();openDrawer(t,act);};
   return d;
+}
+
+// ---------- taxon concepts: provisional names and unresolved complexes ----------
+// data/taxon_concepts.json (editorial; validated by pipeline/concepts.py, whose
+// key_result() this mirrors). A key row points at a taxon CONCEPT; when that concept
+// sits in a complex that field characters cannot resolve, the key reports the
+// complex as the finest defensible result and says why. 'unverified' relationships
+// (worth an expert's look, stated by no source) are never used here.
+const TCX = DATA.concepts || {concepts:[],names:[],relationships:[],sources:[]};
+const TC = Object.fromEntries(TCX.concepts.map(c=>[c.id,c]));
+const TN = Object.fromEntries(TCX.names.map(n=>[n.id,n]));
+const TSRC = Object.fromEntries(TCX.sources.map(s=>[s.id,s]));
+const TC_USABLE = new Set(['published','provisional']);
+const NAME_TYPE_LABEL = {temporary_code:'temporary code', provisional:'provisional name',
+  lineage_code:'lineage code', informal:'informal group'};
+function tcRels(pred, subj, obj, usableOnly=true){
+  return TCX.relationships.filter(r=>(!pred||r.predicate===pred)&&(!subj||r.subject===subj)
+      &&(!obj||r.object===obj)&&(!usableOnly||TC_USABLE.has(r.assertion)))
+    .sort((a,b)=>String(a.revised).localeCompare(String(b.revised))||a.id.localeCompare(b.id));
+}
+function tcNames(cid){            // [{n, role}] — latest role per name wins
+  const m=new Map(); for(const r of tcRels('has_name',cid)) m.set(r.object,r.role);
+  return [...m].map(([nid,role])=>({n:TN[nid], role}));
+}
+function tcConceptsForName(str){
+  const ids=new Set(TCX.names.filter(n=>n.string===str).map(n=>n.id));
+  return [...new Set(TCX.relationships.filter(r=>r.predicate==='has_name'&&ids.has(r.object)).map(r=>r.subject))];
+}
+function tcDisplay(cid){
+  for(const role of ['accepted','provisional','temporary','informal','lineage'])
+    for(const x of tcNames(cid)) if(x.role===role)
+      return tcConceptsForName(x.n.string).length>1 ? TC[cid].label : x.n.string;
+  return TC[cid].label;
+}
+function tcConceptOfTaxon(tid){ const c=TCX.concepts.find(c=>c.key_taxon===tid); return c?c.id:null; }
+function tcComplexOf(cid){ const r=tcRels('part_of',cid); return r.length? r[r.length-1].object : null; }
+function tcMembers(cx){ return [...new Set(tcRels('part_of',null,cx).map(r=>r.subject))].filter(m=>TC[m].status!=='superseded').sort(); }
+function tcSrc(id){
+  const s=TSRC[id]; if(!s) return esc(id);
+  const label = s.kind==='paper' ? s.by.split(',')[0]+(s.published?' '+s.published.slice(0,4):'')
+                                 : s.title.split(' — ')[0]+' (source page)';
+  return `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+}
+
+// Candidates grouped by unresolved complex; everything else passes through.
+function complexGroups(taxonIds){
+  const by=new Map(), plain=[];
+  for(const t of taxonIds){
+    const cid=tcConceptOfTaxon(t), cx=cid&&tcComplexOf(cid);
+    if(cx && TC[cx].field_resolvable===false){ if(!by.has(cx)) by.set(cx,[]); by.get(cx).push(t); }
+    else plain.push(t);
+  }
+  return {groups:[...by].map(([cx,ts])=>({cx, taxa:ts})), plain};
+}
+
+// Badge for a card: the name's own status (temporary code, provisional) and
+// complex membership, so a coded row is never read as a settled species.
+function conceptBadges(t){
+  const cid=tcConceptOfTaxon(t.id); if(!cid) return '';
+  let h='';
+  const cur=tcNames(cid).find(x=>['accepted','provisional','temporary'].includes(x.role));
+  if(cur && NAME_TYPE_LABEL[cur.n.type]) h+=` <span class="badge tname" title="${esc(cur.n.nomenclatural_status||'')}">${esc(NAME_TYPE_LABEL[cur.n.type])}</span>`;
+  const cx=tcComplexOf(cid);
+  if(cx && TC[cx].field_resolvable===false) h+=` <span class="badge tcx" title="${esc(TC[cx].why_unresolved)}">in ${esc(tcDisplay(cx))}</span>`;
+  return h;
+}
+
+// The complex-level result: shown above a section's species when its surviving
+// candidates belong to an unresolved complex.
+function complexNote(cands){
+  const {groups}=complexGroups(cands.map(r=>r.t.id));
+  if(!groups.length) return null;
+  const box=document.createElement('div');
+  box.innerHTML = groups.map(g=>{
+    const c=TC[g.cx];
+    const candC=new Set(g.taxa.map(tcConceptOfTaxon));
+    const narrower=tcRels('narrower_than').filter(r=>candC.has(r.object));
+    const skip=new Set([...candC, ...narrower.map(r=>r.subject)]);
+    const others=tcMembers(g.cx).filter(m=>!skip.has(m));
+    const prov=new Set(tcRels('part_of',null,g.cx).filter(r=>r.assertion==='provisional').map(r=>r.subject));
+    const names=g.taxa.map(t=>`<i>${esc(TAXA.find(x=>x.id===t).name)}</i>`).join(', ');
+    return `<div class="cxnote"><h4>Result stops at the complex: ${esc(tcDisplay(g.cx))}</h4>
+      <div>${names} ${g.taxa.length>1?'are members':'is a member'} of an unresolved group${c.published_species_count?` of ${c.published_species_count} species`:''}.
+        A narrower identification is not available from what this key records.</div>
+      <div style="margin-top:4px"><b>Why:</b> ${esc(c.why_unresolved)}</div>
+      ${others.length?`<div style="margin-top:4px"><b>Members this dataset does not code</b> (so they can never be ruled out here):
+        ${others.map(m=>esc(tcDisplay(m))+(prov.has(m)?' <span style="opacity:.7">(placement provisional)</span>':'')).join(' · ')}</div>`:''}
+      ${narrower.map(r=>`<div style="margin-top:4px">${esc(r.note||'')}</div>`).join('')}
+      ${(c.to_go_further||[]).length?`<div style="margin-top:4px"><b>To go further:</b><ul>${c.to_go_further.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+      <div class="src">Sources: ${[...new Set([TC[g.cx].source, ...tcRels('part_of',null,g.cx).filter(r=>TC[r.subject].status!=='superseded').map(r=>r.source)].filter(Boolean))].map(tcSrc).join(' · ')}</div>
+    </div>`;
+  }).join('');
+  return box;
+}
+
+// Drawer panel: every name the concept carries, in what role, from which source.
+function conceptDrawer(t){
+  const cid=tcConceptOfTaxon(t.id); if(!cid) return '';
+  const c=TC[cid];
+  const ns=tcNames(cid).map(x=>`<div><i>${esc(x.n.string)}</i> ${esc(x.n.authorship||'')}
+      <span class="chip">${esc(x.role)}${NAME_TYPE_LABEL[x.n.type]?' · '+esc(NAME_TYPE_LABEL[x.n.type]):''}</span></div>`).join('');
+  const rel=TCX.relationships.filter(r=>r.subject===cid&&r.predicate!=='has_name').map(r=>{
+    const obj=TC[r.object]?tcDisplay(r.object):r.object;
+    const verb={part_of:'member of',narrower_than:'narrower than',compared_with:'compared with (not equivalent)',
+      placed_in:'placed in section',merged_into:'merged into',split_into:'split into'}[r.predicate]||r.predicate;
+    return `<div>${esc(verb)} <b>${esc(obj)}</b> <span class="chip">${esc(r.assertion)}</span>
+      <span style="opacity:.7">· ${tcSrc(r.source)}, revised ${esc(r.revised)}</span>${r.note?`<div class="src">${esc(r.note)}</div>`:''}</div>`;
+  }).join('');
+  const back=TCX.relationships.filter(r=>r.object===cid&&r.predicate==='narrower_than').map(r=>
+    `<div>narrower concept: <b>${esc(tcDisplay(r.subject))}</b> <span style="opacity:.7">· ${tcSrc(r.source)}</span></div>`).join('');
+  return `<div class="concepts"><div class="k">Taxon concept ${esc(cid)}</div>
+    <div class="meta" style="margin:2px 0 6px">${esc(c.circumscription||'')}</div>${ns}${rel}${back}</div>`;
 }
 
 // ---------- best next character ----------
@@ -1537,6 +1661,7 @@ function openDrawer(t,act){
   b.innerHTML=`<h2>${esc(t.name)}</h2>
     <div class="meta">${esc([t.subgenus,t.section].filter(Boolean).join(' · ')||t.genus)} · ${Math.round(t.completeness*100)}% description coverage (${t.coded_characters} characters coded)${t.is_stub?' · <b style="color:var(--warn)">stub</b>':''}</div>
     <div style="margin:8px 0"><a href="${esc(t.sourceUrl)}" target="_blank" rel="noopener">source description ↗</a></div>
+    ${conceptDrawer(t)}
     ${evh}
     ${rows||'<p class="meta">No coded characters — this taxon is an empty stub on the source. Under the “unknown never eliminates” rule it stays a candidate until a character it actually has data for rules it out.</p>'}`;
   document.getElementById('drawer').classList.add('open');

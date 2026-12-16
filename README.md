@@ -54,11 +54,11 @@ all eleven sections of Cui et al. 2018 (`data/taxa_seed.json`), coded against 33
 ## The three non-negotiable rules (and where they live in the code)
 
 1. **Order-independent filtering.** The candidate set is recomputed from the *full set of
-   active selections* on every change — no decision tree. → `web/app.template.html`,
-   `evaluate()`.
+   active selections* on every change — no decision tree. → `makeEngine()` in the
+   `<script id="engine">` block of `web/app.template.html`, shared by both routes.
 2. **Missing data never eliminates.** If a taxon has no value for a character you filtered
-   on, it stays a candidate (flagged *unknown-kept*), never dropped. → `cellMatch()` returns
-   `'unknown'`, which never increments the mismatch count.
+   on, it stays a candidate (flagged *Incomplete description*), never dropped. → `cellMatch()`
+   returns `'unknown'`, which lists the character as undocumented and never counts against it.
 3. **The data is the product.** Every coded cell carries a source snippet, a coding method,
    and a confidence. → produced by `pipeline/extract.py`;
    every cell's provenance is visible in the QA tab and the per-taxon drawer.
@@ -66,6 +66,28 @@ all eleven sections of Cui et al. 2018 (`data/taxa_seed.json`), coded against 33
 Rule 2 is applied at the **section** level too: a section profile that says nothing about a
 character you selected scores `0` for it — never a penalty — and a section that conflicts is
 *demoted*, never removed. Its candidate species stay on the page and stay clickable.
+
+### Evidence behind each candidate
+
+For every candidate the engine returns three lists against the characters you answered:
+**matched**, **conflicting** and **not described** (the source description is silent). Each
+card shows those counts separately from the taxon's overall description coverage, and the
+drawer lists the evidence behind each count with its source snippet. Excluded taxa are listed
+under the section they belong to with the conflicting character.
+
+The labels below are editorial conventions on trial, not validated confidence levels — the
+counts are always shown with them:
+
+| Label | Rule |
+| --- | --- |
+| Supported | at least two documented matches, no conflicts |
+| Compatible | one documented match, no conflicts |
+| Insufficient data | no documented matches or conflicts |
+| Excluded | at least one documented conflict (strict filtering) |
+
+With no answers the sections are listed alphabetically (unranked). When a single taxon
+remains, both routes say "One candidate in this dataset" and name the answers its
+description does not cover.
 
 ---
 
@@ -166,7 +188,11 @@ web/
 tests/
   fixtures/            # trimmed real source pages used by test_coders.py
   check_build.py       # fails if sections.json or amanita_key.html is stale vs its sources
-  verify_ui.py         # headless browser checks of both routes and all three rules
+  verify_ui.py         # headless browser checks of both routes and all three rules (report)
+  engine.test.js       # evaluator regression + release checks on a frozen dataset (Node)
+  release_ui.test.js   # release checks on the built page in a browser (Node + Playwright)
+  engine_loader.js     # loads the <script id="engine"> block on its own for the tests
+  fixtures/pilot-2026-12-16/  # frozen 30-taxon pilot data; never regenerate in place
 QA_FINDINGS.md         # audit findings for the current release, then the six-taxon pilot (history)
 FIELD_COVERAGE.md      # generated: field-data coverage by character and section, unresolved gaps
 index.html             # generated: the GitHub Pages landing page
@@ -216,7 +242,15 @@ python3 pipeline/build_release.py      # release.json, field_audit.json, FIELD_C
 python3 pipeline/build_web.py          # -> web/amanita_key.html
 python3 tests/check_build.py           # confirm the committed build matches its sources
 python3 tests/verify_ui.py             # headless checks (pip install playwright; playwright install chromium)
+npm install && npm test                # engine + release checks (Node 18+, Playwright)
 ```
+
+`npm test` runs the release checks from the action plan: reordering answers leaves the
+rankings and candidate sets unchanged, clearing an answer restores the previous result,
+missing values never exclude, conflicting sections stay inspectable, both routes show the
+same evidence for the same answers, and the edibility warning is visible in both routes. It
+also reproduces the Caesareae example (skirt + loose sac + deeply grooved margin) against the
+frozen pilot and checks every taxon's match / conflict / not-described counts.
 
 `build_sections.py` fails the build if a section trait or a Simple-mode question names a
 character that does not exist, if a Simple question is not a field-tier character, or if no
